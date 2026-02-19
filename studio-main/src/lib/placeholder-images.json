@@ -1,0 +1,106 @@
+{
+  "placeholderImages": [
+    {
+      "id": "portfolio-dashboard",
+      "description": "A dashboard showing sales data analysis.",
+      "imageUrl": "https://images.unsplash.com/photo-1759536430218-7053ccf40fe9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZGFzaGJvYXJkJTIwY2hhcnR8ZW58MHx8fHwxNzY3MDU4ODAwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dashboard chart"
+    },
+    {
+      "id": "portfolio-churn",
+      "description": "Visualization of customer churn prediction model results.",
+      "imageUrl": "https://images.unsplash.com/photo-1666875753105-c63a6f3bdc86?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxncmFwaCUyMGRhdGF8ZW58MHx8fHwxNzY3MTA3OTg4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "graph data"
+    },
+    {
+      "id": "portfolio-ai-analyst",
+      "description": "Interface of an AI data analyst chat tool.",
+      "imageUrl": "https://images.unsplash.com/photo-1757310998437-b2e8a7bd2e97?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjaGF0Ym90JTIwaW50ZXJmYWNlfGVufDB8fHx8MTc2NzAzOTE2MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "chatbot interface"
+    },
+    {
+      "id": "hero-abstract",
+      "description": "Abstract AI visualization for the hero section.",
+      "imageUrl": "https://images.unsplash.com/photo-1496096265110-f83ad7f96608?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YWJzdHJhY3QlMjBkYXRhfGVufDB8fHx8MTc2NzA3ODk4Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract data"
+    },
+    {
+      "id": "portfolio-anomaly",
+      "description": "Visualization of anomaly detection in time-series data.",
+      "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhbm9tYWx5JTIwZGF0YXxlbnwwfHx8fDE3Njg5ODQzMTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "anomaly data"
+    },
+    {
+      "id": "team-muhammad-muavia",
+      "description": "Profile picture of Muhammad Muavia",
+      "imageUrl": "https://images.unsplash.com/photo-1568602471122-7832951cc4c5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80",
+      "imageHint": "male portrait professional"
+    },
+    {
+      "id": "team-imran-shah-kazmi",
+      "description": "Profile picture of Mr. Imran Shah Kazmi",
+      "imageUrl": "https://images.unsplash.com/photo-1715423058726-ddea1ec51b66?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYWxlJTIwcG9ydHJhaXQlMjBwcm9mZXNzaW9uYWx8ZW58MHx8fHwxNzcwOTEwODk4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "male portrait professional"
+    },
+    {
+      "id": "team-tayyaba-shehezad",
+      "description": "Profile picture of Ms. Tayyaba Shehezad",
+      "imageUrl": "https://images.unsplash.com/photo-1600366249664-acd65e33e5d2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxmZW1hbGUlMjBwb3J0cmFpdCUyMHByb2Zlc3Npb25hbHxlbnwwfHx8fDE3NzA5MTA4OTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "female portrait professional"
+    },
+    {
+      "id": "team-hasnain-ali",
+      "description": "Profile picture of Hasnain Ali",
+      "imageUrl": "https://images.unsplash.com/photo-1752486268262-6ce6b339a8de?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bWFsZSUyMHBvcnRyYWl0JTIwZW5naW5lZXJ8ZW58MHx8fHwxNzcwOTEwOTAxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "male portrait engineer"
+    },
+    {
+      "id": "team-m-shahan-subhani",
+      "description": "Profile picture of M. Shahan Subhani",
+      "imageUrl": "https://picsum.photos/seed/shahan/128/128",
+      "imageHint": "male portrait developer"
+    },
+    {
+      "id": "testimonial-1",
+      "description": "Avatar for a client testimonial",
+      "imageUrl": "https://images.unsplash.com/photo-1560250097-0b93528c311a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYWxlJTIwcHJvZmVzc2lvbmFsJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzcxMDExODc1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "male professional portrait"
+    },
+    {
+      "id": "testimonial-2",
+      "description": "Avatar for a client testimonial",
+      "imageUrl": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmZW1hbGUlMjBwcm9mZXNzaW9uYWwlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NzEwMTE5MDh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "female professional portrait"
+    },
+    {
+      "id": "testimonial-3",
+      "description": "Avatar for a client testimonial",
+      "imageUrl": "https://images.unsplash.com/photo-1557862921-37829c790f19?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxtYWxlJTIwcHJvZmVzc2lvbmFsJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzcxMDExODc1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "male professional portrait"
+    },
+    {
+      "id": "portfolio-smb-website",
+      "description": "A modern website for a small business.",
+      "imageUrl": "https://images.unsplash.com/photo-1559028006-448665bd7c20?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "business website laptop"
+    },
+    {
+      "id": "portfolio-ecommerce",
+      "description": "An e-commerce website for an online store.",
+      "imageUrl": "https://images.unsplash.com/photo-1522204523234-8729aa6e3d5f?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "ecommerce online shopping"
+    },
+    {
+      "id": "portfolio-inventory",
+      "description": "An inventory management dashboard.",
+      "imageUrl": "https://images.unsplash.com/photo-1678240523498-2b8302381e48?q=80&w=1932&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "inventory dashboard warehouse"
+    },
+    {
+      "id": "portfolio-sales-analytics-system",
+      "description": "A sales analytics system dashboard.",
+      "imageUrl": "https://images.unsplash.com/photo-1611926653458-09294b3142bf?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "sales analytics chart"
+    }
+  ]
+}
