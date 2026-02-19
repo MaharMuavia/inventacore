@@ -105,6 +105,7 @@ export default function TeamPage() {
                     alt={founder.name}
                     width={200}
                     height={200}
+                    unoptimized
                     className="rounded-full object-cover border-4 border-primary"
                     data-ai-hint={founder.image.imageHint}
                   />
@@ -149,6 +150,7 @@ export default function TeamPage() {
                       alt={member.name}
                       width={128}
                       height={128}
+                      unoptimized
                       className="mx-auto rounded-full object-cover border-2 border-border"
                       data-ai-hint={member.image.imageHint}
                     />
