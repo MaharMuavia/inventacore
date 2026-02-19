@@ -33,13 +33,13 @@
     {
       "id": "team-muhammad-muavia",
       "description": "Profile picture of Muhammad Muavia",
-      "imageUrl": "https://images.unsplash.com/photo-1568602471122-7832951cc4c5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80",
+      "imageUrl": "https://idvxgezfhhhosycrotcy.supabase.co/storage/v1/object/public/uploads/muavia.jpg",
       "imageHint": "male portrait professional"
     },
     {
       "id": "team-imran-shah-kazmi",
       "description": "Profile picture of Mr. Imran Shah Kazmi",
-      "imageUrl": "https://images.unsplash.com/photo-1715423058726-ddea1ec51b66?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYWxlJTIwcG9ydHJhaXQlMjBwcm9mZXNzaW9uYWx8ZW58MHx8fHwxNzcwOTEwODk4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://idvxgezfhhhosycrotcy.supabase.co/storage/v1/object/public/uploads/imran.jpeg",
       "imageHint": "male portrait professional"
     },
     {

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 const founder = {
   name: 'Muhammad Muavia',
-  title: 'Founder & Lead AI Engineer',
+  title: 'Founder & Lead Data Scientist',
   bio: 'Muhammad Muavia is the Founder of InventaCore and leads the company’s AI and Data Science initiatives. With expertise in Machine Learning, Data Analysis, and LLM-based systems, he focuses on building practical, scalable, and research-driven AI solutions for students, startups, and businesses.',
   skills: [
     'Data Science',
@@ -42,21 +42,21 @@ const teamMembers = [
     role: 'Machine Learning Engineer',
     bio: 'Tayyaba Shehezad works on designing and optimizing machine learning models, ensuring accuracy, scalability, and real-world impact across multiple industry use cases.',
     skills: ['Model Optimization', 'Classification & Regression', 'Deep Learning', 'Scikit-learn'],
-    image: PlaceHolderImages.find(i => i.id === 'team-tayyaba-shehezad'),
+    image: null,
   },
   {
     name: 'Hasnain Ali',
     role: 'AI Systems Engineer',
     bio: 'Hasnain Ali focuses on AI integrations, LLM-based systems, and intelligent automation workflows. He helps bridge AI technologies with scalable deployment solutions.',
     skills: ['LLM Integration', 'API Development', 'FastAPI', 'AI Automation'],
-    image: PlaceHolderImages.find(i => i.id === 'team-hasnain-ali'),
+    image: null,
   },
   {
     name: 'M. Shahan Subhani',
     role: 'Full Stack & AI Solutions Developer',
     bio: 'Shahan Subhani contributes to both frontend and backend AI systems, ensuring seamless user experience and robust infrastructure for data-driven applications.',
     skills: ['Frontend Development', 'Backend APIs', 'Cloud Deployment', 'System Integration'],
-    image: PlaceHolderImages.find(i => i.id === 'team-m-shahan-subhani'),
+    image: null,
   },
 ];
 
@@ -142,18 +142,18 @@ export default function TeamPage() {
           <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {teamMembers.map(member => (
               <div key={member.name} className="flex h-full flex-col rounded-lg border bg-card p-6 text-center shadow-md transition-all duration-300 ease-in-out hover:-translate-y-2 hover:shadow-xl hover:shadow-primary/10">
-                <div className="mb-4">
-                    {member.image && (
-                        <Image
-                            src={member.image.imageUrl}
-                            alt={member.name}
-                            width={128}
-                            height={128}
-                            className="mx-auto rounded-full object-cover border-2 border-border"
-                            data-ai-hint={member.image.imageHint}
-                        />
-                    )}
-                </div>
+                {member.image && (
+                  <div className="mb-4">
+                    <Image
+                      src={member.image.imageUrl}
+                      alt={member.name}
+                      width={128}
+                      height={128}
+                      className="mx-auto rounded-full object-cover border-2 border-border"
+                      data-ai-hint={member.image.imageHint}
+                    />
+                  </div>
+                )}
                 <h3 className="text-xl font-bold">{member.name}</h3>
                 <p className="text-md text-primary">{member.role}</p>
                 <p className="mt-3 flex-grow text-sm text-muted-foreground">{member.bio}</p>
