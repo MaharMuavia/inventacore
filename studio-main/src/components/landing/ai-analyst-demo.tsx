@@ -57,11 +57,11 @@ export default function AiAnalystDemo() {
         content: result.answer,
       };
       setHistory(prev => [...prev, assistantMessage]);
-    } catch (error) {
-      console.error('AI Data Analyst Error:', error);
+    } catch {
       const errorMessage = {
         role: 'assistant' as const,
-        content: 'Sorry, I encountered an error. Please try again.',
+        content:
+          'Sorry, I am unable to answer right now. Please try again with a question about our app or services.',
       };
       setHistory(prev => [...prev, errorMessage]);
     } finally {
@@ -75,13 +75,13 @@ export default function AiAnalystDemo() {
         <Card className="max-w-3xl mx-auto">
           <CardHeader className="text-center">
             <CardTitle className="font-headline text-3xl sm:text-4xl">
-              AI Data Analyst Demo
+              InventaCore Assistant
             </CardTitle>
             <CardDescription className="mt-2 text-lg">
-              Ask a question about our sample sales data and watch the AI turn raw numbers into real insights.
+              Ask about our app, pages, and services.
             </CardDescription>
             <div className="text-sm text-muted-foreground pt-2">
-              Try asking: "What was the total revenue?" or "Which product sold the most units?"
+              Try asking: "What services do you offer?" or "How can I get a custom quote?"
             </div>
           </CardHeader>
           <CardContent>
@@ -146,7 +146,7 @@ export default function AiAnalystDemo() {
                       <FormControl>
                         <div className="relative">
                           <Input
-                            placeholder="e.g., 'What is the total revenue in Electronics?'"
+                            placeholder="e.g., 'Tell me about your machine learning service'"
                             autoComplete="off"
                             {...field}
                           />

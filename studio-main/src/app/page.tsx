@@ -5,7 +5,6 @@ import HowItWorks from '@/components/landing/how-it-works';
 import Portfolio from '@/components/landing/portfolio';
 import PricingTeaser from '@/components/landing/pricing-teaser';
 import Services from '@/components/landing/services';
-import Testimonials from '@/components/landing/testimonials';
 import WhyChooseUs from '@/components/landing/why-choose-us';
 
 export default function Home() {
@@ -17,7 +16,6 @@ export default function Home() {
       <Portfolio />
       <AiAnalystDemo />
       <WhyChooseUs />
-      <Testimonials />
       <PricingTeaser />
       <Cta />
     </>

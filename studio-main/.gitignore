@@ -22,7 +22,6 @@
 
 # misc
 .DS_Store
-*.pem
 
 # debug
 npm-debug.log*
@@ -38,8 +37,52 @@ yarn-error.log*
 next-env.d.ts
 
 .genkit/*
-.env*
+
+# environment and secrets
+.env
+.env.*
+!.env.example
+!.env*.example
+
+# secret/config variants
+*.local
+*.secret
+*secrets*
+
+# keys and certificates
+*.pem
+*.key
+*.crt
+*.cer
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa
+id_rsa.pub
+id_ed25519
+id_ed25519.pub
+
+# credentials and tokens
+.npmrc
+.pypirc
+.netrc
+*.kdbx
+*credential*.json
+*credentials*.json
+*service-account*.json
+*service_account*.json
+*firebase-adminsdk*.json
+google-credentials.json
+gcp-credentials.json
+aws-credentials
 
 # firebase
 firebase-debug.log
 firestore-debug.log
+
+# supabase local state
+supabase/.temp/
+supabase/.branches/
+supabase/.cache/
+supabase/.env*
