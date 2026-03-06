@@ -120,7 +120,7 @@ export default function ChatWidget() {
   };
 
   return (
-    <div className="fixed bottom-20 right-3 z-50 sm:bottom-6 sm:right-24">
+    <div className="fixed bottom-20 right-3 z-50 sm:bottom-6 sm:right-6">
       {isOpen ? (
         <div className="w-[calc(100vw-1.5rem)] max-w-sm overflow-hidden rounded-xl border border-border bg-background shadow-2xl">
           <div className="flex items-center justify-between border-b border-border px-4 py-3">
