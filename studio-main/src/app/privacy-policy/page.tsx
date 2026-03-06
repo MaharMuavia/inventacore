@@ -75,14 +75,14 @@ export default function PrivacyPolicyPage() {
           <h2>7. Your Rights</h2>
           <p>
             You may request access, correction, or deletion of your personal
-            information by contacting us at inventacoreai@gmail.com.
+            information by contacting us at contact@inventacore.org.
           </p>
 
           <h2>8. Contact</h2>
           <p>
             For privacy questions, contact us at
             {' '}
-            <a href="mailto:inventacoreai@gmail.com">inventacoreai@gmail.com</a>.
+            <a href="mailto:contact@inventacore.org">contact@inventacore.org</a>.
           </p>
 
           <p className="rounded-md border border-border bg-secondary/40 p-3 text-sm">

@@ -75,7 +75,7 @@ export default function TermsOfServicePage() {
           <p>
             Questions about these terms can be sent to
             {' '}
-            <a href="mailto:inventacoreai@gmail.com">inventacoreai@gmail.com</a>.
+            <a href="mailto:contact@inventacore.org">contact@inventacore.org</a>.
           </p>
 
           <p className="rounded-md border border-border bg-secondary/40 p-3 text-sm">

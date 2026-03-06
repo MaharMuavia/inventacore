@@ -163,7 +163,7 @@ export default function FreeConsultationPage() {
               </Button>
               <Button asChild variant="outline">
                 <Link
-                  href="https://mail.google.com/mail/?view=cm&fs=1&to=inventacoreai@gmail.com"
+                  href="https://mail.google.com/mail/?view=cm&fs=1&to=contact@inventacore.org"
                   target="_blank"
                   rel="noopener noreferrer"
                 >

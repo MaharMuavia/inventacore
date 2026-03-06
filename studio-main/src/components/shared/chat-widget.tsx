@@ -29,6 +29,10 @@ const FAQ_ITEMS = [
       'Yes. We support students, startups, and established businesses with scoped project plans and practical delivery.',
   },
   {
+    question: 'What is your business email?',
+    answer: 'You can reach us at contact@inventacore.org.',
+  },
+  {
     question: 'How fast can we start?',
     answer:
       'Most projects can start after a short discovery call. Share your requirements and we can propose a timeline quickly.',
@@ -77,7 +81,7 @@ function getReply(input: string): string {
   }
 
   if (normalized.includes('contact') || normalized.includes('email')) {
-    return 'Open the Contact section on this page or visit /contact to send your message directly.';
+    return 'You can email us at contact@inventacore.org or use the Contact section on this page.';
   }
 
   return "I don't have a direct answer for that yet. Please use the contact form and we will follow up with details.";

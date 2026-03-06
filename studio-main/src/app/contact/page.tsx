@@ -39,7 +39,7 @@ export default function ContactPage() {
             <div className="space-y-6">
               <Card className="group transition-all duration-300 ease-in-out hover:bg-secondary/30 hover:border-primary/30">
                 <a
-                  href="https://mail.google.com/mail/?view=cm&fs=1&to=inventacoreai@gmail.com"
+                  href="https://mail.google.com/mail/?view=cm&fs=1&to=contact@inventacore.org"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="block p-6 h-full"
@@ -56,7 +56,7 @@ export default function ContactPage() {
                     </div>
                   </div>
                   <p className="mt-4 font-semibold text-accent group-hover:underline">
-                    inventacoreai@gmail.com
+                    contact@inventacore.org
                   </p>
                 </a>
               </Card>
