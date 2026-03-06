@@ -9,6 +9,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
 
 const features = [
   {
@@ -49,6 +50,21 @@ const features = [
   },
 ];
 
+const testimonials = [
+  {
+    quote:
+      "InventaCore's churn prediction workflow helped us reduce customer attrition by 15% in under three months.",
+    name: 'Sarah Malik',
+    title: 'Operations Lead, SaaS Growth Lab',
+  },
+  {
+    quote:
+      'Their sales dashboard turned scattered reports into one clear decision center. We improved weekly planning immediately.',
+    name: 'Ahmed Raza',
+    title: 'Founder, RetailNova',
+  },
+];
+
 export default function WhyChooseUs() {
   return (
     <section id="about" className="py-20 sm:py-32">
@@ -81,6 +97,29 @@ export default function WhyChooseUs() {
             </div>
           ))}
         </div>
+
+        <div className="mt-16">
+          <h3 className="text-center font-headline text-2xl font-bold tracking-tight sm:text-3xl">
+            Client Testimonials
+          </h3>
+          <p className="mt-3 text-center text-muted-foreground">
+            Teams trust us for practical delivery and measurable outcomes.
+          </p>
+          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+            {testimonials.map(item => (
+              <Card key={item.name} className="border-primary/20 bg-card/70">
+                <CardContent className="space-y-4 p-6">
+                  <p className="text-sm leading-6 text-foreground/90">&quot;{item.quote}&quot;</p>
+                  <div>
+                    <p className="font-semibold">{item.name}</p>
+                    <p className="text-sm text-muted-foreground">{item.title}</p>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+
         <div className="mt-12 text-center">
             <Button asChild>
                 <Link href="/about">Learn More About Us</Link>

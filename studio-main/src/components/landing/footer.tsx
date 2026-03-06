@@ -4,7 +4,7 @@ import { LogoIcon } from '../icons/logo-icon';
 
 export default function Footer() {
   return (
-    <footer id="contact" className="bg-secondary/50 py-12">
+    <footer className="bg-secondary/50 py-12">
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
           <div className="md:col-span-1">
@@ -19,6 +19,7 @@ export default function Footer() {
               <Link
                 href="https://github.com/MaharMuavia"
                 target='_blank'
+                aria-label="InventaCore on GitHub"
                 className="text-muted-foreground hover:text-foreground"
               >
                 <Github className="h-6 w-6" />
@@ -26,6 +27,7 @@ export default function Footer() {
               <Link
                 href="https://www.linkedin.com/in/maharmuavia"
                 target='_blank'
+                aria-label="InventaCore on LinkedIn"
                 className="text-muted-foreground hover:text-foreground"
               >
                 <Linkedin className="h-6 w-6" />
@@ -95,6 +97,22 @@ export default function Footer() {
                     className="text-sm text-muted-foreground hover:text-foreground"
                   >
                     Pricing
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/privacy-policy"
+                    className="text-sm text-muted-foreground hover:text-foreground"
+                  >
+                    Privacy Policy
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/terms-of-service"
+                    className="text-sm text-muted-foreground hover:text-foreground"
+                  >
+                    Terms of Service
                   </Link>
                 </li>
               </ul>

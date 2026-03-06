@@ -32,7 +32,7 @@ const steps = [
 
 export default function HowItWorks() {
   return (
-    <section id="how-it-works" className="py-20 sm:py-32 bg-secondary/50">
+    <section id="process" className="bg-secondary/50 py-20 sm:py-32">
       <div className="container mx-auto px-4">
         <div className="text-center">
           <Badge variant="outline">Our Process</Badge>

@@ -1,7 +1,6 @@
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Image from 'next/image';
 
-import { Badge } from '@/components/ui/badge';
 import {
   Card,
   CardContent,
@@ -12,6 +11,7 @@ import {
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import { TechTag } from '@/components/shared/tech-tag';
 
 const projects = [
   {
@@ -19,6 +19,8 @@ const projects = [
     description:
       'An interactive dashboard to visualize sales trends, identify top-performing products, and track KPIs in real-time for a retail startup.',
     tech: ['Python', 'Pandas', 'Power BI'],
+    imageAlt:
+      'Screenshot of a retail sales dashboard with revenue trends, top products, and KPI cards.',
     image: PlaceHolderImages.find(i => i.id === 'portfolio-dashboard'),
   },
   {
@@ -26,6 +28,8 @@ const projects = [
     description:
       'A machine learning model that predicts which customers are likely to churn, enabling proactive retention strategies for a SaaS company.',
     tech: ['Scikit-learn', 'TensorFlow', 'Flask'],
+    imageAlt:
+      'Model evaluation chart showing customer churn risk segments for a SaaS platform.',
     image: PlaceHolderImages.find(i => i.id === 'portfolio-churn'),
   },
   {
@@ -33,13 +37,15 @@ const projects = [
     description:
       'An AI-powered tool that allows users to upload CSV files and ask questions in natural language to get instant data analysis and visualizations.',
     tech: ['LLMs', 'LangChain', 'Next.js'],
+    imageAlt:
+      'Chat-based analytics interface where users ask questions about uploaded CSV data.',
     image: PlaceHolderImages.find(i => i.id === 'portfolio-ai-analyst'),
   },
 ];
 
 export default function Portfolio() {
   return (
-    <section id="portfolio" className="py-20 sm:py-32 bg-secondary/50">
+    <section id="work" className="bg-secondary/50 py-20 sm:py-32">
       <div className="container mx-auto px-4">
         <div className="text-center">
           <h2 className="font-headline text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
@@ -59,7 +65,7 @@ export default function Portfolio() {
                 <div className="aspect-video overflow-hidden">
                   <Image
                     src={project.image.imageUrl}
-                    alt={project.title}
+                    alt={project.imageAlt}
                     width={600}
                     height={400}
                     className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
@@ -80,9 +86,7 @@ export default function Portfolio() {
               </CardContent>
               <CardFooter className="flex flex-wrap gap-2">
                 {project.tech.map(t => (
-                  <Badge key={t} variant="secondary">
-                    {t}
-                  </Badge>
+                  <TechTag key={t} label={t} />
                 ))}
               </CardFooter>
             </Card>

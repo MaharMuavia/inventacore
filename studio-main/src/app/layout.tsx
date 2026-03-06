@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
+import ChatWidget from '@/components/shared/chat-widget';
 import FloatingButtons from '@/components/shared/floating-buttons';
 import Header from '@/components/landing/header';
 import Footer from '@/components/landing/footer';
@@ -49,6 +50,7 @@ export default function RootLayout({
         <main className="flex-1">{children}</main>
         <Footer />
         <Toaster />
+        <ChatWidget />
         <FloatingButtons />
       </body>
     </html>

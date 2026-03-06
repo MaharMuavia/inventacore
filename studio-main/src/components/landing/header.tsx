@@ -12,12 +12,11 @@ import { usePathname } from 'next/navigation';
 import { LogoIcon } from '../icons/logo-icon';
 
 const navLinks = [
+  { href: '/#home', label: 'Home' },
   { href: '/#services', label: 'Services' },
-  { href: '/portfolio', label: 'Portfolio' },
-  { href: '/team', label: 'Team' },
-  { href: '/pricing', label: 'Pricing' },
-  { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/#process', label: 'Process' },
+  { href: '/#work', label: 'Work' },
+  { href: '/#contact', label: 'Contact' },
 ];
 
 export default function Header() {
@@ -28,6 +27,36 @@ export default function Header() {
     setOpen(false);
   }, [pathname]);
 
+  const handleNavClick = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
+    const [, hash = ''] = href.split('#');
+    if (!hash) {
+      return;
+    }
+
+    if (pathname !== '/') {
+      return;
+    }
+
+    event.preventDefault();
+    if (hash === 'home') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.history.replaceState(null, '', '/#home');
+      setOpen(false);
+      return;
+    }
+
+    const target = document.getElementById(hash);
+    if (!target) {
+      return;
+    }
+
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    window.history.replaceState(null, '', `/#${hash}`);
+    setOpen(false);
+  };
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -44,6 +73,7 @@ export default function Header() {
               <Link
                 key={link.href}
                 href={link.href}
+                onClick={event => handleNavClick(event, link.href)}
                 className="transition-colors hover:text-foreground/80 text-foreground/60"
               >
                 {link.label}
@@ -76,6 +106,7 @@ export default function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
+                  onClick={event => handleNavClick(event, link.href)}
                   className="transition-colors hover:text-foreground/80 text-foreground/60"
                 >
                   {link.label}

@@ -7,13 +7,13 @@ import { Badge } from '@/components/ui/badge';
 import {
   Card,
   CardContent,
-  CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import { TechTag } from '@/components/shared/tech-tag';
 
 const allProjects = [
   {
@@ -156,7 +156,7 @@ export default function PortfolioClientPage() {
                   <div className="aspect-video overflow-hidden">
                     <Image
                       src={project.image.imageUrl}
-                      alt={project.title}
+                      alt={`${project.title}: ${project.image.description}`}
                       width={600}
                       height={400}
                       className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
@@ -184,9 +184,7 @@ export default function PortfolioClientPage() {
                 </CardContent>
                 <CardFooter className="flex flex-wrap gap-2">
                     {(project.tools)?.map(t => (
-                      <Badge key={t} variant="outline">
-                        {t}
-                      </Badge>
+                      <TechTag key={t} label={t} variant="outline" />
                     ))}
                 </CardFooter>
               </Card>

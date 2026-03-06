@@ -4,7 +4,7 @@ import Link from 'next/link';
 
 export default function Hero() {
   return (
-    <section className="relative w-full overflow-hidden py-20 md:py-32">
+    <section id="home" className="relative w-full overflow-hidden py-20 md:py-32">
       {/* Animated Background */}
       <div className="absolute inset-0 z-[-1]">
         <div className="absolute inset-0 bg-background" />
