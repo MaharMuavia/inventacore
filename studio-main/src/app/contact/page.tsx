@@ -9,7 +9,7 @@ import {
 } from '@/components/ui/card';
 import { LeadForm } from '@/components/shared/lead-form';
 import { EmailLinkButton } from '@/components/shared/email-link';
-import { Mail, MessageCircle } from 'lucide-react';
+import { Mail, MessageCircle, MapPin } from 'lucide-react';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
@@ -87,6 +87,25 @@ export default function ContactPage() {
                     </div>
                   </div>
                 </Link>
+              </Card>
+
+              <Card className="group transition-all duration-300 ease-in-out hover:bg-secondary/30 hover:border-primary/30">
+                <div className="block p-6 h-full">
+                  <div className="flex items-start gap-4">
+                    <div className="rounded-full bg-primary/10 p-3 group-hover:bg-primary/20 transition-colors">
+                      <MapPin className="w-8 h-8 text-primary" />
+                    </div>
+                    <div>
+                      <h3 className="text-xl font-bold">Location</h3>
+                      <p className="text-muted-foreground">
+                        Islamabad, Pakistan — serving clients worldwide.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="mt-4 text-sm text-muted-foreground">
+                    Remote-first; available for in-person meetings in Islamabad on request.
+                  </div>
+                </div>
               </Card>
             </div>
 

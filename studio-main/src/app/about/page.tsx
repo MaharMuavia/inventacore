@@ -13,6 +13,7 @@ import {
   UploadCloud,
   Sigma,
   Zap,
+  MapPin,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -117,6 +118,33 @@ const processSteps = [
   { icon: <Wrench className="h-8 w-8" />, name: 'Optimize & Support' },
 ];
 
+const teamHighlights = [
+  {
+    name: 'Muhammad Muavia',
+    role: 'Founder & Lead Data Scientist',
+    focus:
+      "Leads AI strategy, LLM systems, and analytics delivery for students, startups, and businesses.",
+  },
+  {
+    name: 'Imran Shah Kazmi',
+    role: 'Senior Data Scientist',
+    focus:
+      'Transforms complex datasets into predictive models and actionable insights.',
+  },
+  {
+    name: 'Tayyaba Shehezad',
+    role: 'Machine Learning Engineer',
+    focus:
+      'Builds and optimizes ML pipelines to ensure accuracy, robustness, and scalability.',
+  },
+  {
+    name: 'Hasnain Ali',
+    role: 'AI Systems Engineer',
+    focus:
+      'Ships AI integrations and automation workflows that scale in production environments.',
+  },
+];
+
 export default function AboutPage() {
   return (
     <>
@@ -141,6 +169,10 @@ export default function AboutPage() {
             startups, and businesses transform data into insights, predictions,
             and intelligent systems.
           </p>
+          <div className="mt-4 flex items-center justify-center gap-3 text-sm font-medium text-primary">
+            <MapPin className="h-4 w-4" />
+            <span>Based in Islamabad, Pakistan • Serving clients worldwide</span>
+          </div>
         </div>
       </section>
 
@@ -186,6 +218,30 @@ export default function AboutPage() {
               </CardContent>
             </Card>
           </div>
+        </div>
+      </section>
+
+      {/* Location */}
+      <section className="py-16">
+        <div className="container mx-auto px-4">
+          <Card className="max-w-3xl mx-auto bg-secondary/30">
+            <CardHeader className="flex flex-row items-center gap-3">
+              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-primary/10 text-primary">
+                <MapPin className="h-5 w-5" />
+              </div>
+              <div>
+                <CardTitle>Our Location</CardTitle>
+                <CardDescription>Local presence, global delivery</CardDescription>
+              </div>
+            </CardHeader>
+            <CardContent className="text-muted-foreground">
+              <p>
+                We are headquartered in <strong>Islamabad, Pakistan</strong> and operate
+                remotely with clients across North America, Europe, and the Middle East.
+                Our distributed team ensures responsive collaboration regardless of time zone.
+              </p>
+            </CardContent>
+          </Card>
         </div>
       </section>
 
@@ -272,6 +328,40 @@ export default function AboutPage() {
                 <h3 className="mt-4 font-semibold">{step.name}</h3>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Team Snapshot */}
+      <section className="py-20">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className="font-headline text-3xl font-bold">Meet the Team</h2>
+          <p className="mt-4 max-w-3xl mx-auto text-lg text-muted-foreground">
+            A multidisciplinary crew of AI engineers, data scientists, and builders crafting
+            solutions from Islamabad for partners around the world.
+          </p>
+          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {teamHighlights.map(member => (
+              <Card
+                key={member.name}
+                className="h-full text-left transition-all duration-200 hover:-translate-y-1 hover:shadow-lg"
+              >
+                <CardHeader>
+                  <CardTitle className="text-xl">{member.name}</CardTitle>
+                  <CardDescription className="font-semibold text-primary">
+                    {member.role}
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="text-sm text-muted-foreground">
+                  {member.focus}
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+          <div className="mt-8">
+            <Button asChild variant="outline">
+              <Link href="/team">See the full team</Link>
+            </Button>
           </div>
         </div>
       </section>
