@@ -10,6 +10,7 @@ import {
   MessageCircle,
 } from 'lucide-react';
 import { ReactNode } from 'react';
+import Script from 'next/script';
 
 import {
   Card,
@@ -198,9 +199,40 @@ const faqSections: {
   },
 ];
 
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'What is InventaCore?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'A custom AI development and data science company helping students, startups, and businesses turn raw data into intelligent, actionable solutions.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Where are you based?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'We are headquartered in Islamabad, Pakistan and operate remotely, serving clients worldwide.',
+      },
+    },
+  ],
+};
+
 export default function FAQPage() {
   return (
     <div className="w-full">
+      <Script
+        id="faq-schema"
+        type="application/ld+json"
+        strategy="afterInteractive"
+      >
+        {JSON.stringify(faqSchema)}
+      </Script>
+
       {/* Hero */}
       <section className="relative w-full overflow-hidden py-20 md:py-28">
         <div className="absolute inset-0 z-[-1]">
