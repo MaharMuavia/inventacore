@@ -1,8 +1,8 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { LeadForm } from '@/components/shared/lead-form';
-import { EmailLinkButton } from '@/components/shared/email-link';
 import { Mail, MessageCircle } from 'lucide-react';
+import { EmailLinkButton } from '@/components/shared/email-link';
 
 export default function Cta() {
   return (
@@ -32,8 +32,6 @@ export default function Cta() {
                 </Button>
                 <EmailLinkButton
                   variant="outline"
-                  size="default"
-                  subject="Project Inquiry - InventaCore"
                   icon={<Mail className="mr-2 h-4 w-4" />}
                 >
                   Email Us

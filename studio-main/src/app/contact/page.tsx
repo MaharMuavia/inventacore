@@ -55,7 +55,6 @@ export default function ContactPage() {
                     <EmailLinkButton
                       variant="link"
                       className="font-semibold text-accent group-hover:underline p-0"
-                      subject="Project Inquiry - InventaCore"
                       icon={<Mail className="mr-2 h-4 w-4" />}
                     >
                       contact@inventacore.org

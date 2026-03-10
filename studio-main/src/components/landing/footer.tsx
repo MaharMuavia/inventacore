@@ -93,7 +93,6 @@ export default function Footer() {
                     variant="link"
                     size="sm"
                     className="text-muted-foreground hover:text-foreground p-0"
-                    subject="Project Inquiry - InventaCore"
                     icon={<Mail className="h-4 w-4" />}
                   >
                     Email Us

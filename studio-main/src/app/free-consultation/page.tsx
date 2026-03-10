@@ -12,10 +12,10 @@ import {
   Mail,
   MessageCircle,
 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { LeadForm } from '@/components/shared/lead-form';
 import { EmailLinkButton } from '@/components/shared/email-link';
+import { Button } from '@/components/ui/button';
 
 export const metadata: Metadata = {
   title: 'Free AI & Data Science Consultation',
@@ -161,11 +161,7 @@ export default function FreeConsultationPage() {
                   <MessageCircle className="mr-2" /> Chat on WhatsApp
                 </a>
               </Button>
-              <EmailLinkButton
-                variant="outline"
-                subject="Consultation Request - InventaCore"
-                icon={<Mail className="mr-2" />}
-              >
+              <EmailLinkButton variant="outline" icon={<Mail className="mr-2" />}>
                 Email Us
               </EmailLinkButton>
             </div>
