@@ -1,5 +1,4 @@
 import { Github, Linkedin } from 'lucide-react';
-import Link from 'next/link';
 import { LogoIcon } from '../icons/logo-icon';
 
 export default function Footer() {
@@ -8,30 +7,30 @@ export default function Footer() {
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
           <div className="md:col-span-1">
-            <Link href="/" className="flex items-center space-x-2">
+            <a href="/" className="flex items-center space-x-2">
               <LogoIcon className="h-8 w-8" />
               <span className="text-xl font-bold">InventaCore</span>
-            </Link>
+            </a>
             <p className="mt-4 text-sm text-muted-foreground">
               Turning raw data into intelligent, AI-driven solutions.
             </p>
             <div className="mt-6 flex space-x-4">
-              <Link
+              <a
                 href="https://github.com/MaharMuavia"
                 target='_blank'
                 aria-label="InventaCore on GitHub"
                 className="text-muted-foreground hover:text-foreground"
               >
                 <Github className="h-6 w-6" />
-              </Link>
-              <Link
+              </a>
+              <a
                 href="https://www.linkedin.com/in/maharmuavia"
                 target='_blank'
                 aria-label="InventaCore on LinkedIn"
                 className="text-muted-foreground hover:text-foreground"
               >
                 <Linkedin className="h-6 w-6" />
-              </Link>
+              </a>
             </div>
           </div>
           <div className="grid grid-cols-2 gap-8 md:col-span-3 md:grid-cols-3">
@@ -39,28 +38,19 @@ export default function Footer() {
               <h3 className="font-semibold text-foreground">Services</h3>
               <ul className="mt-4 space-y-2">
                 <li>
-                  <Link
-                    href="/#services"
-                    className="text-sm text-muted-foreground hover:text-foreground"
-                  >
+                  <a href="/#services" className="text-sm text-muted-foreground hover:text-foreground">
                     Data Analysis
-                  </Link>
+                  </a>
                 </li>
                 <li>
-                  <Link
-                    href="/#services"
-                    className="text-sm text-muted-foreground hover:text-foreground"
-                  >
+                  <a href="/#services" className="text-sm text-muted-foreground hover:text-foreground">
                     ML Models
-                  </Link>
+                  </a>
                 </li>
                 <li>
-                  <Link
-                    href="/#services"
-                    className="text-sm text-muted-foreground hover:text-foreground"
-                  >
+                  <a href="/#services" className="text-sm text-muted-foreground hover:text-foreground">
                     AI Tools
-                  </Link>
+                  </a>
                 </li>
               </ul>
             </div>
@@ -68,44 +58,29 @@ export default function Footer() {
               <h3 className="font-semibold text-foreground">Company</h3>
               <ul className="mt-4 space-y-2">
                 <li>
-                  <Link
-                    href="/about"
-                    className="text-sm text-muted-foreground hover:text-foreground"
-                  >
+                  <a href="/about" className="text-sm text-muted-foreground hover:text-foreground">
                     About Us
-                  </Link>
+                  </a>
                 </li>
                 <li>
-                  <Link
-                    href="/portfolio"
-                    className="text-sm text-muted-foreground hover:text-foreground"
-                  >
+                  <a href="/portfolio" className="text-sm text-muted-foreground hover:text-foreground">
                     Portfolio
-                  </Link>
+                  </a>
                 </li>
                  <li>
-                  <Link
-                    href="/pricing"
-                    className="text-sm text-muted-foreground hover:text-foreground"
-                  >
+                  <a href="/pricing" className="text-sm text-muted-foreground hover:text-foreground">
                     Pricing
-                  </Link>
+                  </a>
                 </li>
                 <li>
-                  <Link
-                    href="/privacy-policy"
-                    className="text-sm text-muted-foreground hover:text-foreground"
-                  >
+                  <a href="/privacy-policy" className="text-sm text-muted-foreground hover:text-foreground">
                     Privacy Policy
-                  </Link>
+                  </a>
                 </li>
                 <li>
-                  <Link
-                    href="/terms-of-service"
-                    className="text-sm text-muted-foreground hover:text-foreground"
-                  >
+                  <a href="/terms-of-service" className="text-sm text-muted-foreground hover:text-foreground">
                     Terms of Service
-                  </Link>
+                  </a>
                 </li>
               </ul>
             </div>
@@ -113,22 +88,22 @@ export default function Footer() {
               <h3 className="font-semibold text-foreground">Contact</h3>
               <ul className="mt-4 space-y-2">
                 <li>
-                  <Link
+                  <a
                     href="mailto:contact@inventacore.org?subject=Project%20Inquiry%20-%20InventaCore"
                     className="text-sm text-muted-foreground hover:text-foreground"
                   >
                     Email Us
-                  </Link>
+                  </a>
                 </li>
                 <li>
-                  <Link
+                  <a
                     href="https://wa.me/923266890766"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-sm text-muted-foreground hover:text-foreground"
                   >
                     WhatsApp
-                  </Link>
+                  </a>
                 </li>
               </ul>
             </div>

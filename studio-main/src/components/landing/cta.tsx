@@ -2,7 +2,6 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { LeadForm } from '@/components/shared/lead-form';
 import { Mail, MessageCircle } from 'lucide-react';
-import Link from 'next/link';
 
 export default function Cta() {
   return (
@@ -21,22 +20,20 @@ export default function Cta() {
 
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button asChild variant="outline">
-                  <Link
+                  <a
                     href="https://wa.me/923266890766"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
                     <MessageCircle className="mr-2 h-4 w-4" />
                     Chat on WhatsApp
-                  </Link>
+                  </a>
                 </Button>
                 <Button asChild variant="outline">
-                  <Link
-                    href="mailto:contact@inventacore.org?subject=Project%20Inquiry%20-%20InventaCore"
-                  >
+                  <a href="mailto:contact@inventacore.org?subject=Project%20Inquiry%20-%20InventaCore">
                     <Mail className="mr-2 h-4 w-4" />
                     Email Us
-                  </Link>
+                  </a>
                 </Button>
               </div>
 

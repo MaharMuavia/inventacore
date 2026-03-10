@@ -15,7 +15,6 @@ import {
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { LeadForm } from '@/components/shared/lead-form';
-import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: 'Free AI & Data Science Consultation',
@@ -153,20 +152,18 @@ export default function FreeConsultationPage() {
             <h3 className="text-lg font-semibold">Prefer instant contact?</h3>
             <div className="mt-4 flex justify-center gap-4">
               <Button asChild>
-                <Link
+                <a
                   href="https://wa.me/923266890766"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   <MessageCircle className="mr-2" /> Chat on WhatsApp
-                </Link>
+                </a>
               </Button>
               <Button asChild variant="outline">
-                <Link
-                  href="mailto:contact@inventacore.org?subject=Consultation%20Request%20-%20InventaCore"
-                >
+                <a href="mailto:contact@inventacore.org?subject=Consultation%20Request%20-%20InventaCore">
                   <Mail className="mr-2" /> Email Us
-                </Link>
+                </a>
               </Button>
             </div>
           </div>
