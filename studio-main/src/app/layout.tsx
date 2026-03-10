@@ -43,8 +43,8 @@ export default function RootLayout({
     <html
       lang="en"
       className={`dark ${spaceGrotesk.variable}`}
-      style={{ scrollBehavior: 'smooth' }}
-    >
+  style={{ scrollBehavior: 'smooth' }}
+>
       <head>
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-5MK2HTLCYB"
@@ -58,6 +58,30 @@ export default function RootLayout({
 
             gtag('config', 'G-5MK2HTLCYB');
           `}
+        </Script>
+        <Script
+          id="schema-professional-service"
+          type="application/ld+json"
+          strategy="afterInteractive"
+        >
+          {JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'ProfessionalService',
+            name: 'InventaCore',
+            description:
+              'Custom AI Development, Data Science, and Machine Learning solutions for students, startups, and businesses.',
+            url: 'https://inventacore.org',
+            email: 'contact@inventacore.org',
+            telephone: '+923266890766',
+            serviceType: [
+              'AI Development',
+              'Data Analysis',
+              'Machine Learning',
+              'Website Development',
+            ],
+            areaServed: 'Worldwide',
+            founder: 'InventaCore Team',
+          })}
         </Script>
       </head>
       <body className="font-body antialiased flex flex-col min-h-screen">
