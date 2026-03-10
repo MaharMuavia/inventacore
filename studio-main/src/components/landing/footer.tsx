@@ -64,6 +64,11 @@ export default function Footer() {
                   </a>
                 </li>
                 <li>
+                  <a href="/blog" className="text-sm text-muted-foreground hover:text-foreground">
+                    Blog
+                  </a>
+                </li>
+                <li>
                   <a href="/portfolio" className="text-sm text-muted-foreground hover:text-foreground">
                     Portfolio
                   </a>
