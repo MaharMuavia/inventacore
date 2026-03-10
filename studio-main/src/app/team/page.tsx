@@ -52,7 +52,13 @@ const teamMembers = [
       'Deep Learning',
       'Scikit-learn',
     ],
-    image: null,
+    image: {
+      id: 'team-tayyaba-shehezad',
+      description: 'Profile photo of Tayyaba Shehezad.',
+      imageUrl:
+        'https://idvxgezfhhhosycrotcy.supabase.co/storage/v1/object/public/uploads/tayyaba%20shehzad.jpeg',
+      imageHint: 'woman professional portrait',
+    },
   },
   {
     name: 'Hasnain Ali',

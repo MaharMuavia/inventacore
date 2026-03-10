@@ -75,14 +75,6 @@ export default function Footer() {
                     About Us
                   </Link>
                 </li>
-                 <li>
-                  <Link
-                    href="/team"
-                    className="text-sm text-muted-foreground hover:text-foreground"
-                  >
-                    Team
-                  </Link>
-                </li>
                 <li>
                   <Link
                     href="/portfolio"
