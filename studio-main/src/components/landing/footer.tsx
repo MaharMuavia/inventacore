@@ -114,9 +114,7 @@ export default function Footer() {
               <ul className="mt-4 space-y-2">
                 <li>
                   <Link
-                    href="https://mail.google.com/mail/?view=cm&fs=1&to=contact@inventacore.org"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href="mailto:contact@inventacore.org?subject=Project%20Inquiry%20-%20InventaCore"
                     className="text-sm text-muted-foreground hover:text-foreground"
                   >
                     Email Us

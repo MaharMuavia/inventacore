@@ -32,9 +32,7 @@ export default function Cta() {
                 </Button>
                 <Button asChild variant="outline">
                   <Link
-                    href="https://mail.google.com/mail/?view=cm&fs=1&to=contact@inventacore.org"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href="mailto:contact@inventacore.org?subject=Project%20Inquiry%20-%20InventaCore"
                   >
                     <Mail className="mr-2 h-4 w-4" />
                     Email Us
