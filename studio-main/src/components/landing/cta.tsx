@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { LeadForm } from '@/components/shared/lead-form';
+import { EmailLinkButton } from '@/components/shared/email-link';
 import { Mail, MessageCircle } from 'lucide-react';
 
 export default function Cta() {
@@ -29,12 +30,14 @@ export default function Cta() {
                     Chat on WhatsApp
                   </a>
                 </Button>
-                <Button asChild variant="outline">
-                  <a href="mailto:contact@inventacore.org?subject=Project%20Inquiry%20-%20InventaCore">
-                    <Mail className="mr-2 h-4 w-4" />
-                    Email Us
-                  </a>
-                </Button>
+                <EmailLinkButton
+                  variant="outline"
+                  size="default"
+                  subject="Project Inquiry - InventaCore"
+                  icon={<Mail className="mr-2 h-4 w-4" />}
+                >
+                  Email Us
+                </EmailLinkButton>
               </div>
 
               <p className="mt-6 text-sm text-muted-foreground">

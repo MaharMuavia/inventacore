@@ -15,6 +15,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { LeadForm } from '@/components/shared/lead-form';
+import { EmailLinkButton } from '@/components/shared/email-link';
 
 export const metadata: Metadata = {
   title: 'Free AI & Data Science Consultation',
@@ -160,11 +161,13 @@ export default function FreeConsultationPage() {
                   <MessageCircle className="mr-2" /> Chat on WhatsApp
                 </a>
               </Button>
-              <Button asChild variant="outline">
-                <a href="mailto:contact@inventacore.org?subject=Consultation%20Request%20-%20InventaCore">
-                  <Mail className="mr-2" /> Email Us
-                </a>
-              </Button>
+              <EmailLinkButton
+                variant="outline"
+                subject="Consultation Request - InventaCore"
+                icon={<Mail className="mr-2" />}
+              >
+                Email Us
+              </EmailLinkButton>
             </div>
           </div>
         </div>

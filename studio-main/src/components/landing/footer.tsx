@@ -1,5 +1,6 @@
-import { Github, Linkedin } from 'lucide-react';
+import { Github, Linkedin, Mail } from 'lucide-react';
 import { LogoIcon } from '../icons/logo-icon';
+import { EmailLinkButton } from '../shared/email-link';
 
 export default function Footer() {
   return (
@@ -88,12 +89,15 @@ export default function Footer() {
               <h3 className="font-semibold text-foreground">Contact</h3>
               <ul className="mt-4 space-y-2">
                 <li>
-                  <a
-                    href="mailto:contact@inventacore.org?subject=Project%20Inquiry%20-%20InventaCore"
-                    className="text-sm text-muted-foreground hover:text-foreground"
+                  <EmailLinkButton
+                    variant="link"
+                    size="sm"
+                    className="text-muted-foreground hover:text-foreground p-0"
+                    subject="Project Inquiry - InventaCore"
+                    icon={<Mail className="h-4 w-4" />}
                   >
                     Email Us
-                  </a>
+                  </EmailLinkButton>
                 </li>
                 <li>
                   <a

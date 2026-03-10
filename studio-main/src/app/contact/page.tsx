@@ -8,6 +8,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { LeadForm } from '@/components/shared/lead-form';
+import { EmailLinkButton } from '@/components/shared/email-link';
 import { Mail, MessageCircle } from 'lucide-react';
 import Link from 'next/link';
 
@@ -38,10 +39,7 @@ export default function ContactPage() {
             {/* Contact Options */}
             <div className="space-y-6">
               <Card className="group transition-all duration-300 ease-in-out hover:bg-secondary/30 hover:border-primary/30">
-                <a
-                  href="mailto:contact@inventacore.org?subject=Project%20Inquiry%20-%20InventaCore"
-                  className="block p-6 h-full"
-                >
+                <div className="block p-6 h-full">
                   <div className="flex items-start gap-4">
                     <div className="rounded-full bg-primary/10 p-3 group-hover:bg-primary/20 transition-colors">
                       <Mail className="w-8 h-8 text-primary" />
@@ -53,10 +51,17 @@ export default function ContactPage() {
                       </p>
                     </div>
                   </div>
-                  <p className="mt-4 font-semibold text-accent group-hover:underline">
-                    contact@inventacore.org
-                  </p>
-                </a>
+                  <div className="mt-4">
+                    <EmailLinkButton
+                      variant="link"
+                      className="font-semibold text-accent group-hover:underline p-0"
+                      subject="Project Inquiry - InventaCore"
+                      icon={<Mail className="mr-2 h-4 w-4" />}
+                    >
+                      contact@inventacore.org
+                    </EmailLinkButton>
+                  </div>
+                </div>
               </Card>
 
               <Card className="group transition-all duration-300 ease-in-out hover:bg-secondary/30 hover:border-primary/30">
