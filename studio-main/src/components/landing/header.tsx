@@ -17,6 +17,7 @@ const navLinks = [
   { href: '/#process', label: 'Process' },
   { href: '/#work', label: 'Work' },
   { href: '/team', label: 'Team' },
+  { href: '/faq', label: 'FAQ' },
   { href: '/#contact', label: 'Contact' },
 ];
 

@@ -68,6 +68,11 @@ export default function Footer() {
                     Portfolio
                   </a>
                 </li>
+                <li>
+                  <a href="/faq" className="text-sm text-muted-foreground hover:text-foreground">
+                    FAQ
+                  </a>
+                </li>
                  <li>
                   <a href="/pricing" className="text-sm text-muted-foreground hover:text-foreground">
                     Pricing
