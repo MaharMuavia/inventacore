@@ -1,10 +1,17 @@
 import type { Metadata } from 'next';
+import { Space_Grotesk } from 'next/font/google';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
-import ChatWidget from '@/components/shared/chat-widget';
-import FloatingButtons from '@/components/shared/floating-buttons';
 import Header from '@/components/landing/header';
 import Footer from '@/components/landing/footer';
+import DeferredClientWidgets from '@/components/shared/deferred-client-widgets';
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700'],
+  variable: '--font-space-grotesk',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   title: {
@@ -32,26 +39,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark" style={{ scrollBehavior: 'smooth' }}>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html
+      lang="en"
+      className={`dark ${spaceGrotesk.variable}`}
+      style={{ scrollBehavior: 'smooth' }}
+    >
       <body className="font-body antialiased flex flex-col min-h-screen">
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
         <Toaster />
-        <ChatWidget />
-        <FloatingButtons />
+        <DeferredClientWidgets />
       </body>
     </html>
   );

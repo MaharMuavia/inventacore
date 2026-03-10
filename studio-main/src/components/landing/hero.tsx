@@ -9,7 +9,7 @@ export default function Hero() {
       <div className="absolute inset-0 z-[-1]">
         <div className="absolute inset-0 bg-background" />
         <div
-          className="absolute bottom-0 left-1/2 top-0 w-full max-w-[100vw] -translate-x-1/2 animate-pulse-gradient rounded-full"
+          className="absolute bottom-0 left-1/2 top-0 w-full max-w-[100vw] -translate-x-1/2 rounded-full motion-safe:animate-pulse-gradient"
           style={{
             background:
               'radial-gradient(circle at center, hsl(var(--primary) / 0.1), transparent 40%)',
