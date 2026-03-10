@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Github, Linkedin } from 'lucide-react';
+import Script from 'next/script';
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -113,9 +114,73 @@ const expertiseBadges = [
   'Research-Driven Solutions',
 ];
 
+const teamSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'InventaCore Team',
+  itemListElement: [
+    {
+      '@type': 'Person',
+      name: 'Muhammad Muavia',
+      jobTitle: 'Founder & Lead Data Scientist',
+      worksFor: { '@type': 'Organization', name: 'InventaCore' },
+      knowsAbout: ['Machine Learning', 'Data Science', 'AI', 'LLM Systems', 'Python'],
+    },
+    {
+      '@type': 'Person',
+      name: 'Imran Shah Kazmi',
+      jobTitle: 'Senior Data Scientist',
+      worksFor: { '@type': 'Organization', name: 'InventaCore' },
+      knowsAbout: ['Data Analytics', 'Predictive Modeling', 'Feature Engineering'],
+    },
+    {
+      '@type': 'Person',
+      name: 'Tayyaba Shehezad',
+      jobTitle: 'Machine Learning Engineer',
+      worksFor: { '@type': 'Organization', name: 'InventaCore' },
+      knowsAbout: ['Model Optimization', 'Deep Learning', 'Scikit-learn'],
+    },
+    {
+      '@type': 'Person',
+      name: 'Hasnain Ali',
+      jobTitle: 'AI Systems Engineer',
+      worksFor: { '@type': 'Organization', name: 'InventaCore' },
+      knowsAbout: ['LLM Integration', 'API Development', 'FastAPI', 'AI Automation'],
+    },
+    {
+      '@type': 'Person',
+      name: 'M. Shahan Subhani',
+      jobTitle: 'Full Stack & AI Solutions Developer',
+      worksFor: { '@type': 'Organization', name: 'InventaCore' },
+      knowsAbout: ['Frontend Development', 'Backend APIs', 'Cloud Deployment'],
+    },
+    {
+      '@type': 'Person',
+      name: 'M Abdullah Bin Shakil',
+      jobTitle: 'Web Developer',
+      worksFor: { '@type': 'Organization', name: 'InventaCore' },
+      knowsAbout: ['Frontend Development', 'JavaScript', 'HTML', 'CSS'],
+    },
+    {
+      '@type': 'Person',
+      name: 'Umar Ahmad',
+      jobTitle: 'Full Stack Developer',
+      worksFor: { '@type': 'Organization', name: 'InventaCore' },
+      knowsAbout: ['Frontend Development', 'Backend Development', 'API Integration'],
+    },
+  ],
+};
+
 export default function TeamPage() {
   return (
     <>
+      <Script
+        id="team-schema"
+        type="application/ld+json"
+        strategy="afterInteractive"
+      >
+        {JSON.stringify(teamSchema)}
+      </Script>
       {/* Hero Section */}
       <section className="relative w-full overflow-hidden py-14 sm:py-20 md:py-32">
         <div className="absolute inset-0 z-[-1]">

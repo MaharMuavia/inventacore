@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import Script from 'next/script';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -79,8 +80,47 @@ const transparencyPoints = [
 
 
 export default function PricingPage() {
+  const pricingSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'InventaCore Pricing Plans',
+    itemListElement: [
+      {
+        '@type': 'Offer',
+        name: 'Starter Plan',
+        description:
+          'For students and individuals starting with data. Includes basic data analysis, EDA, report generation, and email support.',
+        eligibleCustomerType: 'Students and Individuals',
+        seller: { '@type': 'Organization', name: 'InventaCore' },
+      },
+      {
+        '@type': 'Offer',
+        name: 'Professional Plan',
+        description:
+          'For startups and researchers. Includes ML model development, dashboards, business website, and priority support.',
+        eligibleCustomerType: 'Startups and Researchers',
+        seller: { '@type': 'Organization', name: 'InventaCore' },
+      },
+      {
+        '@type': 'Offer',
+        name: 'Enterprise Plan',
+        description:
+          'For businesses needing scalable AI systems. Includes custom AI/LLM tools, API development, and dedicated consultation.',
+        eligibleCustomerType: 'Enterprises and Large Businesses',
+        seller: { '@type': 'Organization', name: 'InventaCore' },
+      },
+    ],
+  };
+
   return (
     <>
+      <Script
+        id="pricing-schema"
+        type="application/ld+json"
+        strategy="afterInteractive"
+      >
+        {JSON.stringify(pricingSchema)}
+      </Script>
       {/* Hero Section */}
       <section className="w-full py-20 md:py-32 bg-secondary/30">
         <div className="container mx-auto px-4 text-center">

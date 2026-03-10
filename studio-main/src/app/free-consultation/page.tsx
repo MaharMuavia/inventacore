@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import Script from 'next/script';
 import {
   Briefcase,
   Check,
@@ -65,8 +66,36 @@ const whoIsThisFor = [
 ];
 
 export default function FreeConsultationPage() {
+  const consultationSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Free AI & Data Science Consultation',
+    provider: {
+      '@type': 'Organization',
+      name: 'InventaCore',
+      url: 'https://inventacore.org',
+    },
+    description:
+      'Free consultation for students, startups, and businesses. Includes project feasibility analysis, AI/ML approach recommendation, dataset review, and cost estimate.',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+      name: 'Free Consultation',
+    },
+    areaServed: 'Worldwide',
+    serviceType: 'AI and Data Science Consultation',
+  };
+
   return (
     <>
+      <Script
+        id="free-consultation-schema"
+        type="application/ld+json"
+        strategy="afterInteractive"
+      >
+        {JSON.stringify(consultationSchema)}
+      </Script>
       {/* Hero Section */}
       <section className="w-full py-20 md:py-32 bg-secondary/30">
         <div className="container mx-auto px-4 text-center">

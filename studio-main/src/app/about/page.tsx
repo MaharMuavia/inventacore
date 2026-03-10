@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import Script from 'next/script';
 import {
   BrainCircuit,
   BotMessageSquare,
@@ -145,9 +146,33 @@ const teamHighlights = [
   },
 ];
 
+const aboutSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: 'About InventaCore',
+  url: 'https://inventacore.org/about',
+  description:
+    'InventaCore is a modern AI and Data Science company based in Islamabad, Pakistan, focused on solving real-world problems through data analysis, machine learning, and AI-powered tools.',
+  mainEntity: {
+    '@type': 'Organization',
+    name: 'InventaCore',
+    foundingLocation: 'Islamabad, Pakistan',
+    areaServed: 'Worldwide',
+    mission:
+      'To empower individuals and organizations by converting complex data into clear insights and intelligent systems using modern AI technologies.',
+  },
+};
+
 export default function AboutPage() {
   return (
     <>
+      <Script
+        id="about-schema"
+        type="application/ld+json"
+        strategy="afterInteractive"
+      >
+        {JSON.stringify(aboutSchema)}
+      </Script>
       {/* Hero Section */}
       <section className="relative w-full overflow-hidden py-20 md:py-32">
         <div className="absolute inset-0 z-[-1]">
