@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Space_Grotesk } from 'next/font/google';
 import './globals.css';
+import Script from 'next/script';
 import { Toaster } from '@/components/ui/toaster';
 import Header from '@/components/landing/header';
 import Footer from '@/components/landing/footer';
@@ -44,6 +45,21 @@ export default function RootLayout({
       className={`dark ${spaceGrotesk.variable}`}
       style={{ scrollBehavior: 'smooth' }}
     >
+      <head>
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-5MK2HTLCYB"
+          strategy="afterInteractive"
+        />
+        <Script id="google-gtag" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+
+            gtag('config', 'G-5MK2HTLCYB');
+          `}
+        </Script>
+      </head>
       <body className="font-body antialiased flex flex-col min-h-screen">
         <Header />
         <main className="flex-1">{children}</main>
