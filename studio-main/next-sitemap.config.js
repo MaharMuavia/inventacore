@@ -1,12 +1,21 @@
 /** @type {import('next-sitemap').IConfig} */
+const siteUrl = 'https://inventacore.org';
+
 module.exports = {
-  siteUrl: 'https://inventacore.org',
+  siteUrl,
   generateRobotsTxt: true,
-  generateIndexSitemap: false,
+  generateIndexSitemap: true,
   changefreq: 'weekly',
   priority: 0.7,
-  sitemapSize: 7000,
+  sitemapSize: 5000,
+  trailingSlash: false,
   exclude: ['/api/*'],
+  transform: async (_, path) => ({
+    loc: `${siteUrl}${path}`,
+    changefreq: 'weekly',
+    priority: 0.7,
+    lastmod: new Date().toISOString(),
+  }),
   robotsTxtOptions: {
     policies: [
       {
@@ -14,10 +23,6 @@ module.exports = {
         allow: '/',
       },
     ],
-    additionalSitemaps: [
-      'https://inventacore.org/sitemap.xml',
-    ],
-    transformRobotsTxt: async () =>
-      'User-agent: *\nAllow: /\nSitemap: https://inventacore.org/sitemap.xml',
+    additionalSitemaps: [`${siteUrl}/sitemap.xml`],
   },
-}
+};

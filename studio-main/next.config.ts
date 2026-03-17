@@ -1,9 +1,44 @@
 import type {NextConfig} from 'next';
 
+const CANONICAL_DOMAIN = 'https://inventacore.org';
+
 const nextConfig: NextConfig = {
   /* config options here */
+  trailingSlash: false,
   async redirects() {
     return [
+      // Collapse www to the apex domain for all protocols.
+      {
+        source: '/:path*',
+        has: [
+          {
+            type: 'header',
+            key: 'host',
+            value: 'www\\.inventacore\\.org',
+          },
+        ],
+        destination: `${CANONICAL_DOMAIN}/:path*`,
+        permanent: true,
+      },
+      // Enforce HTTPS on the apex domain.
+      {
+        source: '/:path*',
+        has: [
+          {
+            type: 'header',
+            key: 'host',
+            value: 'inventacore\\.org',
+          },
+          {
+            type: 'header',
+            key: 'x-forwarded-proto',
+            value: 'http',
+          },
+        ],
+        destination: `${CANONICAL_DOMAIN}/:path*`,
+        permanent: true,
+      },
+      // Catch any remaining HTTP traffic (e.g., behind proxies without host header matching).
       {
         source: '/:path*',
         has: [
@@ -13,10 +48,10 @@ const nextConfig: NextConfig = {
             value: 'http',
           },
         ],
-        destination: 'https://inventacore.org/:path*',
+        destination: `${CANONICAL_DOMAIN}/:path*`,
         permanent: true,
       },
-    ]
+    ];
   },
   typescript: {
     ignoreBuildErrors: true,

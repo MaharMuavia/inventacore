@@ -15,6 +15,14 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://inventacore.org'),
+  alternates: {
+    canonical: '/',
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
   title: {
     template: '%s | InventaCore',
     default:
@@ -43,8 +51,8 @@ export default function RootLayout({
     <html
       lang="en"
       className={`dark ${spaceGrotesk.variable}`}
-  style={{ scrollBehavior: 'smooth' }}
->
+      style={{ scrollBehavior: 'smooth' }}
+    >
       <head>
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-5MK2HTLCYB"
