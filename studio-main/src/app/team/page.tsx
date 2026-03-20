@@ -69,6 +69,19 @@ const teamMembers = [
     image: null,
   },
   {
+    name: 'Muhammad Fahad',
+    role: 'Web App Developer',
+    bio: 'Muhammad Fahad develops performant web applications, focusing on clean user interfaces, responsive layouts, and smooth integrations across the stack.',
+    skills: ['Next.js', 'React', 'TypeScript', 'UI Implementation'],
+    image: {
+      id: 'team-fahad',
+      description: 'Profile photo of Muhammad Fahad, web app developer.',
+      imageUrl:
+        'https://idvxgezfhhhosycrotcy.supabase.co/storage/v1/object/public/uploads/fahad.jpeg',
+      imageHint: 'male professional portrait',
+    },
+  },
+  {
     name: 'M. Shahan Subhani',
     role: 'Full Stack & AI Solutions Developer',
     bio: 'Shahan Subhani contributes to both frontend and backend AI systems, ensuring seamless user experience and robust infrastructure for data-driven applications.',
@@ -103,19 +116,6 @@ const teamMembers = [
       'Database Design',
     ],
     image: null,
-  },
-  {
-    name: 'Muhammad Fahad',
-    role: 'Web App Developer',
-    bio: 'Muhammad Fahad develops performant web applications, focusing on clean user interfaces, responsive layouts, and smooth integrations across the stack.',
-    skills: ['Next.js', 'React', 'TypeScript', 'UI Implementation'],
-    image: {
-      id: 'team-fahad',
-      description: 'Profile photo of Muhammad Fahad, web app developer.',
-      imageUrl:
-        'https://idvxgezfhhhosycrotcy.supabase.co/storage/v1/object/public/uploads/fahad.jpeg',
-      imageHint: 'male professional portrait',
-    },
   },
 ];
 
@@ -162,6 +162,13 @@ const teamSchema = {
     },
     {
       '@type': 'Person',
+      name: 'Muhammad Fahad',
+      jobTitle: 'Web App Developer',
+      worksFor: { '@type': 'Organization', name: 'InventaCore' },
+      knowsAbout: ['Next.js', 'React', 'TypeScript', 'UI Implementation'],
+    },
+    {
+      '@type': 'Person',
       name: 'M. Shahan Subhani',
       jobTitle: 'Full Stack & AI Solutions Developer',
       worksFor: { '@type': 'Organization', name: 'InventaCore' },
@@ -180,13 +187,6 @@ const teamSchema = {
       jobTitle: 'Full Stack Developer',
       worksFor: { '@type': 'Organization', name: 'InventaCore' },
       knowsAbout: ['Frontend Development', 'Backend Development', 'API Integration'],
-    },
-    {
-      '@type': 'Person',
-      name: 'Muhammad Fahad',
-      jobTitle: 'Web App Developer',
-      worksFor: { '@type': 'Organization', name: 'InventaCore' },
-      knowsAbout: ['Next.js', 'React', 'TypeScript', 'UI Implementation'],
     },
   ],
 };
