@@ -104,6 +104,19 @@ const teamMembers = [
     ],
     image: null,
   },
+  {
+    name: 'Fahad',
+    role: 'Web App Developer',
+    bio: 'Fahad develops performant web applications, focusing on clean user interfaces, responsive layouts, and smooth integrations across the stack.',
+    skills: ['Next.js', 'React', 'TypeScript', 'UI Implementation'],
+    image: {
+      id: 'team-fahad',
+      description: 'Profile photo of Fahad, web app developer.',
+      imageUrl:
+        'https://idvxgezfhhhosycrotcy.supabase.co/storage/v1/object/public/uploads/fahad.jpeg',
+      imageHint: 'male professional portrait',
+    },
+  },
 ];
 
 const expertiseBadges = [
@@ -167,6 +180,13 @@ const teamSchema = {
       jobTitle: 'Full Stack Developer',
       worksFor: { '@type': 'Organization', name: 'InventaCore' },
       knowsAbout: ['Frontend Development', 'Backend Development', 'API Integration'],
+    },
+    {
+      '@type': 'Person',
+      name: 'Fahad',
+      jobTitle: 'Web App Developer',
+      worksFor: { '@type': 'Organization', name: 'InventaCore' },
+      knowsAbout: ['Next.js', 'React', 'TypeScript', 'UI Implementation'],
     },
   ],
 };
