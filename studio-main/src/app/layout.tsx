@@ -40,6 +40,35 @@ export const metadata: Metadata = {
     'LLM Tools',
     'AI Company',
   ],
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: 'https://inventacore.org',
+    siteName: 'InventaCore',
+    title: 'InventaCore | Custom AI Development & Data Science Solutions',
+    description:
+      'Custom AI development, data science, and machine learning solutions built for production.',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'InventaCore brand cover image',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'InventaCore | Custom AI Development & Data Science Solutions',
+    description:
+      'Custom AI development, data science, and machine learning solutions built for production.',
+    images: ['/og-image.png'],
+  },
+  icons: {
+    icon: '/icon.png',
+    shortcut: '/icon.png',
+    apple: '/apple-icon.png',
+  },
 };
 
 export default function RootLayout({
