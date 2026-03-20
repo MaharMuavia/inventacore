@@ -105,13 +105,13 @@ const teamMembers = [
     image: null,
   },
   {
-    name: 'Fahad',
+    name: 'Muhammad Fahad',
     role: 'Web App Developer',
-    bio: 'Fahad develops performant web applications, focusing on clean user interfaces, responsive layouts, and smooth integrations across the stack.',
+    bio: 'Muhammad Fahad develops performant web applications, focusing on clean user interfaces, responsive layouts, and smooth integrations across the stack.',
     skills: ['Next.js', 'React', 'TypeScript', 'UI Implementation'],
     image: {
       id: 'team-fahad',
-      description: 'Profile photo of Fahad, web app developer.',
+      description: 'Profile photo of Muhammad Fahad, web app developer.',
       imageUrl:
         'https://idvxgezfhhhosycrotcy.supabase.co/storage/v1/object/public/uploads/fahad.jpeg',
       imageHint: 'male professional portrait',
@@ -183,7 +183,7 @@ const teamSchema = {
     },
     {
       '@type': 'Person',
-      name: 'Fahad',
+      name: 'Muhammad Fahad',
       jobTitle: 'Web App Developer',
       worksFor: { '@type': 'Organization', name: 'InventaCore' },
       knowsAbout: ['Next.js', 'React', 'TypeScript', 'UI Implementation'],
