@@ -4,7 +4,10 @@ import Link from 'next/link';
 
 export default function Hero() {
   return (
-    <section id="home" className="relative w-full overflow-hidden py-20 md:py-32">
+    <section
+      id="home"
+      className="relative w-full overflow-hidden py-16 sm:py-20 md:py-32"
+    >
       {/* Animated Background */}
       <div className="absolute inset-0 z-[-1]">
         <div className="absolute inset-0 bg-background" />
@@ -17,20 +20,25 @@ export default function Hero() {
         />
       </div>
 
-      <div className="container relative z-10 mx-auto px-4 text-center">
+      <div className="container relative z-10 mx-auto px-4 sm:px-6 text-center">
         <div className="mx-auto max-w-4xl">
-          <h1 className="font-headline text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-7xl">
+          <h1 className="font-headline text-balance text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-7xl">
             From Data to Intelligent AI Solutions
           </h1>
-          <p className="mt-6 text-lg leading-8 text-muted-foreground md:text-xl">
+          <p className="mt-6 text-balance text-base leading-relaxed text-muted-foreground sm:text-lg md:text-xl">
             InventaCore helps students, startups, and businesses analyze data,
             build machine learning models, and develop AI-powered tools.
           </p>
-          <div className="mt-10 flex items-center justify-center gap-x-6">
-            <Button asChild size="lg">
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-center sm:gap-6">
+            <Button asChild size="lg" className="w-full sm:w-auto">
               <Link href="/free-consultation">Get Free Consultation</Link>
             </Button>
-            <Button asChild variant="outline" size="lg">
+            <Button
+              asChild
+              variant="outline"
+              size="lg"
+              className="w-full sm:w-auto"
+            >
               <Link href="/contact">
                 <Phone className="mr-2 h-5 w-5" />
                 Contact Us
