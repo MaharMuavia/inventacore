@@ -44,6 +44,24 @@ const teamMembers = [
     image: PlaceHolderImages.find(i => i.id === 'team-imran-shah-kazmi'),
   },
   {
+    name: 'Dr. Fiasal Shabbir',
+    role: 'Senior Data Scientist',
+    bio: 'Dr. Fiasal Shabbir brings a research-driven approach to data science, combining rigorous statistical analysis, predictive modeling, and business insight to turn complex datasets into clear, decision-ready intelligence.',
+    skills: [
+      'Advanced Analytics',
+      'Predictive Modeling',
+      'Statistical Research',
+      'Machine Learning',
+    ],
+    image: {
+      id: 'team-dr-fiasal-shabbir',
+      description: 'Profile photo of Dr. Fiasal Shabbir, senior data scientist.',
+      imageUrl:
+        'https://idvxgezfhhhosycrotcy.supabase.co/storage/v1/object/public/uploads/faisal.jpeg',
+      imageHint: 'male professional portrait',
+    },
+  },
+  {
     name: 'Ms. Tayyaba Shehezad',
     role: 'Machine Learning Engineer',
     bio: 'Tayyaba Shehezad works on designing and optimizing machine learning models, ensuring accuracy, scalability, and real-world impact across multiple industry use cases.',
@@ -73,13 +91,7 @@ const teamMembers = [
     role: 'Web App Developer',
     bio: 'Muhammad Fahad develops performant web applications, focusing on clean user interfaces, responsive layouts, and smooth integrations across the stack.',
     skills: ['Next.js', 'React', 'TypeScript', 'UI Implementation'],
-    image: {
-      id: 'team-fahad',
-      description: 'Profile photo of Muhammad Fahad, web app developer.',
-      imageUrl:
-        'https://idvxgezfhhhosycrotcy.supabase.co/storage/v1/object/public/uploads/fahad.jpeg',
-      imageHint: 'male professional portrait',
-    },
+    image: null,
   },
   {
     name: 'M. Shahan Subhani',
@@ -145,6 +157,13 @@ const teamSchema = {
       jobTitle: 'Senior Data Scientist',
       worksFor: { '@type': 'Organization', name: 'InventaCore' },
       knowsAbout: ['Data Analytics', 'Predictive Modeling', 'Feature Engineering'],
+    },
+    {
+      '@type': 'Person',
+      name: 'Dr. Fiasal Shabbir',
+      jobTitle: 'Senior Data Scientist',
+      worksFor: { '@type': 'Organization', name: 'InventaCore' },
+      knowsAbout: ['Advanced Analytics', 'Predictive Modeling', 'Statistical Research'],
     },
     {
       '@type': 'Person',

@@ -668,7 +668,7 @@ export const blogPosts: BlogPost[] = [
       "Defined deliverables",
       "Every project begins with a written proposal with clear milestones and measurable outcomes",
       "Full-stack technical depth",
-      "7-person team covering data science, ML, LLM, frontend, backend, and cloud deployment",
+      "8-person team covering data science, ML, LLM, frontend, backend, and cloud deployment",
       "You own everything",
       "Full code, model, and data ownership - NDA available before any discussion begins",
       "Post-delivery support",
