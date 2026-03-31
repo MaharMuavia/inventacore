@@ -44,7 +44,7 @@ const teamMembers = [
     image: PlaceHolderImages.find(i => i.id === 'team-imran-shah-kazmi'),
   },
   {
-    name: 'Dr. Fiasal Shabbir',
+    name: 'Dr. Faisal Shabbir',
     role: 'Senior Data Scientist',
     bio: 'Dr. Fiasal Shabbir brings a research-driven approach to data science, combining rigorous statistical analysis, predictive modeling, and business insight to turn complex datasets into clear, decision-ready intelligence.',
     skills: [
