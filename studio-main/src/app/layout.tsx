@@ -83,6 +83,10 @@ export default function RootLayout({
       style={{ scrollBehavior: 'smooth' }}
     >
       <head>
+        <meta
+          name="p:domain_verify"
+          content="e1593088355d0a7a36cf14d60e4bae9f"
+        />
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-5MK2HTLCYB"
           strategy="afterInteractive"
