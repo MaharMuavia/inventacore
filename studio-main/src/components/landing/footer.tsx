@@ -1,5 +1,7 @@
+import Link from 'next/link';
 import { Github, Linkedin, Mail } from 'lucide-react';
 import { LogoIcon } from '../icons/logo-icon';
+import { Button } from '@/components/ui/button';
 import { EmailLinkButton } from '../shared/email-link';
 
 export default function Footer() {
@@ -34,7 +36,7 @@ export default function Footer() {
               </a>
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-8 md:col-span-3 md:grid-cols-3">
+          <div className="grid grid-cols-2 gap-8 md:col-span-3 md:grid-cols-4">
             <div>
               <h3 className="font-semibold text-foreground">Services</h3>
               <ul className="mt-4 space-y-2">
@@ -94,6 +96,20 @@ export default function Footer() {
                   </a>
                 </li>
               </ul>
+            </div>
+            <div>
+              <h3 className="font-semibold text-foreground">Students</h3>
+              <div className="mt-4 space-y-3">
+                <Button asChild size="sm" variant="secondary" className="w-full justify-start">
+                  <Link href="/students">Student Support</Link>
+                </Button>
+                <Link
+                  href="/european-scholarships"
+                  className="block text-sm text-muted-foreground hover:text-foreground"
+                >
+                  European Scholarships Tracker
+                </Link>
+              </div>
             </div>
             <div>
               <h3 className="font-semibold text-foreground">Contact</h3>

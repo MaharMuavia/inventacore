@@ -1,35 +1,17 @@
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import type { ReactNode } from 'react';
-import {
-  Briefcase,
-  Check,
-  FileText,
-  Github,
-  GraduationCap,
-  Linkedin,
-  MessageSquare,
-  Globe,
-} from 'lucide-react';
+import { Github, Linkedin } from 'lucide-react';
 import Script from 'next/script';
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardFooter,
-  CardTitle,
-} from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export const metadata: Metadata = {
   title: 'Meet the Team | InventaCore',
   description:
-    'Meet the dedicated team of AI engineers, data scientists, and technology professionals behind InventaCore, and discover how we support students with scholarship guidance, mentorship, project support, and a European scholarships tracker.',
+    'Meet the dedicated team of AI engineers, data scientists, and technology professionals behind InventaCore.',
 };
 
 const founder = {
@@ -155,61 +137,6 @@ const expertiseBadges = [
   'LLM-Based Systems',
   'Cloud Deployment',
   'Research-Driven Solutions',
-];
-
-type StudentSupportHighlight = {
-  icon: ReactNode;
-  title: string;
-  description: string;
-  href?: string;
-};
-
-const studentSupportHighlights: StudentSupportHighlight[] = [
-  {
-    icon: <GraduationCap className="h-6 w-6" />,
-    title: 'Scholarship Guidance',
-    description:
-      'Shortlist opportunities and strengthen applications with project-ready storytelling.',
-  },
-  {
-    icon: <Briefcase className="h-6 w-6" />,
-    title: 'Internship Pathways',
-    description:
-      'Prepare for internships, placements, and entry roles with practical guidance.',
-  },
-  {
-    icon: <FileText className="h-6 w-6" />,
-    title: 'Portfolio Reviews',
-    description:
-      'Refine resumes, GitHub profiles, case studies, and final-year project decks.',
-  },
-  {
-    icon: <MessageSquare className="h-6 w-6" />,
-    title: 'Mentorship Sessions',
-    description:
-      'Get feedback from builders working on AI, data, and web products.',
-  },
-  {
-    icon: <Globe className="h-6 w-6" />,
-    title: 'European Scholarships Tracker',
-    description:
-      'Explore curated European university opportunities and verify every deadline on the official source before applying.',
-    href: '/european-scholarships',
-  },
-];
-
-const studentSupportTags = [
-  'University students',
-  'Final-year projects',
-  'Fresh graduates',
-  'Research portfolios',
-];
-
-const studentSupportChecklist = [
-  'Scholarship application guidance and document review',
-  'Internship readiness and interview preparation',
-  'Project, portfolio, and CV polishing',
-  'Mentorship for AI, data, and web development paths',
 ];
 
 const teamSchema = {
@@ -441,101 +368,6 @@ export default function TeamPage() {
                 {expertise}
               </Badge>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Student Support Section */}
-      <section className="relative overflow-hidden py-16 md:py-20">
-        <div className="absolute inset-0 z-[-1]">
-          <div className="absolute inset-0 bg-secondary/20" />
-          <div
-            className="absolute bottom-0 left-1/2 top-0 w-full max-w-[100vw] -translate-x-1/2 rounded-full"
-            style={{
-              background:
-                'radial-gradient(circle at center, hsl(var(--primary) / 0.08), transparent 45%)',
-            }}
-          />
-        </div>
-        <div className="container mx-auto px-4">
-          <div className="rounded-2xl border border-primary/20 bg-card/70 p-6 shadow-2xl shadow-primary/10 sm:p-8 md:p-10">
-            <div className="grid grid-cols-1 gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
-              <div>
-                <Badge
-                  variant="secondary"
-                  className="px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em]"
-                >
-                  For Students
-                </Badge>
-                <h2 className="mt-4 font-headline text-2xl font-bold sm:text-3xl">
-                  Student Growth & Scholarship Guidance
-                </h2>
-                <p className="mt-4 max-w-xl text-sm leading-7 text-muted-foreground sm:text-base">
-                  InventaCore supports ambitious students with scholarship
-                  guidance, internship preparation, portfolio feedback, and
-                  mentorship that reflects the same quality we bring to our
-                  client work.
-                </p>
-
-                <ul className="mt-6 space-y-3">
-                  {studentSupportChecklist.map(item => (
-                    <li key={item} className="flex items-start gap-3 text-sm sm:text-base">
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                        <Check className="h-3.5 w-3.5" />
-                      </span>
-                      <span className="text-muted-foreground">{item}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {studentSupportTags.map(tag => (
-                    <Badge key={tag} variant="outline" className="px-3 py-1">
-                      {tag}
-                    </Badge>
-                  ))}
-                </div>
-
-                <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                  <Button asChild size="lg" className="w-full sm:w-auto">
-                    <Link href="/free-consultation">Talk to Our Team</Link>
-                  </Button>
-                  <Button asChild size="lg" variant="outline" className="w-full sm:w-auto">
-                    <Link href="/contact">Ask About Student Support</Link>
-                  </Button>
-                </div>
-              </div>
-
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {studentSupportHighlights.map(item => (
-                  <Card
-                    key={item.title}
-                    className="h-full border-border/70 bg-background/70 shadow-md transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10"
-                  >
-                    <CardHeader className="space-y-3">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
-                        {item.icon}
-                      </div>
-                      <CardTitle className="text-xl">{item.title}</CardTitle>
-                      <CardDescription>{item.description}</CardDescription>
-                    </CardHeader>
-                    <CardContent className="pt-0">
-                      <p className="text-sm text-muted-foreground">
-                        Built to help students grow with the same strategic,
-                        practical approach InventaCore uses for client work.
-                      </p>
-                    </CardContent>
-                    {item.href && (
-                      <CardFooter className="pt-0">
-                        <Button asChild variant="outline" size="sm" className="w-full">
-                          <Link href={item.href}>Open tracker</Link>
-                        </Button>
-                      </CardFooter>
-                    )}
-                  </Card>
-                ))}
-              </div>
-            </div>
           </div>
         </div>
       </section>
