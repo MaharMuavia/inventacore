@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EU Scholarships Tracker — Muhammad Muavia</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; background: #f5f5f5; color: #222; }
+  .header { background: #1a3a5c; color: white; padding: 20px 24px; }
+  .header h1 { font-size: 20px; font-weight: 700; }
+  .header p { font-size: 13px; opacity: 0.8; margin-top: 4px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 16px; background: #fff; border-bottom: 1px solid #ddd; }
+  .stat { text-align: center; }
+  .stat-num { font-size: 24px; font-weight: 700; }
+  .stat-lbl { font-size: 11px; color: #666; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 16px; background: #fff; border-bottom: 1px solid #eee; }
+  .btn { padding: 5px 14px; font-size: 12px; border: 1px solid #ccc; border-radius: 20px; background: #fff; cursor: pointer; }
+  .btn.active { background: #1a3a5c; color: #fff; border-color: #1a3a5c; }
+  .section-title { font-size: 11px; font-weight: 700; color: #888; letter-spacing: 0.07em; text-transform: uppercase; padding: 14px 16px 6px; }
+  .card { background: #fff; border-left: 4px solid #ccc; margin: 0 12px 10px; border-radius: 6px; padding: 14px 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.07); }
+  .card.urgent { border-left-color: #e53935; }
+  .card.soon { border-left-color: #f59300; }
+  .card.open { border-left-color: #2e7d32; }
+  .card.closed { border-left-color: #aaa; opacity: 0.7; }
+  .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .card-title { font-size: 15px; font-weight: 700; }
+  .card-sub { font-size: 12px; color: #555; margin-top: 2px; }
+  .badge { font-size: 11px; padding: 3px 10px; border-radius: 20px; white-space: nowrap; flex-shrink: 0; font-weight: 600; }
+  .badge-urgent { background: #ffebee; color: #b71c1c; }
+  .badge-soon { background: #fff8e1; color: #e65100; }
+  .badge-open { background: #e8f5e9; color: #1b5e20; }
+  .badge-closed { background: #f5f5f5; color: #888; }
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0; }
+  .tag { font-size: 11px; padding: 2px 8px; border-radius: 4px; font-weight: 500; }
+  .t-funded { background: #e0f2f1; color: #004d40; }
+  .t-moi { background: #ede7f6; color: #4527a0; }
+  .t-ielts { background: #fff3e0; color: #bf360c; }
+  .t-free { background: #e8f5e9; color: #1b5e20; }
+  .t-fee { background: #fff8e1; color: #e65100; }
+  .t-pk { background: #e3f2fd; color: #0d47a1; }
+  .t-nopk { background: #fce4ec; color: #880e4f; }
+  .card-note { font-size: 12px; color: #444; line-height: 1.6; margin-top: 6px; }
+  .card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+  .stipend { font-size: 12px; font-weight: 600; color: #1a3a5c; }
+  .link { font-size: 12px; color: #1565c0; text-decoration: none; }
+  .warn-box { background: #fff3e0; border: 1px solid #f59300; border-radius: 6px; margin: 12px 16px; padding: 10px 14px; font-size: 12px; color: #7f4f00; line-height: 1.6; }
+  @media (max-width: 500px) { .stats { grid-template-columns: repeat(2,1fr); } }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🇪🇺 EU + Switzerland Scholarship Tracker</h1>
+  <p>Muhammad Muavia  · Agentic AI Research · 2026 Intake</p>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="stat-num" id="s-total">0</div><div class="stat-lbl">Total</div></div>
+  <div class="stat"><div class="stat-num" id="s-pk" style="color:#0d47a1">0</div><div class="stat-lbl">Pakistan eligible</div></div>
+  <div class="stat"><div class="stat-num" id="s-moi" style="color:#4527a0">0</div><div class="stat-lbl">MOI accepted</div></div>
+  <div class="stat"><div class="stat-num" id="s-free" style="color:#1b5e20">0</div><div class="stat-lbl">Free to apply</div></div>
+</div>
+
+<div class="filters">
+  <button class="btn active" onclick="filter('all',this)">All</button>
+  <button class="btn" onclick="filter('urgent',this)">🔴 Urgent</button>
+  <button class="btn" onclick="filter('pk',this)">Pakistan eligible</button>
+  <button class="btn" onclick="filter('moi',this)">MOI accepted</button>
+  <button class="btn" onclick="filter('funded',this)">Fully funded</button>
+  <button class="btn" onclick="filter('free',this)">No app fee</button>
+  <button class="btn" onclick="filter('ch',this)">Switzerland</button>
+  <button class="btn" onclick="filter('lv',this)">Latvia</button>
+  <button class="btn" onclick="filter('lt',this)">Lithuania</button>
+  <button class="btn" onclick="filter('mt',this)">Malta</button>
+  <button class="btn" onclick="filter('ro',this)">Romania</button>
+  <button class="btn" onclick="filter('de',this)">Germany</button>
+  <button class="btn" onclick="filter('hu',this)">Hungary</button>
+</div>
+
+<div id="warn" class="warn-box" style="display:none"></div>
+<div id="container"></div>
+
+<script>
+const scholarships = [
+  // MALTA
+  { id:1, country:"🇲🇹 Malta", name:"University of Malta — Postgraduate Scholarship", urgency:"urgent", deadline:"30 Apr 2026", stipend:"40–100% tuition waiver", programs:"MS CS · MS AI · PhD", pkEligible:true, moi:true, free:false, funded:false, tag:"mt",
+    note:"Apply admission first → then scholarship within 1 month of acceptance. CGPA 3.31 is well above minimum. MOI (English-medium instruction letter) fully accepted. Online interview required.",
+    appFeeNote:"€100 app fee (unavoidable)", url:"https://www.um.edu.mt/study/feesfunding/scholarships/masterresearchphd/" },
+
+  // ROMANIA
+  { id:2, country:"🇷🇴 Romania", name:"Romanian Government Scholarship — MFA", urgency:"closed", deadline:"31 Mar 2026 (CLOSED)", stipend:"Full tuition + dorm + €75/month", programs:"MS CS · MS AI · PhD", pkEligible:true, moi:true, free:true, funded:true, tag:"ro",
+    note:"⚠️ DEADLINE PASSED. This year's deadline was 31 Mar 2026. Prepare for 2027 cycle (opens Feb 2027). No IELTS — Romanian-taught + free 1-year language prep year included. Pakistani students eligible. Next cycle: scholarships.studyinromania.gov.ro",
+    appFeeNote:"Free", url:"https://scholarships.studyinromania.gov.ro/" },
+
+  // LITHUANIA
+  { id:3, country:"🇱🇹 Lithuania", name:"Lithuanian State Scholarship — Master's Studies", urgency:"closed", deadline:"~Apr 2026 (CLOSED)", stipend:"€592/month + full tuition", programs:"MS CS · MS AI · MS Data Science", pkEligible:false, moi:true, free:true, funded:true, tag:"lt",
+    note:"⚠️ Pakistan NOT in the 2026 eligible country list. Eligible countries include China, Kazakhstan, Indonesia, Uzbekistan, South Korea, Vietnam etc. — Pakistan excluded. Deadline also passed for 2026. Prepare for 2027.",
+    appFeeNote:"Free", url:"https://studyin.lt/scholarships/full-time-master-degree-studies/" },
+
+  { id:4, country:"🇱🇹 Lithuania", name:"Vilnius University — Tuition Fee Waiver", urgency:"urgent", deadline:"1 Apr 2026", stipend:"Full tuition waiver", programs:"MS CS · MS AI", pkEligible:true, moi:true, free:false, funded:false, tag:"lt",
+    note:"Open to ALL international students regardless of nationality. Apply at apply.vu.lt and tick the Tuition Fee Waiver box. Deadline TODAY (Apr 1). Selection based on entrance score + motivation interview. CGPA 3.31 meets the 80% GPA minimum requirement.",
+    appFeeNote:"Small app fee", url:"https://www.vu.lt/en/studies/prospective-students/admission" },
+
+  { id:5, country:"🇱🇹 Lithuania", name:"Vilnius Tech (VGTU) — Tuition-Free Master's Scholarship", urgency:"urgent", deadline:"20 Apr 2026", stipend:"Full or 50% tuition waiver", programs:"MS CS · MS Software Engineering", pkEligible:true, moi:true, free:false, funded:false, tag:"lt",
+    note:"Requires min 80% GPA — your CGPA 3.31/4.0 = ~82.75% — you qualify ✅. Submit motivation letter + 2 recommendation letters. Apply at apply.vilniustech.lt and choose 'Scholarship application'.",
+    appFeeNote:"Small fee", url:"https://apply.vilniustech.lt" },
+
+  { id:6, country:"🇱🇹 Lithuania", name:"Vytautas Magnus University — Tuition Waiver", urgency:"urgent", deadline:"15 Apr 2026 (15 Mar applied)", stipend:"25–90% tuition waiver", programs:"MS CS · MS Data Science", pkEligible:true, moi:true, free:false, funded:false, tag:"lt",
+    note:"Additional call opens 5 May 2026 if scholarships remain. GPA min 85%. Apply at epasirasymas.vdu.lt. Good option even if you missed first round.",
+    appFeeNote:"Small fee", url:"https://www.vdu.lt/en/studies/scholarships/" },
+
+  // LATVIA
+  { id:7, country:"🇱🇻 Latvia", name:"Latvian State Scholarship", urgency:"closed", deadline:"1 Apr 2026 (CLOSED + Pakistan NOT eligible)", stipend:"€600/month for Master's", programs:"MS CS · MS AI", pkEligible:false, moi:true, free:true, funded:true, tag:"lv",
+    note:"⚠️ Two problems: (1) Deadline was Apr 1, 2026 — passed. (2) Pakistan is NOT listed among the 39 eligible partner countries. Countries include China, Kazakhstan, Turkey, Indonesia, Uzbekistan — but not Pakistan. Cannot apply.",
+    appFeeNote:"Free", url:"https://www.viaa.gov.lv/en/latvian-state-scholarships" },
+
+  { id:8, country:"🇱🇻 Latvia", name:"Riga Technical University (RTU) — Direct Admission", urgency:"urgent", deadline:"~Apr 1 for non-EU visa processing", stipend:"Tuition only — €2,670–4,190/yr", programs:"MS CS · MS Data Science · MS Software Eng.", pkEligible:true, moi:true, free:false, funded:false, tag:"lv",
+    note:"MOI officially accepted: RTU accepts a report from your university stating English was the medium of instruction. 44% acceptance rate — accessible. Apply THIS WEEK to allow visa processing time. RTU also has merit-based partial scholarships — ask international@rtu.lv",
+    appFeeNote:"Small fee (check rtu.lv)", url:"https://www.rtu.lv/en/studies/admission-1" },
+
+  { id:9, country:"🇱🇻 Latvia", name:"University of Latvia (UL) — Direct Admission", urgency:"open", deadline:"31 Jul 2026", stipend:"Tuition only — €3,500–5,000/yr", programs:"MS CS · MS Data Analytics", pkEligible:true, moi:true, free:false, funded:false, tag:"lv",
+    note:"Rolling admissions until July 31. 40% acceptance rate. Email admissions about MOI acceptance. Ask about merit scholarships after admission.",
+    appFeeNote:"€170 fee", url:"https://www.lu.lv/en/studies/international-students/" },
+
+  // SWITZERLAND
+  { id:10, country:"🇨🇭 Switzerland", name:"Swiss Excellence Scholarship (ESKAS) — PhD/Research", urgency:"closed", deadline:"Varies by country — check Swiss Embassy Islamabad", stipend:"CHF 1,920/month + tuition + insurance", programs:"PhD · Research Fellowship · Postdoc", pkEligible:true, moi:false, free:true, funded:true, tag:"ch",
+    note:"⚠️ Important: Requires a completed Master's degree BEFORE July 31, 2026 — you are still finishing your Bachelor's. This scholarship is for PhD/postdoc level, NOT for Master's degree. You must finish your Bachelor's + Master's first, then apply for PhD. Next cycle: August 2026.",
+    appFeeNote:"Free — apply via Swiss Embassy Islamabad", url:"https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships" },
+
+  { id:11, country:"🇨🇭 Switzerland", name:"ETH Zurich — Direct MS Admission", urgency:"soon", deadline:"Dec 15, 2026 (for Sep 2027 intake)", stipend:"Tuition CHF 730/semester (very low for Switzerland)", programs:"MS CS · MS Data Science · MS AI", pkEligible:true, moi:false, free:false, funded:false, tag:"ch",
+    note:"⚠️ IELTS 7.0 / TOEFL 100 required — MOI NOT accepted at ETH. However, excellence scholarships exist once admitted. Start preparing IELTS now for this world-class opportunity.",
+    appFeeNote:"CHF 150 fee", url:"https://ethz.ch/en/studies/registration-application.html" },
+
+  { id:12, country:"🇨🇭 Switzerland", name:"EPFL — Direct MS Admission", urgency:"soon", deadline:"Jan 15, 2027 (for Sep 2027)", stipend:"Tuition CHF 730/semester + excellence fellowships", programs:"MS CS · MS Data Science · MS AI", pkEligible:true, moi:false, free:false, funded:false, tag:"ch",
+    note:"⚠️ IELTS/TOEFL required. But once admitted, EPFL Excellence Fellowships provide CHF 10,000/year — competitive but worth it for a world top-15 university.",
+    appFeeNote:"Free application", url:"https://www.epfl.ch/education/master/" },
+
+  // GERMANY
+  { id:13, country:"🇩🇪 Germany", name:"DAAD Scholarship", urgency:"soon", deadline:"Sep–Nov 2026", stipend:"€1,000/month + insurance + travel", programs:"MS CS · MS AI · MS Data Science", pkEligible:true, moi:true, free:true, funded:true, tag:"de",
+    note:"Best German scholarship — on top of already tuition-free study. Requires MOI or language proof. Apply Sep–Oct 2026. CGPA 3.31 is strong for DAAD. Start preparing research proposal now.",
+    appFeeNote:"Free — via daad.de or daad.pk", url:"https://www.daad.de/en/find-funding/" },
+
+  { id:14, country:"🇩🇪 Germany", name:"TU Berlin — Direct MS Admission", urgency:"soon", deadline:"Jul 15, 2026", stipend:"Tuition free (~€0/year)", programs:"MS CS · MS Data Science", pkEligible:true, moi:true, free:false, funded:false, tag:"de",
+    note:"MOI / B2 English letter accepted. 7-sem transcript OK. Tuition completely free — only semester fee ~€315. Apply via uni-assist.de",
+    appFeeNote:"~€75 uni-assist fee", url:"https://www.tu.berlin/en/studying/applying-and-enrolling" },
+
+  { id:15, country:"🇩🇪 Germany", name:"RWTH Aachen — Direct MS Admission", urgency:"soon", deadline:"Jul 15, 2026", stipend:"Tuition free (~€0/year)", programs:"MS CS · MS AI", pkEligible:true, moi:true, free:true, funded:false, tag:"de",
+    note:"Apply via RWTHonline portal — completely free. MOI accepted for English-taught programs. Strong AI/CS research groups.",
+    appFeeNote:"Free", url:"https://www.rwth-aachen.de/cms/root/studium/Vor-dem-Studium/Studieninteressierte/~eok/Internationale-Studieninteressierte/" },
+
+  { id:16, country:"🇩🇪 Germany", name:"University of Hamburg DSAI — Direct MS", urgency:"closed", deadline:"31 Mar 2026 (CLOSED)", stipend:"Tuition free (~€0/year)", programs:"MS Data Science & AI", pkEligible:true, moi:true, free:true, funded:false, tag:"de",
+    note:"⚠️ Deadline passed. Apply to the NEXT intake (Summer/Winter 2027). Keep this on your radar — best specialized Data Science & AI program in Germany.",
+    appFeeNote:"Free", url:"https://www.uni-hamburg.de" },
+
+  // HUNGARY
+  { id:17, country:"🇭🇺 Hungary", name:"Stipendium Hungaricum Scholarship", urgency:"open", deadline:"Jan 15, 2027 (via HEC Pakistan)", stipend:"Full tuition + HUF 43,700/month + housing + insurance", programs:"MS CS · MS AI (30+ universities)", pkEligible:true, moi:true, free:true, funded:true, tag:"hu",
+    note:"Best MOI + fully funded EU option. Apply via HEC Pakistan (hec.gov.pk) — HEC nominates you. Opens Nov 2026. Prepare everything now: CV, SOP, MOI, transcripts. Very high success rate for Pakistani students via HEC.",
+    appFeeNote:"Free — via HEC Pakistan", url:"https://stipendiumhungaricum.hu" },
+
+  // FRANCE
+  { id:18, country:"🇫🇷 France", name:"Eiffel Excellence Scholarship", urgency:"open", deadline:"Jan 2027", stipend:"€1,181/month + accommodation + health", programs:"MS CS · MS AI · MS Data Science", pkEligible:true, moi:true, free:true, funded:true, tag:"fr",
+    note:"No IELTS test — English interview instead. Highly competitive. You must be admitted to a French university FIRST, then the university nominates you for Eiffel. Start contacting French CS/AI professors now.",
+    appFeeNote:"Free", url:"https://www.campusfrance.org/en/eiffel-scholarship-program-of-excellence" },
+
+  // AUSTRIA
+  { id:19, country:"🇦🇹 Austria", name:"JKU Linz — MS Artificial Intelligence", urgency:"soon", deadline:"~Apr 2026", stipend:"Tuition ~€726/semester", programs:"MS Artificial Intelligence", pkEligible:true, moi:false, free:true, funded:false, tag:"at",
+    note:"One of Europe's first dedicated MS in AI programs. Contact jku.at admissions about MOI. Free portal application. Non-EU tuition ~€1,452/year — affordable.",
+    appFeeNote:"Free", url:"https://www.jku.at/en/degree-programs/types-of-degree-programs/masters-programs/ma-artificial-intelligence/" },
+
+  { id:20, country:"🇦🇹 Austria", name:"OeAD Scholarship — Austria", urgency:"open", deadline:"Rolling", stipend:"€1,050–1,200/month", programs:"MS CS · MS AI (various Austrian universities)", pkEligible:true, moi:true, free:true, funded:true, tag:"at",
+    note:"Austrian government scholarship. MOI accepted for English-medium programs. Apply via oead.at. Requires admission to an Austrian university first.",
+    appFeeNote:"Free", url:"https://oead.at/en/to-austria/grants-and-scholarships/" },
+
+  // ITALY
+  { id:21, country:"🇮🇹 Italy", name:"MAECI Italian Government Scholarship", urgency:"soon", deadline:"Apr–May 2026", stipend:"€900/month + tuition waiver", programs:"MS CS (Informatica) · MS AI · MS Data Science", pkEligible:true, moi:true, free:true, funded:true, tag:"it",
+    note:"Apply via universitaly.it — select 'Laurea Magistrale' NOT 'Master universitario'. MOI accepted. Pakistani students eligible. No IELTS test. Very competitive — prepare strong SOP.",
+    appFeeNote:"Free", url:"https://www.universitaly.it" },
+
+  { id:22, country:"🇮🇹 Italy", name:"DSU Regional Scholarship — Italy", urgency:"soon", deadline:"Jul–Sep 2026 (varies by region)", stipend:"Full tuition + housing + meals + €7,000/year", programs:"MS CS · MS AI · MS Data Science", pkEligible:true, moi:true, free:true, funded:true, tag:"it",
+    note:"Best financial deal in Italy — covers everything. Pre-enroll NOW at universitaly.it. Scholarship opens July 2026. Based on ISEE (income declaration) — Pakistanis with low income typically qualify for maximum support.",
+    appFeeNote:"Free", url:"https://www.universitaly.it" },
+
+  // POLAND
+  { id:23, country:"🇵🇱 Poland", name:"NAWA Banach Scholarship", urgency:"soon", deadline:"Apr–May 2026", stipend:"PLN 1,500/month + full tuition", programs:"MS CS · MS AI · MS Data Science", pkEligible:true, moi:true, free:true, funded:true, tag:"pl",
+    note:"Poland eligible confirmed. MOI accepted. Fully funded. Apply via nawa.gov.pl. Living cost in Poland very affordable — PLN 1,500 (~$380/month) covers basics well.",
+    appFeeNote:"Free", url:"https://nawa.gov.pl/en/scholars/students-from-abroad/banach-scholarship-programme" },
+
+  // BELGIUM
+  { id:24, country:"🇧🇪 Belgium", name:"VLIR-UOS Scholarship", urgency:"closed", deadline:"Closed — next cycle Oct 2026", stipend:"Full tuition + €700–900/month + travel", programs:"MS CS · MS AI · MS Data Science", pkEligible:true, moi:true, free:true, funded:true, tag:"be",
+    note:"⚠️ This cycle closed. Pakistan is eligible. Prepare documents now for Oct 2026 call. Very competitive — unique research focus required.",
+    appFeeNote:"Free", url:"https://www.vliruos.be/en/scholarships" },
+
+  // CZECH REPUBLIC
+  { id:25, country:"🇨🇿 Czech Republic", name:"Czech Government Development Scholarship", urgency:"open", deadline:"Sep 30, 2026 (opens Jul 20)", stipend:"Full tuition + €520/month", programs:"MS CS · MS AI", pkEligible:true, moi:true, free:true, funded:true, tag:"cz",
+    note:"Pakistani students eligible. Prepare documents now. Opens July 20, 2026. No IELTS for Czech-taught programs. English programs also available at top Czech universities.",
+    appFeeNote:"Free", url:"https://www.dzs.cz/en/programme/scholarship-programmes-for-foreign-students/" },
+
+  // SLOVAKIA
+  { id:26, country:"🇸🇰 Slovakia", name:"Slovak Government Scholarship", urgency:"open", deadline:"Oct 31, 2026", stipend:"€230–270/month + full tuition", programs:"MS CS · MS AI", pkEligible:true, moi:true, free:true, funded:true, tag:"sk",
+    note:"Low stipend but fully funded. Slovak Technical University (STU) Bratislava has strong CS programs. English programs available. Apply via scholarships.saia.sk",
+    appFeeNote:"Free", url:"https://www.scholarships.sk" },
+
+  // CROATIA
+  { id:27, country:"🇭🇷 Croatia", name:"Croatian Government Scholarship", urgency:"soon", deadline:"May 2026", stipend:"HRK 3,000/month + tuition", programs:"MS CS · MS AI", pkEligible:true, moi:true, free:true, funded:true, tag:"hr",
+    note:"Non-EU students eligible. University of Zagreb has English CS programs. MOI accepted. Contact mzo.gov.hr for details.",
+    appFeeNote:"Free", url:"https://mzo.gov.hr/en" },
+
+  // BULGARIA
+  { id:28, country:"🇧🇬 Bulgaria", name:"Bulgarian Government Scholarship", urgency:"soon", deadline:"Apr–May 2026", stipend:"BGN 460/month + full tuition", programs:"MS CS · MS AI", pkEligible:true, moi:true, free:true, funded:true, tag:"bg",
+    note:"Non-EU students eligible. Sofia University and Technical University of Sofia have English CS programs. Contact mfa.bg for details. Low living cost — Sofia is very affordable.",
+    appFeeNote:"Free", url:"https://www.mon.bg/en/100" },
+
+  // LUXEMBOURG
+  { id:29, country:"🇱🇺 Luxembourg", name:"Guillaume Dupaix Scholarship — Uni Luxembourg", urgency:"closed", deadline:"31 Mar 2026 (CLOSED)", stipend:"€10,000/year + housing support", programs:"MS CS · MS Data Science", pkEligible:true, moi:true, free:true, funded:true, tag:"lu",
+    note:"⚠️ Deadline passed. Apply admission first → scholarship invitation from director. No IELTS. Prepare for next cycle. uni.lu has excellent English CS programs.",
+    appFeeNote:"Free", url:"https://www.uni.lu/en/study-at-uni-lu/fees-scholarships-funding/" },
+
+  // IRELAND
+  { id:30, country:"🇮🇪 Ireland", name:"Government of Ireland International Scholarship", urgency:"open", deadline:"Jan 2027", stipend:"€10,000/year + full tuition", programs:"MS CS · MS AI · MS Data Science", pkEligible:true, moi:true, free:true, funded:true, tag:"ie",
+    note:"Pakistani English-medium degree qualifies for MOI — no IELTS needed. Very competitive. Must apply to Irish university FIRST. Trinity College Dublin, UCD, and UCC are top targets.",
+    appFeeNote:"Free", url:"https://hea.ie/funding-governance-performance/funding/student-finance/government-of-ireland-international-education-scholarships/" },
+
+  // PORTUGAL
+  { id:31, country:"🇵🇹 Portugal", name:"Portuguese Government Scholarship (DGES)", urgency:"open", deadline:"Sep 2026", stipend:"Full tuition + monthly allowance", programs:"MS CS · MS AI · MS Data Science", pkEligible:true, moi:true, free:true, funded:true, tag:"pt",
+    note:"Pakistani students eligible. Universidade de Lisboa and NOVA Lisbon have English CS/AI programs. MOI accepted. Very affordable living costs in Lisbon.",
+    appFeeNote:"Free", url:"https://www.dges.gov.pt/en" },
+
+  // ESTONIA
+  { id:32, country:"🇪🇪 Estonia", name:"Dora Plus Scholarship — TalTech", urgency:"open", deadline:"Jun 2026", stipend:"Partial tuition support", programs:"MS CS · MS AI · MS Data Science", pkEligible:true, moi:true, free:true, funded:false, tag:"ee",
+    note:"Tallinn University of Technology (TalTech) has excellent English CS/AI programs. Dora Plus provides partial support. Estonia is EU's most digital country — great for CS/AI careers.",
+    appFeeNote:"Free", url:"https://taltech.ee/en/international-students" },
+];
+
+let activeFilter = 'all';
+
+function filter(type, btn) {
+  activeFilter = type;
+  document.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+
+function getFiltered() {
+  return scholarships.filter(s => {
+    if (activeFilter === 'all') return true;
+    if (activeFilter === 'urgent') return s.urgency === 'urgent';
+    if (activeFilter === 'pk') return s.pkEligible;
+    if (activeFilter === 'moi') return s.moi;
+    if (activeFilter === 'funded') return s.funded;
+    if (activeFilter === 'free') return s.free;
+    return s.tag === activeFilter;
+  });
+}
+
+const warnings = {
+  lt: "⚠️ Lithuania State Scholarship: Pakistan is NOT in the eligible country list for 2026. However, Lithuanian universities (Vilnius University, Vilnius Tech, VMU) offer their own tuition waivers open to ALL nationalities — apply to those instead!",
+  lv: "⚠️ Latvia State Scholarship: Pakistan is NOT among the 39 eligible countries. However, RTU and University of Latvia accept direct applications from Pakistani students. MOI accepted at RTU.",
+  ch: "⚠️ Switzerland: The ESKAS Excellence Scholarship requires a completed Master's degree — you are still finishing your Bachelor's, so you cannot apply yet. ETH Zurich and EPFL require IELTS/TOEFL. Plan Switzerland for after your Master's or once you have IELTS.",
+  ro: "⚠️ Romania 2026 deadline PASSED (31 Mar 2026). Pakistani students ARE eligible. Start preparing documents now for the 2027 cycle (opens Feb 2027)."
+};
+
+function render() {
+  const filtered = getFiltered();
+  const cont = document.getElementById('container');
+  const warnDiv = document.getElementById('warn');
+
+  document.getElementById('s-total').textContent = filtered.length;
+  document.getElementById('s-pk').textContent = filtered.filter(s=>s.pkEligible).length;
+  document.getElementById('s-moi').textContent = filtered.filter(s=>s.moi).length;
+  document.getElementById('s-free').textContent = filtered.filter(s=>s.free).length;
+
+  if (warnings[activeFilter]) {
+    warnDiv.style.display = 'block';
+    warnDiv.textContent = warnings[activeFilter];
+  } else { warnDiv.style.display = 'none'; }
+
+  const urgent = filtered.filter(s=>s.urgency==='urgent');
+  const soon = filtered.filter(s=>s.urgency==='soon');
+  const open = filtered.filter(s=>s.urgency==='open');
+  const closed = filtered.filter(s=>s.urgency==='closed');
+
+  let html = '';
+  if (urgent.length) { html += '<div class="section-title">🔴 Apply Immediately — deadline this month</div>'; urgent.forEach(s=>html+=card(s)); }
+  if (soon.length) { html += '<div class="section-title">🟡 Apply Soon — deadline within 90 days</div>'; soon.forEach(s=>html+=card(s)); }
+  if (open.length) { html += '<div class="section-title">🟢 Plan Ahead — open or opening later 2026</div>'; open.forEach(s=>html+=card(s)); }
+  if (closed.length) { html += '<div class="section-title">⚫ Closed — prepare for next cycle</div>'; closed.forEach(s=>html+=card(s)); }
+  if (!filtered.length) html = '<div style="text-align:center;padding:40px;color:#888;">No results</div>';
+  cont.innerHTML = html;
+}
+
+function card(s) {
+  const bClass = {urgent:'badge-urgent',soon:'badge-soon',open:'badge-open',closed:'badge-closed'}[s.urgency];
+  return `
+  <div class="card ${s.urgency}">
+    <div class="card-header">
+      <div>
+        <div class="card-title">${s.name}</div>
+        <div class="card-sub">${s.country} · ${s.programs}</div>
+      </div>
+      <span class="badge ${bClass}">${s.deadline}</span>
+    </div>
+    <div class="tags">
+      ${s.funded?'<span class="tag t-funded">Fully funded</span>':''}
+      ${s.pkEligible?'<span class="tag t-pk">Pakistan eligible ✅</span>':'<span class="tag t-nopk">Pakistan NOT eligible ❌</span>'}
+      ${s.moi?'<span class="tag t-moi">MOI accepted</span>':'<span class="tag t-ielts">IELTS required</span>'}
+      ${s.free?'<span class="tag t-free">No app fee</span>':'<span class="tag t-fee">${s.appFeeNote}</span>'}
+    </div>
+    <div class="card-note">${s.note}</div>
+    <div class="card-footer">
+      <span class="stipend">💰 ${s.stipend}</span>
+      <a class="link" href="${s.url}" target="_blank">${s.url.replace('https://','')}</a>
+    </div>
+  </div>`;
+}
+
+render();
+</script>
+</body>
+</html>
