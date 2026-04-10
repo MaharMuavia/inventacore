@@ -3,9 +3,28 @@ import Script from 'next/script';
 import PortfolioClientPage from '@/components/portfolio/portfolio-client';
 
 export const metadata: Metadata = {
-  title: 'Portfolio | InventaCore',
+  title: {
+    absolute: 'AI & Data Science Portfolio | InventaCore',
+  },
   description:
     'Explore our portfolio of data science, machine learning, and AI projects. See case studies on sales analytics, churn prediction, AI tools, and more.',
+  alternates: {
+    canonical: 'https://inventacore.org/portfolio',
+  },
+  openGraph: {
+    title: 'AI & Data Science Portfolio | InventaCore',
+    description:
+      'Explore our portfolio of data science, machine learning, and AI projects. See case studies on sales analytics, churn prediction, AI tools, and more.',
+    url: 'https://inventacore.org/portfolio',
+    siteName: 'InventaCore',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'AI & Data Science Portfolio | InventaCore',
+    description:
+      'Explore our portfolio of data science, machine learning, and AI projects. See case studies on sales analytics, churn prediction, AI tools, and more.',
+  },
 };
 
 export default function PortfolioPage() {

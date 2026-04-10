@@ -6,6 +6,7 @@ import { Toaster } from '@/components/ui/toaster';
 import Header from '@/components/landing/header';
 import Footer from '@/components/landing/footer';
 import DeferredClientWidgets from '@/components/shared/deferred-client-widgets';
+import { SchemaMarkup } from '@/components/SchemaMarkup';
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
@@ -17,7 +18,7 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
   metadataBase: new URL('https://inventacore.org'),
   alternates: {
-    canonical: '/',
+    canonical: 'https://inventacore.org',
   },
   robots: {
     index: true,
@@ -50,10 +51,10 @@ export const metadata: Metadata = {
       'Custom AI development, data science, and machine learning solutions built for production.',
     images: [
       {
-        url: '/og-image.png',
+        url: 'https://inventacore.org/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'InventaCore brand cover image',
+        alt: 'InventaCore - Custom AI Development & Data Science Solutions',
       },
     ],
   },
@@ -62,7 +63,7 @@ export const metadata: Metadata = {
     title: 'InventaCore | Custom AI Development & Data Science Solutions',
     description:
       'Custom AI development, data science, and machine learning solutions built for production.',
-    images: ['/og-image.png'],
+    images: ['https://inventacore.org/og-image.png'],
   },
   icons: {
     icon: '/icon.png',
@@ -100,30 +101,28 @@ export default function RootLayout({
             gtag('config', 'G-5MK2HTLCYB');
           `}
         </Script>
-        <Script
-          id="schema-professional-service"
-          type="application/ld+json"
-          strategy="afterInteractive"
-        >
-          {JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'ProfessionalService',
-            name: 'InventaCore',
-            description:
-              'Custom AI Development, Data Science, and Machine Learning solutions for students, startups, and businesses.',
-            url: 'https://inventacore.org',
-            email: 'contact@inventacore.org',
-            telephone: '+923266890766',
-            serviceType: [
-              'AI Development',
-              'Data Analysis',
-              'Machine Learning',
-              'Website Development',
-            ],
-            areaServed: 'Worldwide',
-            founder: 'InventaCore Team',
-          })}
-        </Script>
+        <SchemaMarkup
+          schemas={[
+            {
+              id: 'organization-schema',
+              schema: {
+                '@context': 'https://schema.org',
+                '@type': 'Organization',
+                name: 'InventaCore',
+                url: 'https://inventacore.org',
+                logo: 'https://inventacore.org/logo.png',
+                description:
+                  'Custom AI development, machine learning models, and data science solutions for startups and businesses.',
+                contactPoint: {
+                  '@type': 'ContactPoint',
+                  contactType: 'customer service',
+                  availableLanguage: 'English',
+                },
+                sameAs: [],
+              },
+            },
+          ]}
+        />
       </head>
       <body className="font-body antialiased flex flex-col min-h-screen">
         <Header />

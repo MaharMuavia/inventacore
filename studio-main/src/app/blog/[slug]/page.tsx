@@ -1,30 +1,53 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
+import { Breadcrumb } from '@/components/Breadcrumb';
 import { blogPosts } from '@/content/blog-posts';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 
 type Props = {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 };
 
 export function generateStaticParams() {
   return blogPosts.map(post => ({ slug: post.slug }));
 }
 
-export function generateMetadata({ params }: Props) {
-  const post = blogPosts.find(p => p.slug === params.slug);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const post = blogPosts.find(p => p.slug === slug);
   if (!post) return {};
   return {
-    title: `${post.title} | InventaCore Blog`,
+    title: {
+      absolute: `${post.title} | InventaCore`,
+    },
     description: post.description,
+    alternates: {
+      canonical: `https://inventacore.org/blog/${slug}`,
+    },
+    openGraph: {
+      title: `${post.title} | InventaCore`,
+      description: post.description,
+      url: `https://inventacore.org/blog/${slug}`,
+      siteName: 'InventaCore',
+      type: 'article',
+      images: ['/og-image.png'],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${post.title} | InventaCore`,
+      description: post.description,
+      images: ['/og-image.png'],
+    },
   };
 }
 
-export default function BlogPostPage({ params }: Props) {
-  const post = blogPosts.find(p => p.slug === params.slug);
+export default async function BlogPostPage({ params }: Props) {
+  const { slug } = await params;
+  const post = blogPosts.find(p => p.slug === slug);
   if (!post) {
     return notFound();
   }
@@ -33,6 +56,14 @@ export default function BlogPostPage({ params }: Props) {
     <div className="w-full">
       <section className="w-full py-16 md:py-24 bg-secondary/30">
         <div className="container mx-auto px-4">
+          <Breadcrumb
+            className="mb-6"
+            items={[
+              { label: 'Home', href: '/' },
+              { label: 'Blog', href: '/blog' },
+              { label: post.title, href: `/blog/${post.slug}` },
+            ]}
+          />
           <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
             <Badge variant="secondary">{post.category}</Badge>
             <span>{post.publishDate}</span>

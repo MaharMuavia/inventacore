@@ -30,11 +30,31 @@ import {
   FlaskConical
 } from 'lucide-react';
 import Link from 'next/link';
+import { Breadcrumb } from '@/components/Breadcrumb';
 
 export const metadata: Metadata = {
-  title: 'Inventory & Sales Management Systems | InventaCore',
+  title: {
+    absolute: 'Custom Inventory & Sales Management Systems | InventaCore',
+  },
   description:
-    'Customized inventory and sales management systems by InventaCore to help businesses track stock, monitor sales, and optimize operations.',
+    'AI-powered inventory tracking and sales management systems with real-time dashboards. Built for retail and e-commerce businesses.',
+  alternates: {
+    canonical: 'https://inventacore.org/services/inventory-sales-system',
+  },
+  openGraph: {
+    title: 'Custom Inventory & Sales Management Systems | InventaCore',
+    description:
+      'AI-powered inventory tracking and sales management systems with real-time dashboards. Built for retail and e-commerce businesses.',
+    url: 'https://inventacore.org/services/inventory-sales-system',
+    siteName: 'InventaCore',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Custom Inventory & Sales Management Systems | InventaCore',
+    description:
+      'AI-powered inventory tracking and sales management systems with real-time dashboards. Built for retail and e-commerce businesses.',
+  },
 };
 
 const capabilities = [
@@ -105,6 +125,17 @@ export default function InventorySalesPage() {
           />
         </div>
         <div className="container relative z-10 mx-auto px-4 text-center">
+          <Breadcrumb
+            className="mb-6 flex justify-center"
+            items={[
+              { label: 'Home', href: '/' },
+              { label: 'Services', href: '/#services' },
+              {
+                label: 'Inventory Systems',
+                href: '/services/inventory-sales-system',
+              },
+            ]}
+          />
           <h1 className="font-headline text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl">
             Smart Inventory & Sales Management Solutions
           </h1>

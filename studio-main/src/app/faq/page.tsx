@@ -10,7 +10,6 @@ import {
   MessageCircle,
 } from 'lucide-react';
 import { ReactNode } from 'react';
-import Script from 'next/script';
 
 import {
   Card,
@@ -22,11 +21,31 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { EmailLinkButton } from '@/components/shared/email-link';
+import { SchemaMarkup } from '@/components/SchemaMarkup';
 
 export const metadata: Metadata = {
-  title: 'Frequently Asked Questions | InventaCore',
+  title: {
+    absolute: 'Frequently Asked Questions | InventaCore',
+  },
   description:
-    "Answers to common questions about InventaCore's AI development, data science services, pricing, process, and policies.",
+    'Got questions about our AI, ML, or data science services? Find answers to the most common questions about working with InventaCore.',
+  alternates: {
+    canonical: 'https://inventacore.org/faq',
+  },
+  openGraph: {
+    title: 'Frequently Asked Questions | InventaCore',
+    description:
+      'Got questions about our AI, ML, or data science services? Find answers to the most common questions about working with InventaCore.',
+    url: 'https://inventacore.org/faq',
+    siteName: 'InventaCore',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Frequently Asked Questions | InventaCore',
+    description:
+      'Got questions about our AI, ML, or data science services? Find answers to the most common questions about working with InventaCore.',
+  },
 };
 
 type FAQItem = { question: string; answer: string };
@@ -202,84 +221,29 @@ const faqSections: {
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: [
-    {
+  mainEntity: faqSections.flatMap(section =>
+    section.items.map(item => ({
       '@type': 'Question',
-      name: 'What is InventaCore?',
+      name: item.question,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'A custom AI development and data science company helping students, startups, and businesses turn raw data into intelligent, actionable solutions.',
+        text: item.answer,
       },
-    },
-    {
-      '@type': 'Question',
-      name: 'Where are you based?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'We are headquartered in Islamabad, Pakistan and operate remotely, serving clients worldwide.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'What services do you offer?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Five core areas: Data Analysis & EDA, Machine Learning models, AI/LLM-based tools, Website Development, and Inventory & Sales Systems.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'How much does a project cost?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Pricing is custom to scope and complexity. We offer Starter, Professional, and Enterprise plans with a free consultation before any commitment.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'What is the payment structure?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: '50% advance at project start and 50% on completion and delivery.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'How long do projects take?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Data analysis: 3-7 days. ML model: 1-3 weeks. Full AI/LLM tool or website: 2-6 weeks.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Is my data kept confidential?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes. We can sign an NDA before discussions. Your data and project details are never shared with third parties.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Is the consultation free?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes. We analyze feasibility, recommend the right AI/ML approach, and share time and cost estimates at no charge.',
-      },
-    },
-  ],
+    })),
+  ),
 };
 
 export default function FAQPage() {
   return (
     <div className="w-full">
-      <Script
-        id="faq-schema"
-        type="application/ld+json"
-        strategy="afterInteractive"
-      >
-        {JSON.stringify(faqSchema)}
-      </Script>
+      <SchemaMarkup
+        schemas={[
+          {
+            id: 'faq-schema',
+            schema: faqSchema,
+          },
+        ]}
+      />
 
       {/* Hero */}
       <section className="relative w-full overflow-hidden py-20 md:py-28">

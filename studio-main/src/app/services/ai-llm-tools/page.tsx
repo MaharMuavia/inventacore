@@ -25,11 +25,31 @@ import {
   Cloud
 } from 'lucide-react';
 import Link from 'next/link';
+import { Breadcrumb } from '@/components/Breadcrumb';
 
 export const metadata: Metadata = {
-  title: 'AI & LLM-Based Tool Development | InventaCore',
+  title: {
+    absolute: 'LLM Chatbot & AI Agent Development for Business | InventaCore',
+  },
   description:
-    'We build custom AI agents, intelligent chatbots, and advanced tools powered by Large Language Models (LLMs) like GPT and Gemini to automate and enhance your business.',
+    'Build intelligent chatbots, Auto-EDA tools, and AI agents using LangChain and LLMs. Custom AI tools for your specific business workflows.',
+  alternates: {
+    canonical: 'https://inventacore.org/services/ai-llm-tools',
+  },
+  openGraph: {
+    title: 'LLM Chatbot & AI Agent Development for Business | InventaCore',
+    description:
+      'Build intelligent chatbots, Auto-EDA tools, and AI agents using LangChain and LLMs. Custom AI tools for your specific business workflows.',
+    url: 'https://inventacore.org/services/ai-llm-tools',
+    siteName: 'InventaCore',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'LLM Chatbot & AI Agent Development for Business | InventaCore',
+    description:
+      'Build intelligent chatbots, Auto-EDA tools, and AI agents using LangChain and LLMs. Custom AI tools for your specific business workflows.',
+  },
 };
 
 const toolsWeBuild = [
@@ -95,6 +115,14 @@ export default function AiLlmToolsPage() {
           />
         </div>
         <div className="container relative z-10 mx-auto px-4 text-center">
+          <Breadcrumb
+            className="mb-6 flex justify-center"
+            items={[
+              { label: 'Home', href: '/' },
+              { label: 'Services', href: '/#services' },
+              { label: 'AI Tools', href: '/services/ai-llm-tools' },
+            ]}
+          />
           <h1 className="font-headline text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl">
             Leverage Next-Gen AI with Custom LLM-Based Tools
           </h1>

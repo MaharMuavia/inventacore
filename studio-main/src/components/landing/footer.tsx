@@ -41,18 +41,28 @@ export default function Footer() {
               <h3 className="font-semibold text-foreground">Services</h3>
               <ul className="mt-4 space-y-2">
                 <li>
-                  <a href="/#services" className="text-sm text-muted-foreground hover:text-foreground">
+                  <a href="/services/data-analysis" className="text-sm text-muted-foreground hover:text-foreground">
                     Data Analysis
                   </a>
                 </li>
                 <li>
-                  <a href="/#services" className="text-sm text-muted-foreground hover:text-foreground">
+                  <a href="/services/machine-learning" className="text-sm text-muted-foreground hover:text-foreground">
                     ML Models
                   </a>
                 </li>
                 <li>
-                  <a href="/#services" className="text-sm text-muted-foreground hover:text-foreground">
+                  <a href="/services/ai-llm-tools" className="text-sm text-muted-foreground hover:text-foreground">
                     AI Tools
+                  </a>
+                </li>
+                <li>
+                  <a href="/services/website-development" className="text-sm text-muted-foreground hover:text-foreground">
+                    Website Dev
+                  </a>
+                </li>
+                <li>
+                  <a href="/services/inventory-sales-system" className="text-sm text-muted-foreground hover:text-foreground">
+                    Inventory Systems
                   </a>
                 </li>
               </ul>

@@ -31,11 +31,31 @@ import {
   Users,
 } from 'lucide-react';
 import Link from 'next/link';
+import { Breadcrumb } from '@/components/Breadcrumb';
 
 export const metadata: Metadata = {
-  title: 'Website Development Services | InventaCore',
+  title: {
+    absolute: 'Business Website Development for Startups | InventaCore',
+  },
   description:
-    'InventaCore offers professional website development for small businesses, building modern, responsive, and conversion-driven sites.',
+    'Modern, fast, and conversion-focused websites for small businesses. Built with Next.js for maximum SEO performance and speed.',
+  alternates: {
+    canonical: 'https://inventacore.org/services/website-development',
+  },
+  openGraph: {
+    title: 'Business Website Development for Startups | InventaCore',
+    description:
+      'Modern, fast, and conversion-focused websites for small businesses. Built with Next.js for maximum SEO performance and speed.',
+    url: 'https://inventacore.org/services/website-development',
+    siteName: 'InventaCore',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Business Website Development for Startups | InventaCore',
+    description:
+      'Modern, fast, and conversion-focused websites for small businesses. Built with Next.js for maximum SEO performance and speed.',
+  },
 };
 
 const servicesOffered = [
@@ -111,6 +131,17 @@ export default function WebsiteDevelopmentPage() {
           />
         </div>
         <div className="container relative z-10 mx-auto px-4 text-center">
+          <Breadcrumb
+            className="mb-6 flex justify-center"
+            items={[
+              { label: 'Home', href: '/' },
+              { label: 'Services', href: '/#services' },
+              {
+                label: 'Website Dev',
+                href: '/services/website-development',
+              },
+            ]}
+          />
           <h1 className="font-headline text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl">
             Professional Website Development for Small Businesses
           </h1>

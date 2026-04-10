@@ -1,14 +1,35 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 
+import { Breadcrumb } from '@/components/Breadcrumb';
 import { blogPosts } from '@/content/blog-posts';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 
-export const metadata = {
-  title: 'Blog | InventaCore',
+export const metadata: Metadata = {
+  title: {
+    absolute: 'AI & Data Science Blog for Business Owners | InventaCore',
+  },
   description:
-    'Read InventaCore articles on AI, data science, machine learning, and practical business applications.',
+    'Plain-English guides on AI, machine learning, and data analysis. Written for founders, students, and business leaders.',
+  alternates: {
+    canonical: 'https://inventacore.org/blog',
+  },
+  openGraph: {
+    title: 'AI & Data Science Blog for Business Owners | InventaCore',
+    description:
+      'Plain-English guides on AI, machine learning, and data analysis. Written for founders, students, and business leaders.',
+    url: 'https://inventacore.org/blog',
+    siteName: 'InventaCore',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'AI & Data Science Blog for Business Owners | InventaCore',
+    description:
+      'Plain-English guides on AI, machine learning, and data analysis. Written for founders, students, and business leaders.',
+  },
 };
 
 export default function BlogIndexPage() {
@@ -16,6 +37,13 @@ export default function BlogIndexPage() {
     <div className="w-full">
       <section className="w-full py-16 md:py-24 bg-secondary/30">
         <div className="container mx-auto px-4 text-center">
+          <Breadcrumb
+            className="mb-6 flex justify-center"
+            items={[
+              { label: 'Home', href: '/' },
+              { label: 'Blog', href: '/blog' },
+            ]}
+          />
           <h1 className="font-headline text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl">
             InventaCore Blog
           </h1>

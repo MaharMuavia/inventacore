@@ -1,4 +1,4 @@
-import Script from 'next/script';
+import type { Metadata } from 'next';
 import Cta from '@/components/landing/cta';
 import Hero from '@/components/landing/hero';
 import HowItWorks from '@/components/landing/how-it-works';
@@ -6,50 +6,56 @@ import Portfolio from '@/components/landing/portfolio';
 import PricingTeaser from '@/components/landing/pricing-teaser';
 import Services from '@/components/landing/services';
 import WhyChooseUs from '@/components/landing/why-choose-us';
+import { SchemaMarkup } from '@/components/SchemaMarkup';
 
-const homeSchema = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Organization',
-      name: 'InventaCore',
-      url: 'https://inventacore.org',
-      logo: 'https://inventacore.org/logo.png',
-      description:
-        'Custom AI Development and Data Science company helping students, startups, and businesses transform raw data into intelligent solutions.',
-      foundingLocation: 'Islamabad, Pakistan',
-      areaServed: 'Worldwide',
-      email: 'contact@inventacore.org',
-      telephone: '+923266890766',
-      sameAs: [
-        'https://linkedin.com/company/inventacore',
-        'https://github.com/inventacore',
-      ],
-      serviceType: [
-        'AI Development',
-        'Data Science',
-        'Machine Learning',
-        'Website Development',
-      ],
-    },
-    {
-      '@type': 'WebSite',
-      name: 'InventaCore',
-      url: 'https://inventacore.org',
-    },
-  ],
+export const metadata: Metadata = {
+  title: {
+    absolute: 'Custom AI Development & Data Science Solutions | InventaCore',
+  },
+  description:
+    'InventaCore builds custom machine learning models, LLM chatbots, and data analysis dashboards for startups and businesses. Get a free consultation.',
+  alternates: {
+    canonical: 'https://inventacore.org',
+  },
+  openGraph: {
+    title: 'Custom AI Development & Data Science Solutions | InventaCore',
+    description:
+      'InventaCore builds custom machine learning models, LLM chatbots, and data analysis dashboards for startups and businesses. Get a free consultation.',
+    url: 'https://inventacore.org',
+    siteName: 'InventaCore',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Custom AI Development & Data Science Solutions | InventaCore',
+    description:
+      'InventaCore builds custom machine learning models, LLM chatbots, and data analysis dashboards for startups and businesses. Get a free consultation.',
+  },
 };
 
 export default function Home() {
+  const websiteSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'InventaCore',
+    url: 'https://inventacore.org',
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: 'https://inventacore.org/blog?query={search_term_string}',
+      'query-input': 'required name=search_term_string',
+    },
+  };
+
   return (
     <>
-      <Script
-        id="home-org-schema"
-        type="application/ld+json"
-        strategy="afterInteractive"
-      >
-        {JSON.stringify(homeSchema)}
-      </Script>
+      <SchemaMarkup
+        schemas={[
+          {
+            id: 'website-schema',
+            schema: websiteSchema,
+          },
+        ]}
+      />
       <Hero />
       <Services />
       <HowItWorks />

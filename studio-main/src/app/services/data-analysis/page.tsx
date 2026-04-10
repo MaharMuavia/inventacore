@@ -28,11 +28,31 @@ import {
   LineChart
 } from 'lucide-react';
 import Link from 'next/link';
+import { Breadcrumb } from '@/components/Breadcrumb';
 
 export const metadata: Metadata = {
-  title: 'Data Analysis & EDA Services | InventaCore',
+  title: {
+    absolute: 'Data Analysis & EDA Services for Startups | InventaCore',
+  },
   description:
-    'Unlock powerful insights from your data with InventaCore\'s expert Data Analysis and Exploratory Data Analysis (EDA) services. We turn raw data into actionable business intelligence.',
+    'Professional data cleaning, exploratory analysis, and dashboards that turn raw business data into actionable insights. Free consultation included.',
+  alternates: {
+    canonical: 'https://inventacore.org/services/data-analysis',
+  },
+  openGraph: {
+    title: 'Data Analysis & EDA Services for Startups | InventaCore',
+    description:
+      'Professional data cleaning, exploratory analysis, and dashboards that turn raw business data into actionable insights. Free consultation included.',
+    url: 'https://inventacore.org/services/data-analysis',
+    siteName: 'InventaCore',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Data Analysis & EDA Services for Startups | InventaCore',
+    description:
+      'Professional data cleaning, exploratory analysis, and dashboards that turn raw business data into actionable insights. Free consultation included.',
+  },
 };
 
 const coreServices = [
@@ -100,6 +120,14 @@ export default function DataAnalysisPage() {
           />
         </div>
         <div className="container relative z-10 mx-auto px-4 text-center">
+          <Breadcrumb
+            className="mb-6 flex justify-center"
+            items={[
+              { label: 'Home', href: '/' },
+              { label: 'Services', href: '/#services' },
+              { label: 'Data Analysis', href: '/services/data-analysis' },
+            ]}
+          />
           <h1 className="font-headline text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl">
             Unlock Insights with Expert Data Analysis & EDA
           </h1>

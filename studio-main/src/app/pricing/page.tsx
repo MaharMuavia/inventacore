@@ -13,9 +13,28 @@ import { Check, ShieldCheck, ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Pricing Plans',
+  title: {
+    absolute: 'Pricing & Plans for AI & Data Science Services | InventaCore',
+  },
   description:
-    'Explore flexible and custom pricing plans for InventaCore\'s AI and data science services. We offer starter, professional, and enterprise tiers for projects of all sizes.',
+    'Flexible pricing for data analysis, ML model development, and AI tools. Starter plans for students, Professional for startups, Enterprise for businesses.',
+  alternates: {
+    canonical: 'https://inventacore.org/pricing',
+  },
+  openGraph: {
+    title: 'Pricing & Plans for AI & Data Science Services | InventaCore',
+    description:
+      'Flexible pricing for data analysis, ML model development, and AI tools. Starter plans for students, Professional for startups, Enterprise for businesses.',
+    url: 'https://inventacore.org/pricing',
+    siteName: 'InventaCore',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Pricing & Plans for AI & Data Science Services | InventaCore',
+    description:
+      'Flexible pricing for data analysis, ML model development, and AI tools. Starter plans for students, Professional for startups, Enterprise for businesses.',
+  },
 };
 
 const tiers = [

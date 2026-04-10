@@ -9,9 +9,28 @@ import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export const metadata: Metadata = {
-  title: 'Meet the Team | InventaCore',
+  title: {
+    absolute: 'AI & Data Science Team | InventaCore',
+  },
   description:
     'Meet the dedicated team of AI engineers, data scientists, and technology professionals behind InventaCore.',
+  alternates: {
+    canonical: 'https://inventacore.org/team',
+  },
+  openGraph: {
+    title: 'AI & Data Science Team | InventaCore',
+    description:
+      'Meet the dedicated team of AI engineers, data scientists, and technology professionals behind InventaCore.',
+    url: 'https://inventacore.org/team',
+    siteName: 'InventaCore',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'AI & Data Science Team | InventaCore',
+    description:
+      'Meet the dedicated team of AI engineers, data scientists, and technology professionals behind InventaCore.',
+  },
 };
 
 const founder = {

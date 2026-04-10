@@ -28,11 +28,31 @@ import {
   Workflow
 } from 'lucide-react';
 import Link from 'next/link';
+import { Breadcrumb } from '@/components/Breadcrumb';
 
 export const metadata: Metadata = {
-  title: 'Machine Learning Model Development | InventaCore',
+  title: {
+    absolute: 'Custom Machine Learning Model Development | InventaCore',
+  },
   description:
-    'Custom machine learning model development services. We build, train, and deploy high-performance models for prediction, classification, and more.',
+    'We build, train, and deploy custom ML models - churn prediction, forecasting, classification. Tailored for startups and growing businesses.',
+  alternates: {
+    canonical: 'https://inventacore.org/services/machine-learning',
+  },
+  openGraph: {
+    title: 'Custom Machine Learning Model Development | InventaCore',
+    description:
+      'We build, train, and deploy custom ML models - churn prediction, forecasting, classification. Tailored for startups and growing businesses.',
+    url: 'https://inventacore.org/services/machine-learning',
+    siteName: 'InventaCore',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Custom Machine Learning Model Development | InventaCore',
+    description:
+      'We build, train, and deploy custom ML models - churn prediction, forecasting, classification. Tailored for startups and growing businesses.',
+  },
 };
 
 const modelTypes = [
@@ -97,6 +117,14 @@ export default function MachineLearningPage() {
           />
         </div>
         <div className="container relative z-10 mx-auto px-4 text-center">
+          <Breadcrumb
+            className="mb-6 flex justify-center"
+            items={[
+              { label: 'Home', href: '/' },
+              { label: 'Services', href: '/#services' },
+              { label: 'ML Models', href: '/services/machine-learning' },
+            ]}
+          />
           <h1 className="font-headline text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl">
             Build Intelligent Systems with Custom Machine Learning Models
           </h1>

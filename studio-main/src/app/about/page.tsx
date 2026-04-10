@@ -29,9 +29,28 @@ import Link from 'next/link';
 import { LogoIcon } from '@/components/icons/logo-icon';
 
 export const metadata: Metadata = {
-  title: 'About Us',
+  title: {
+    absolute: 'About InventaCore | AI & Data Science Team',
+  },
   description:
-    'Learn about InventaCore, a research-driven AI and Data Science company building custom, scalable, and business-focused intelligent solutions from data.',
+    'Meet the team behind InventaCore. We are AI and data science specialists helping startups and businesses build intelligent solutions.',
+  alternates: {
+    canonical: 'https://inventacore.org/about',
+  },
+  openGraph: {
+    title: 'About InventaCore | AI & Data Science Team',
+    description:
+      'Meet the team behind InventaCore. We are AI and data science specialists helping startups and businesses build intelligent solutions.',
+    url: 'https://inventacore.org/about',
+    siteName: 'InventaCore',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'About InventaCore | AI & Data Science Team',
+    description:
+      'Meet the team behind InventaCore. We are AI and data science specialists helping startups and businesses build intelligent solutions.',
+  },
 };
 
 const differentiators = [
