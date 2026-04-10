@@ -7,6 +7,7 @@ import Header from '@/components/landing/header';
 import Footer from '@/components/landing/footer';
 import DeferredClientWidgets from '@/components/shared/deferred-client-widgets';
 import { SchemaMarkup } from '@/components/SchemaMarkup';
+import { siteConfig } from '@/lib/site';
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
@@ -16,18 +17,18 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://inventacore.org'),
+  metadataBase: new URL(siteConfig.url),
+  applicationName: siteConfig.name,
   alternates: {
-    canonical: 'https://inventacore.org',
+    canonical: siteConfig.url,
   },
   robots: {
     index: true,
     follow: true,
   },
   title: {
-    template: '%s | InventaCore',
-    default:
-      'InventaCore | Custom AI Development & Data Science Solutions',
+    template: `%s | ${siteConfig.name}`,
+    default: `${siteConfig.name} | Custom AI Development & Data Science Solutions`,
   },
   description:
     'InventaCore offers expert AI and data science services. We build custom machine learning models, AI-powered tools, and provide in-depth data analysis for startups, students, and businesses.',
@@ -44,26 +45,26 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://inventacore.org',
-    siteName: 'InventaCore',
-    title: 'InventaCore | Custom AI Development & Data Science Solutions',
+    url: siteConfig.url,
+    siteName: siteConfig.name,
+    title: `${siteConfig.name} | Custom AI Development & Data Science Solutions`,
     description:
       'Custom AI development, data science, and machine learning solutions built for production.',
     images: [
       {
-        url: 'https://inventacore.org/og-image.png',
+        url: siteConfig.ogImage,
         width: 1200,
         height: 630,
-        alt: 'InventaCore - Custom AI Development & Data Science Solutions',
+        alt: `${siteConfig.name} - Custom AI Development & Data Science Solutions`,
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'InventaCore | Custom AI Development & Data Science Solutions',
+    title: `${siteConfig.name} | Custom AI Development & Data Science Solutions`,
     description:
       'Custom AI development, data science, and machine learning solutions built for production.',
-    images: ['https://inventacore.org/og-image.png'],
+    images: [siteConfig.ogImage],
   },
   icons: {
     icon: '/icon.png',
@@ -108,9 +109,10 @@ export default function RootLayout({
               schema: {
                 '@context': 'https://schema.org',
                 '@type': 'Organization',
-                name: 'InventaCore',
-                url: 'https://inventacore.org',
-                logo: 'https://inventacore.org/logo.png',
+                name: siteConfig.name,
+                alternateName: siteConfig.alternateName,
+                url: siteConfig.url,
+                logo: siteConfig.logo,
                 description:
                   'Custom AI development, machine learning models, and data science solutions for startups and businesses.',
                 contactPoint: {

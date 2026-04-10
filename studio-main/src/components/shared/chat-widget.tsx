@@ -5,6 +5,7 @@ import { FormEvent, useMemo, useState } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { siteConfig } from '@/lib/site';
 
 type Message = {
   id: string;
@@ -43,7 +44,7 @@ const INITIAL_MESSAGE: Message = {
   id: 'assistant-welcome',
   role: 'assistant',
   content:
-    'Hi, I am the InventaCore Assistant. Ask about services, pricing, or how to start your project.',
+    `Hi, I am the ${siteConfig.name} Assistant. Ask about services, pricing, or how to start your project.`,
 };
 
 function normalize(value: string): string {
@@ -130,7 +131,7 @@ export default function ChatWidget() {
           <div className="flex items-center justify-between border-b border-border px-4 py-3">
             <div className="flex items-center gap-2">
               <Bot className="h-4 w-4 text-primary" />
-              <p className="text-sm font-semibold">InventaCore Assistant</p>
+              <p className="text-sm font-semibold">{siteConfig.name} Assistant</p>
             </div>
             <Button
               type="button"

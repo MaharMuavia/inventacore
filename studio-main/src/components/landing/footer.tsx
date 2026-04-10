@@ -3,6 +3,7 @@ import { Github, Linkedin, Mail } from 'lucide-react';
 import { LogoIcon } from '../icons/logo-icon';
 import { Button } from '@/components/ui/button';
 import { EmailLinkButton } from '../shared/email-link';
+import { siteConfig } from '@/lib/site';
 
 export default function Footer() {
   return (
@@ -12,7 +13,7 @@ export default function Footer() {
           <div className="md:col-span-1">
             <a href="/" className="flex items-center space-x-2">
               <LogoIcon className="h-8 w-8" />
-              <span className="text-xl font-bold">InventaCore</span>
+              <span className="text-xl font-bold">{siteConfig.name}</span>
             </a>
             <p className="mt-4 text-sm text-muted-foreground">
               Turning raw data into intelligent, AI-driven solutions.
@@ -21,7 +22,7 @@ export default function Footer() {
               <a
                 href="https://github.com/MaharMuavia"
                 target='_blank'
-                aria-label="InventaCore on GitHub"
+                aria-label={`${siteConfig.name} on GitHub`}
                 className="text-muted-foreground hover:text-foreground"
               >
                 <Github className="h-6 w-6" />
@@ -29,7 +30,7 @@ export default function Footer() {
               <a
                 href="https://www.linkedin.com/in/maharmuavia"
                 target='_blank'
-                aria-label="InventaCore on LinkedIn"
+                aria-label={`${siteConfig.name} on LinkedIn`}
                 className="text-muted-foreground hover:text-foreground"
               >
                 <Linkedin className="h-6 w-6" />
@@ -149,7 +150,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="mt-8 border-t border-border pt-8 text-center text-sm text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} InventaCore. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} {siteConfig.name}. All rights reserved.</p>
         </div>
       </div>
     </footer>

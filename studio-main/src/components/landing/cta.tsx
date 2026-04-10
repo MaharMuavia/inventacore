@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { LeadForm } from '@/components/shared/lead-form';
 import { Mail, MessageCircle } from 'lucide-react';
 import { EmailLinkButton } from '@/components/shared/email-link';
+import { siteConfig } from '@/lib/site';
 
 export default function Cta() {
   return (
@@ -12,7 +13,7 @@ export default function Cta() {
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-12">
             <div>
               <h2 className="font-headline text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-                Let InventaCore Power Your Digital Growth
+                Let {siteConfig.name} Power Your Digital Growth
               </h2>
               <p className="mt-4 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg">
                 Share your goals and constraints. We will respond with a practical

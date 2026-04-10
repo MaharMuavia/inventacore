@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button';
 import { Phone } from 'lucide-react';
 import Link from 'next/link';
+import { siteConfig } from '@/lib/site';
 
 export default function Hero() {
   return (
@@ -26,8 +27,8 @@ export default function Hero() {
             From Data to Intelligent AI Solutions
           </h1>
           <p className="mt-6 text-balance text-base leading-relaxed text-muted-foreground sm:text-lg md:text-xl">
-            InventaCore helps students, startups, and businesses analyze data,
-            build machine learning models, and develop AI-powered tools.
+            {siteConfig.name} helps students, startups, and businesses analyze
+            data, build machine learning models, and develop AI-powered tools.
           </p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-center sm:gap-6">
             <Button asChild size="lg" className="w-full sm:w-auto">

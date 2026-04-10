@@ -10,6 +10,7 @@ import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { usePathname } from 'next/navigation';
 import { LogoIcon } from '../icons/logo-icon';
+import { siteConfig } from '@/lib/site';
 
 const navLinks = [
   { href: '/#home', label: 'Home' },
@@ -68,7 +69,7 @@ export default function Header() {
           <Link href="/" className="mr-6 flex items-center space-x-2">
             <LogoIcon className="h-6 w-6" />
             <span className="hidden font-bold sm:inline-block">
-              InventaCore
+              {siteConfig.name}
             </span>
           </Link>
           <nav className="flex items-center gap-6 text-sm">
@@ -102,7 +103,7 @@ export default function Header() {
               className="mb-4 flex items-center"
             >
               <LogoIcon className="mr-2 h-6 w-6" />
-              <span className="font-bold">InventaCore</span>
+              <span className="font-bold">{siteConfig.name}</span>
             </Link>
             <div className="flex flex-col space-y-3">
               {navLinks.map(link => (
@@ -120,7 +121,7 @@ export default function Header() {
         </Sheet>
         <Link href="/" className="flex items-center space-x-2 md:hidden">
           <LogoIcon className="h-6 w-6" />
-          <span className="font-bold">InventaCore</span>
+          <span className="font-bold">{siteConfig.name}</span>
         </Link>
 
         <div className="flex flex-1 items-center justify-end space-x-2">

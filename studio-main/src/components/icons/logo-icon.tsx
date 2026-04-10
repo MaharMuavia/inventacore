@@ -1,5 +1,6 @@
 import { cn } from '@/lib/utils';
 import * as React from 'react';
+import { siteConfig } from '@/lib/site';
 
 export const LogoIcon = ({ className }: { className?: string }) => (
   <svg
@@ -12,7 +13,7 @@ export const LogoIcon = ({ className }: { className?: string }) => (
     strokeLinejoin="round"
     className={cn('h-6 w-6', className)}
   >
-    <title>InventaCore Logo</title>
+    <title>{`${siteConfig.name} Logo`}</title>
     <path
       d="M19.14 19.14A9 9 0 1 1 4.86 4.86"
       stroke="hsl(var(--primary))"

@@ -7,27 +7,28 @@ import PricingTeaser from '@/components/landing/pricing-teaser';
 import Services from '@/components/landing/services';
 import WhyChooseUs from '@/components/landing/why-choose-us';
 import { SchemaMarkup } from '@/components/SchemaMarkup';
+import { siteConfig } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Custom AI Development & Data Science Solutions | InventaCore',
+    absolute: `Custom AI Development & Data Science Solutions | ${siteConfig.name}`,
   },
   description:
     'InventaCore builds custom machine learning models, LLM chatbots, and data analysis dashboards for startups and businesses. Get a free consultation.',
   alternates: {
-    canonical: 'https://inventacore.org',
+    canonical: siteConfig.url,
   },
   openGraph: {
-    title: 'Custom AI Development & Data Science Solutions | InventaCore',
+    title: `Custom AI Development & Data Science Solutions | ${siteConfig.name}`,
     description:
       'InventaCore builds custom machine learning models, LLM chatbots, and data analysis dashboards for startups and businesses. Get a free consultation.',
-    url: 'https://inventacore.org',
-    siteName: 'InventaCore',
+    url: siteConfig.url,
+    siteName: siteConfig.name,
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Custom AI Development & Data Science Solutions | InventaCore',
+    title: `Custom AI Development & Data Science Solutions | ${siteConfig.name}`,
     description:
       'InventaCore builds custom machine learning models, LLM chatbots, and data analysis dashboards for startups and businesses. Get a free consultation.',
   },
@@ -37,11 +38,12 @@ export default function Home() {
   const websiteSchema = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: 'InventaCore',
-    url: 'https://inventacore.org',
+    name: siteConfig.name,
+    alternateName: siteConfig.alternateName,
+    url: siteConfig.url,
     potentialAction: {
       '@type': 'SearchAction',
-      target: 'https://inventacore.org/blog?query={search_term_string}',
+      target: `${siteConfig.url}/blog?query={search_term_string}`,
       'query-input': 'required name=search_term_string',
     },
   };

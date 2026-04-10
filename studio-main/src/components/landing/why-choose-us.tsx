@@ -9,6 +9,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
+import { siteConfig } from '@/lib/site';
 
 const features = [
   {
@@ -54,7 +55,7 @@ export default function WhyChooseUs() {
     <section id="about" className="py-20 sm:py-32">
       <div className="container mx-auto px-4">
         <div className="text-center">
-          <Badge variant="secondary">Why InventaCore?</Badge>
+          <Badge variant="secondary">Why {siteConfig.name}?</Badge>
           <h2 className="mt-4 font-headline text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             Your Trusted AI & Data Partner
           </h2>
