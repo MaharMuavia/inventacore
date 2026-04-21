@@ -111,7 +111,13 @@ const teamMembers = [
     role: 'AI Engineer',
     bio: 'Muhammad Hassan Raza focuses on practical AI engineering, building and integrating LLM-powered features, automation workflows, and data-driven tools that can be deployed reliably in real products.',
     skills: ['AI Engineering', 'LLM Integration', 'Automation', 'Python'],
-    image: null,
+    image: {
+      id: 'team-muhammad-hassan-raza',
+      description: 'Profile photo of Muhammad Hassan Raza.',
+      imageUrl:
+        'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=512&q=80',
+      imageHint: 'male professional portrait',
+    },
   },
   {
     name: 'Muhammad Fahad',
@@ -154,7 +160,13 @@ const teamMembers = [
       'API Integration',
       'Database Design',
     ],
-    image: null,
+    image: {
+      id: 'team-umar-ahmad',
+      description: 'Profile photo of Umar Ahmad.',
+      imageUrl:
+        'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=512&q=80',
+      imageHint: 'male professional portrait',
+    },
   },
 ];
 
@@ -333,10 +345,22 @@ export default function TeamPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-muted-foreground transition-colors hover:text-primary"
+                    aria-label={`${founder.name} personal website`}
                   >
                     <Globe className="h-6 w-6" />
                   </Link>
                 </div>
+                <p className="mt-3 text-sm text-muted-foreground">
+                  Website:{' '}
+                  <Link
+                    href={founder.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-primary underline-offset-4 hover:underline"
+                  >
+                    {founder.website}
+                  </Link>
+                </p>
               </div>
             </div>
           </div>

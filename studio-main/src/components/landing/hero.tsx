@@ -24,7 +24,7 @@ export default function Hero() {
       <div className="container relative z-10 mx-auto px-4 sm:px-6 text-center">
         <div className="mx-auto max-w-4xl">
           <h1 className="font-headline text-balance text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-7xl">
-            From Data to Intelligent AI Solutions
+            Data Science & Custom AI Solutions for Businesses
           </h1>
           <p className="mt-6 text-balance text-base leading-relaxed text-muted-foreground sm:text-lg md:text-xl">
             {siteConfig.name} helps students, startups, and businesses analyze
