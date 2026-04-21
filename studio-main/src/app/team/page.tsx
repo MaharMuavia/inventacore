@@ -106,6 +106,13 @@ const teamMembers = [
     image: null,
   },
   {
+    name: 'Muhammad Hassan Raza',
+    role: 'AI Engineer',
+    bio: 'Muhammad Hassan Raza focuses on practical AI engineering, building and integrating LLM-powered features, automation workflows, and data-driven tools that can be deployed reliably in real products.',
+    skills: ['AI Engineering', 'LLM Integration', 'Automation', 'Python'],
+    image: null,
+  },
+  {
     name: 'Muhammad Fahad',
     role: 'Web App Developer',
     bio: 'Muhammad Fahad develops performant web applications, focusing on clean user interfaces, responsive layouts, and smooth integrations across the stack.',
@@ -200,6 +207,13 @@ const teamSchema = {
     },
     {
       '@type': 'Person',
+      name: 'Muhammad Hassan Raza',
+      jobTitle: 'AI Engineer',
+      worksFor: { '@type': 'Organization', name: 'InventaCore' },
+      knowsAbout: ['AI Engineering', 'LLM Integration', 'Automation', 'Python'],
+    },
+    {
+      '@type': 'Person',
       name: 'Muhammad Fahad',
       jobTitle: 'Web App Developer',
       worksFor: { '@type': 'Organization', name: 'InventaCore' },
@@ -244,11 +258,7 @@ export default function TeamPage() {
         <div className="absolute inset-0 z-[-1]">
           <div className="absolute inset-0 bg-background" />
           <div
-            className="absolute bottom-0 left-1/2 top-0 w-full max-w-[100vw] -translate-x-1/2 animate-pulse-gradient rounded-full"
-            style={{
-              background:
-                'radial-gradient(circle at center, hsl(var(--primary) / 0.1), transparent 40%)',
-            }}
+            className="team-hero-glow absolute bottom-0 left-1/2 top-0 w-full max-w-[100vw] -translate-x-1/2 animate-pulse-gradient rounded-full"
           />
         </div>
         <div className="container relative z-10 mx-auto px-4 text-center">

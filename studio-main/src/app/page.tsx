@@ -11,7 +11,7 @@ import { siteConfig } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: {
-    absolute: `Custom AI Development & Data Science Solutions | ${siteConfig.name}`,
+    absolute: siteConfig.name,
   },
   description:
     'InventaCore builds custom machine learning models, LLM chatbots, and data analysis dashboards for startups and businesses. Get a free consultation.',
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     canonical: siteConfig.url,
   },
   openGraph: {
-    title: `Custom AI Development & Data Science Solutions | ${siteConfig.name}`,
+    title: siteConfig.name,
     description:
       'InventaCore builds custom machine learning models, LLM chatbots, and data analysis dashboards for startups and businesses. Get a free consultation.',
     url: siteConfig.url,
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: `Custom AI Development & Data Science Solutions | ${siteConfig.name}`,
+    title: siteConfig.name,
     description:
       'InventaCore builds custom machine learning models, LLM chatbots, and data analysis dashboards for startups and businesses. Get a free consultation.',
   },
