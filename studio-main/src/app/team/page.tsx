@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Github, Linkedin } from 'lucide-react';
+import { Github, Globe, Linkedin } from 'lucide-react';
 import Script from 'next/script';
 
 import { Badge } from '@/components/ui/badge';
@@ -47,6 +47,7 @@ const founder = {
   image: PlaceHolderImages.find(i => i.id === 'team-muhammad-muavia'),
   linkedin: 'https://www.linkedin.com/in/maharmuavia',
   github: 'https://github.com/MaharMuavia',
+  website: 'https://www.muhammadmuavia.me/',
 };
 
 const teamMembers = [
@@ -326,6 +327,14 @@ export default function TeamPage() {
                     className="text-muted-foreground transition-colors hover:text-primary"
                   >
                     <Github className="h-6 w-6" />
+                  </Link>
+                  <Link
+                    href={founder.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-muted-foreground transition-colors hover:text-primary"
+                  >
+                    <Globe className="h-6 w-6" />
                   </Link>
                 </div>
               </div>
