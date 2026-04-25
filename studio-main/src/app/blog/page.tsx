@@ -6,6 +6,7 @@ import { blogPosts } from '@/content/blog-posts';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { siteConfig } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: {
@@ -14,15 +15,23 @@ export const metadata: Metadata = {
   description:
     'Plain-English guides on AI, machine learning, and data analysis. Written for founders, students, and business leaders.',
   alternates: {
-    canonical: 'https://inventacore.org/blog',
+    canonical: `${siteConfig.url}/blog`,
   },
   openGraph: {
     title: 'AI & Data Science Blog for Business Owners | InventaCore',
     description:
       'Plain-English guides on AI, machine learning, and data analysis. Written for founders, students, and business leaders.',
-    url: 'https://inventacore.org/blog',
-    siteName: 'InventaCore',
+    url: `${siteConfig.url}/blog`,
+    siteName: siteConfig.name,
     type: 'website',
+    images: [
+      {
+        url: siteConfig.ogImage,
+        width: 1200,
+        height: 630,
+        alt: 'InventaCore Blog',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
@@ -80,6 +89,35 @@ export default function BlogIndexPage() {
                 </CardContent>
               </Card>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Blog → Services Internal Linking */}
+      <section className="py-16 bg-secondary/30">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className="font-headline text-2xl font-bold text-foreground sm:text-3xl">
+            Ready to Apply AI to Your Business?
+          </h2>
+          <p className="mt-4 max-w-2xl mx-auto text-muted-foreground">
+            Our blog covers the strategy — our team builds the solutions. Explore our services or start with a free consultation.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-4">
+            <Button asChild size="lg">
+              <Link href="/services">Explore Our Services</Link>
+            </Button>
+            <Button asChild size="lg" variant="outline">
+              <Link href="/free-consultation">Get Free Consultation</Link>
+            </Button>
+          </div>
+          <div className="mt-6 flex flex-wrap justify-center gap-3 text-sm text-muted-foreground">
+            <Link href="/services/machine-learning" className="hover:text-primary transition-colors">ML Models</Link>
+            <span>•</span>
+            <Link href="/services/ai-llm-tools" className="hover:text-primary transition-colors">LLM & AI Agents</Link>
+            <span>•</span>
+            <Link href="/services/data-analysis" className="hover:text-primary transition-colors">Data Analysis</Link>
+            <span>•</span>
+            <Link href="/services/website-development" className="hover:text-primary transition-colors">Website Development</Link>
           </div>
         </div>
       </section>

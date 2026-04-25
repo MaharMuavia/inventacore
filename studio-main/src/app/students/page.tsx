@@ -20,11 +20,39 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
+import { siteConfig } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Students | InventaCore',
+  title: {
+    absolute: 'Student Scholarship & Career Support | InventaCore',
+  },
   description:
     'Dedicated support for students, including scholarship guidance, internship preparation, portfolio reviews, mentorship, and a European scholarships tracker.',
+  alternates: {
+    canonical: `${siteConfig.url}/students`,
+  },
+  openGraph: {
+    title: 'Student Scholarship & Career Support | InventaCore',
+    description:
+      'Dedicated support for students, including scholarship guidance, internship preparation, portfolio reviews, mentorship, and a European scholarships tracker.',
+    url: `${siteConfig.url}/students`,
+    siteName: siteConfig.name,
+    type: 'website',
+    images: [
+      {
+        url: siteConfig.ogImage,
+        width: 1200,
+        height: 630,
+        alt: 'InventaCore Student Support',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Student Scholarship & Career Support | InventaCore',
+    description:
+      'Dedicated support for students, including scholarship guidance, internship preparation, portfolio reviews, mentorship, and a European scholarships tracker.',
+  },
 };
 
 type StudentSupportHighlight = {

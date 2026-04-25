@@ -19,19 +19,28 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   applicationName: siteConfig.name,
+  verification: {
+    google: 'google-site-verification-placeholder',
+  },
   alternates: {
     canonical: siteConfig.url,
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
   },
   title: {
     template: `%s | ${siteConfig.name}`,
     default: `${siteConfig.name} | Custom AI Development & Data Science Solutions`,
   },
-  description:
-    'InventaCore offers expert AI and data science services. We build custom machine learning models, AI-powered tools, and provide in-depth data analysis for startups, students, and businesses.',
+  description: siteConfig.description,
   keywords: [
     'AI development',
     'Data Science',
@@ -41,6 +50,11 @@ export const metadata: Metadata = {
     'Predictive Modeling',
     'LLM Tools',
     'AI Company',
+    'AI chatbot development',
+    'custom machine learning models',
+    'data analytics services',
+    'AI consulting',
+    'InventaCore',
   ],
   openGraph: {
     type: 'website',
@@ -71,6 +85,10 @@ export const metadata: Metadata = {
     shortcut: '/icon.png',
     apple: '/apple-icon.png',
   },
+  other: {
+    'msapplication-TileColor': '#1a1a2e',
+    'theme-color': '#1a1a2e',
+  },
 };
 
 export default function RootLayout({
@@ -78,11 +96,55 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const organizationSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: siteConfig.name,
+    alternateName: siteConfig.alternateName,
+    url: siteConfig.url,
+    logo: siteConfig.logo,
+    description: siteConfig.description,
+    foundingDate: '2024',
+    founder: {
+      '@type': 'Person',
+      name: siteConfig.founder.name,
+      url: siteConfig.founder.url,
+    },
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: siteConfig.location.city,
+      addressCountry: siteConfig.location.country,
+    },
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        telephone: siteConfig.contact.phone,
+        contactType: 'customer service',
+        email: siteConfig.contact.email,
+        areaServed: 'Worldwide',
+        availableLanguage: ['English', 'Urdu'],
+      },
+    ],
+    sameAs: [
+      siteConfig.social.linkedin,
+      siteConfig.social.github,
+    ],
+    knowsAbout: [
+      'Artificial Intelligence',
+      'Machine Learning',
+      'Data Science',
+      'Data Analysis',
+      'LLM Development',
+      'AI Chatbots',
+      'Predictive Modeling',
+      'Web Development',
+    ],
+  };
+
   return (
     <html
       lang="en"
       className={`dark ${spaceGrotesk.variable}`}
-      style={{ scrollBehavior: 'smooth' }}
     >
       <head>
         <meta
@@ -103,27 +165,7 @@ export default function RootLayout({
           `}
         </Script>
         <SchemaMarkup
-          schemas={[
-            {
-              id: 'organization-schema',
-              schema: {
-                '@context': 'https://schema.org',
-                '@type': 'Organization',
-                name: siteConfig.name,
-                alternateName: siteConfig.alternateName,
-                url: siteConfig.url,
-                logo: siteConfig.logo,
-                description:
-                  'Custom AI development, machine learning models, and data science solutions for startups and businesses.',
-                contactPoint: {
-                  '@type': 'ContactPoint',
-                  contactType: 'customer service',
-                  availableLanguage: 'English',
-                },
-                sameAs: [],
-              },
-            },
-          ]}
+          schemas={[{ id: 'organization-schema', schema: organizationSchema }]}
         />
       </head>
       <body className="font-body antialiased flex flex-col min-h-screen">

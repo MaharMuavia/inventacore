@@ -30,6 +30,8 @@ import {
   FlaskConical
 } from 'lucide-react';
 import Link from 'next/link';
+import { SchemaMarkup } from '@/components/SchemaMarkup';
+import { siteConfig } from '@/lib/site';
 import { Breadcrumb } from '@/components/Breadcrumb';
 
 export const metadata: Metadata = {
@@ -39,15 +41,23 @@ export const metadata: Metadata = {
   description:
     'AI-powered inventory tracking and sales management systems with real-time dashboards. Built for retail and e-commerce businesses.',
   alternates: {
-    canonical: 'https://inventacore.org/services/inventory-sales-system',
+    canonical: `${siteConfig.url}/services/inventory-sales-system`,
   },
   openGraph: {
     title: 'Custom Inventory & Sales Management Systems | InventaCore',
     description:
       'AI-powered inventory tracking and sales management systems with real-time dashboards. Built for retail and e-commerce businesses.',
-    url: 'https://inventacore.org/services/inventory-sales-system',
-    siteName: 'InventaCore',
+    url: `${siteConfig.url}/services/inventory-sales-system`,
+    siteName: siteConfig.name,
     type: 'website',
+    images: [
+      {
+        url: siteConfig.ogImage,
+        width: 1200,
+        height: 630,
+        alt: 'InventaCore Inventory & Sales Systems',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
@@ -110,9 +120,51 @@ const trustBadges = [
   { icon: <Cloud />, text: 'Reliable' },
 ];
 
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Inventory & Sales Management Systems',
+  provider: {
+    '@type': 'Organization',
+    name: siteConfig.name,
+    url: siteConfig.url,
+  },
+  serviceType: 'Inventory Management and Sales Automation',
+  areaServed: 'Global',
+  url: `${siteConfig.url}/services/inventory-sales-system`,
+  description:
+    'AI-powered inventory tracking and sales management systems with real-time dashboards for retail and e-commerce businesses.',
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: siteConfig.url },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Services',
+      item: `${siteConfig.url}/services`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: 'Inventory Systems',
+      item: `${siteConfig.url}/services/inventory-sales-system`,
+    },
+  ],
+};
+
 export default function InventorySalesPage() {
   return (
     <>
+      <SchemaMarkup
+        schemas={[
+          { id: 'service-schema-inventory-sales', schema: serviceSchema },
+          { id: 'breadcrumb-schema-inventory-sales', schema: breadcrumbSchema },
+        ]}
+      />
       <section className="relative w-full overflow-hidden py-20 md:py-32">
         <div className="absolute inset-0 z-[-1]">
           <div className="absolute inset-0 bg-background" />
@@ -129,7 +181,7 @@ export default function InventorySalesPage() {
             className="mb-6 flex justify-center"
             items={[
               { label: 'Home', href: '/' },
-              { label: 'Services', href: '/#services' },
+              { label: 'Services', href: '/services' },
               {
                 label: 'Inventory Systems',
                 href: '/services/inventory-sales-system',

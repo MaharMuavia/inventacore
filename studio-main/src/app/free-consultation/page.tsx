@@ -1,5 +1,4 @@
 import { Metadata } from 'next';
-import Script from 'next/script';
 import {
   Briefcase,
   Check,
@@ -17,11 +16,40 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { LeadForm } from '@/components/shared/lead-form';
 import { EmailLinkButton } from '@/components/shared/email-link';
 import { Button } from '@/components/ui/button';
+import { SchemaMarkup } from '@/components/SchemaMarkup';
+import { siteConfig } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Free AI & Data Science Consultation',
+  title: {
+    absolute: 'Free AI & Data Science Consultation | InventaCore AI',
+  },
   description:
     'Book a free consultation with InventaCore to discuss your project. Get expert advice on AI, machine learning, and data analysis for your business, startup, or academic work.',
+  alternates: {
+    canonical: `${siteConfig.url}/free-consultation`,
+  },
+  openGraph: {
+    title: 'Free AI & Data Science Consultation | InventaCore AI',
+    description:
+      'Book a free consultation with InventaCore to discuss your project. Get expert advice on AI, machine learning, and data analysis for your business, startup, or academic work.',
+    url: `${siteConfig.url}/free-consultation`,
+    siteName: siteConfig.name,
+    type: 'website',
+    images: [
+      {
+        url: siteConfig.ogImage,
+        width: 1200,
+        height: 630,
+        alt: 'Free AI Consultation with InventaCore',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Free AI & Data Science Consultation | InventaCore AI',
+    description:
+      'Book a free consultation with InventaCore to discuss your project. Get expert advice on AI, machine learning, and data analysis for your business, startup, or academic work.',
+  },
 };
 
 const benefits = [
@@ -87,15 +115,39 @@ export default function FreeConsultationPage() {
     serviceType: 'AI and Data Science Consultation',
   };
 
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: siteConfig.url,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Free Consultation',
+        item: `${siteConfig.url}/free-consultation`,
+      },
+    ],
+  };
+
   return (
     <>
-      <Script
-        id="free-consultation-schema"
-        type="application/ld+json"
-        strategy="afterInteractive"
-      >
-        {JSON.stringify(consultationSchema)}
-      </Script>
+      <SchemaMarkup
+        schemas={[
+          {
+            id: 'free-consultation-schema',
+            schema: consultationSchema,
+          },
+          {
+            id: 'breadcrumb-schema-free-consultation',
+            schema: breadcrumbSchema,
+          },
+        ]}
+      />
       {/* Hero Section */}
       <section className="w-full py-20 md:py-32 bg-secondary/30">
         <div className="container mx-auto px-4 text-center">

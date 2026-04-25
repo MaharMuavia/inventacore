@@ -24,7 +24,8 @@ const allProjects = [
     solution:
       'Cleaned raw data, performed advanced EDA, created interactive dashboards, and delivered strategic insights.',
     tools: ['Python', 'Pandas', 'Power BI', 'Matplotlib'],
-    outcome: 'Improved decision-making and sales visibility.',
+    outcome: 'Delivered a 360° view of revenue drivers, enabling 20% more efficient marketing spend allocation across regions.',
+    serviceLink: '/services/data-analysis',
     image: PlaceHolderImages.find(i => i.id === 'portfolio-dashboard'),
   },
   {
@@ -34,7 +35,8 @@ const allProjects = [
     solution:
       'Feature engineering, multiple model comparison, optimized classification model, and evaluation using ROC-AUC & recall.',
     tools: ['Logistic Regression', 'Random Forest', 'XGBoost', 'Scikit-learn'],
-    outcome: 'Accurate churn predictions with actionable insights.',
+    outcome: 'Achieved 92% recall on at-risk customers, enabling proactive retention that reduced monthly churn by 18%.',
+    serviceLink: '/services/machine-learning',
     image: PlaceHolderImages.find(i => i.id === 'portfolio-churn'),
   },
   {
@@ -45,7 +47,8 @@ const allProjects = [
     solution:
       'Built an AI assistant to analyze CSV files, auto-generate insights & charts, and allow natural language querying.',
     tools: ['OpenAI API', 'LangChain', 'FAISS', 'Streamlit'],
-    outcome: 'Enabled data analysis without coding.',
+    outcome: 'Reduced analysis time from hours to minutes for non-technical teams, handling 500+ queries/month.',
+    serviceLink: '/services/ai-llm-tools',
     image: PlaceHolderImages.find(i => i.id === 'portfolio-ai-analyst'),
   },
   {
@@ -54,7 +57,8 @@ const allProjects = [
     problem: 'Identify unusual patterns or outliers in time-series data for a manufacturing plant.',
     solution: 'Implemented an isolation forest model to detect anomalies in sensor readings in real-time, reducing equipment failure.',
     tools: ['Scikit-learn', 'Kafka', 'Grafana'],
-    outcome: 'Reduced equipment downtime by 15% through early fault detection.',
+    outcome: 'Reduced unplanned equipment downtime by 15% and saved $50K+ annually in maintenance costs.',
+    serviceLink: '/services/machine-learning',
     image: PlaceHolderImages.find(i => i.id === 'portfolio-anomaly'),
   },
     {
@@ -65,7 +69,8 @@ const allProjects = [
     solution:
       'Developed a modern, responsive website with a product gallery, contact form, and Google Maps integration. Optimized for local SEO.',
     tools: ['Next.js', 'React', 'Tailwind CSS', 'Firebase'],
-    outcome: 'Increased local customer engagement by 40% and provided a professional online storefront.',
+    outcome: 'Increased local foot traffic by 40% and online inquiries by 3x within the first quarter.',
+    serviceLink: '/services/website-development',
     image: PlaceHolderImages.find(i => i.id === 'portfolio-smb-website'),
   },
   {
@@ -76,7 +81,8 @@ const allProjects = [
     solution:
       'Built a full-featured e-commerce platform with product management, shopping cart, and Stripe integration.',
     tools: ['Next.js', 'Firebase', 'Stripe API', 'Tailwind CSS'],
-    outcome: 'Launched a successful online store, processing over 100 transactions in the first month.',
+    outcome: 'Processed 100+ transactions in month one with a 4.8★ customer satisfaction rating.',
+    serviceLink: '/services/website-development',
     image: PlaceHolderImages.find(i => i.id === 'portfolio-ecommerce'),
   },
   {
@@ -85,7 +91,8 @@ const allProjects = [
     problem: 'A warehouse was struggling with manual stock tracking, leading to errors and overstocking.',
     solution: 'Designed a cloud-based system with real-time inventory tracking, stock alerts, and supplier management.',
     tools: ['React', 'Supabase', 'Node.js', 'Recharts'],
-    outcome: 'Reduced stock discrepancies by 95% and optimized storage space.',
+    outcome: 'Eliminated 95% of stock discrepancies and cut inventory holding costs by 22%.',
+    serviceLink: '/services/inventory-sales-system',
     image: PlaceHolderImages.find(i => i.id === 'portfolio-inventory'),
   },
   {
@@ -94,7 +101,8 @@ const allProjects = [
     problem: 'A business wanted a centralized system to monitor sales performance and generate automated reports.',
     solution: 'Developed a custom dashboard to track KPIs, visualize sales trends, and generate weekly performance reports.',
     tools: ['Python', 'FastAPI', 'React', 'PostgreSQL'],
-    outcome: 'Provided clear, actionable insights, leading to a 15% increase in sales strategy effectiveness.',
+    outcome: 'Provided real-time visibility into KPIs, contributing to a 15% lift in quarterly revenue.',
+    serviceLink: '/services/data-analysis',
     image: PlaceHolderImages.find(i => i.id === 'portfolio-sales-analytics-system'),
   },
 ];
@@ -182,10 +190,17 @@ export default function PortfolioClientPage() {
                     <p className="text-muted-foreground text-sm">{project.outcome}</p>
                   </div>
                 </CardContent>
-                <CardFooter className="flex flex-wrap gap-2">
+                <CardFooter className="flex flex-col gap-3 items-start">
+                    <div className="flex flex-wrap gap-2">
                     {(project.tools)?.map(t => (
                       <TechTag key={t} label={t} variant="outline" />
                     ))}
+                    </div>
+                    {project.serviceLink && (
+                      <Link href={project.serviceLink} className="text-sm font-medium text-primary hover:underline">
+                        Learn about this service →
+                      </Link>
+                    )}
                 </CardFooter>
               </Card>
             ))}

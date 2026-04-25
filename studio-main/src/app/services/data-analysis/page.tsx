@@ -28,6 +28,8 @@ import {
   LineChart
 } from 'lucide-react';
 import Link from 'next/link';
+import { SchemaMarkup } from '@/components/SchemaMarkup';
+import { siteConfig } from '@/lib/site';
 import { Breadcrumb } from '@/components/Breadcrumb';
 
 export const metadata: Metadata = {
@@ -37,15 +39,23 @@ export const metadata: Metadata = {
   description:
     'Professional data cleaning, exploratory analysis, and dashboards that turn raw business data into actionable insights. Free consultation included.',
   alternates: {
-    canonical: 'https://inventacore.org/services/data-analysis',
+    canonical: `${siteConfig.url}/services/data-analysis`,
   },
   openGraph: {
     title: 'Data Analysis & EDA Services for Startups | InventaCore',
     description:
       'Professional data cleaning, exploratory analysis, and dashboards that turn raw business data into actionable insights. Free consultation included.',
-    url: 'https://inventacore.org/services/data-analysis',
-    siteName: 'InventaCore',
+    url: `${siteConfig.url}/services/data-analysis`,
+    siteName: siteConfig.name,
     type: 'website',
+    images: [
+      {
+        url: siteConfig.ogImage,
+        width: 1200,
+        height: 630,
+        alt: 'InventaCore Data Analysis Services',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
@@ -105,9 +115,51 @@ const trustBadges = [
   { icon: <Cloud />, text: 'Reliable' },
 ];
 
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Data Analysis & EDA Services',
+  provider: {
+    '@type': 'Organization',
+    name: siteConfig.name,
+    url: siteConfig.url,
+  },
+  serviceType: 'Data Analysis, EDA, Dashboards',
+  areaServed: 'Global',
+  url: `${siteConfig.url}/services/data-analysis`,
+  description:
+    'Professional data cleaning, exploratory analysis, and dashboards that turn raw business data into actionable insights.',
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: siteConfig.url },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Services',
+      item: `${siteConfig.url}/services`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: 'Data Analysis',
+      item: `${siteConfig.url}/services/data-analysis`,
+    },
+  ],
+};
+
 export default function DataAnalysisPage() {
   return (
     <>
+      <SchemaMarkup
+        schemas={[
+          { id: 'service-schema-data-analysis', schema: serviceSchema },
+          { id: 'breadcrumb-schema-data-analysis', schema: breadcrumbSchema },
+        ]}
+      />
       <section className="relative w-full overflow-hidden py-20 md:py-32">
         <div className="absolute inset-0 z-[-1]">
           <div className="absolute inset-0 bg-background" />
@@ -124,7 +176,7 @@ export default function DataAnalysisPage() {
             className="mb-6 flex justify-center"
             items={[
               { label: 'Home', href: '/' },
-              { label: 'Services', href: '/#services' },
+              { label: 'Services', href: '/services' },
               { label: 'Data Analysis', href: '/services/data-analysis' },
             ]}
           />

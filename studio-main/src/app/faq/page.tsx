@@ -22,29 +22,38 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { EmailLinkButton } from '@/components/shared/email-link';
 import { SchemaMarkup } from '@/components/SchemaMarkup';
+import { siteConfig } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: {
     absolute: 'Frequently Asked Questions | InventaCore',
   },
   description:
-    'Got questions about our AI, ML, or data science services? Find answers to the most common questions about working with InventaCore.',
+    'Answers to common questions about AI development, ML model pricing, project timelines, and working with InventaCore. Start with a free consultation.',
   alternates: {
-    canonical: 'https://inventacore.org/faq',
+    canonical: `${siteConfig.url}/faq`,
   },
   openGraph: {
     title: 'Frequently Asked Questions | InventaCore',
     description:
-      'Got questions about our AI, ML, or data science services? Find answers to the most common questions about working with InventaCore.',
-    url: 'https://inventacore.org/faq',
-    siteName: 'InventaCore',
+      'Answers to common questions about AI development, ML model pricing, project timelines, and working with InventaCore. Start with a free consultation.',
+    url: `${siteConfig.url}/faq`,
+    siteName: siteConfig.name,
     type: 'website',
+    images: [
+      {
+        url: siteConfig.ogImage,
+        width: 1200,
+        height: 630,
+        alt: 'InventaCore FAQ',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Frequently Asked Questions | InventaCore',
     description:
-      'Got questions about our AI, ML, or data science services? Find answers to the most common questions about working with InventaCore.',
+      'Answers to common questions about AI development, ML model pricing, project timelines, and working with InventaCore. Start with a free consultation.',
   },
 };
 
@@ -87,12 +96,12 @@ const faqSections: {
       {
         question: 'What services do you offer?',
         answer:
-          'Five core areas: Data Analysis & EDA, Machine Learning models, AI/LLM-based tools (chatbots, agents, integrations), Website Development, and Inventory & Sales Systems.',
+          'Five core areas: Data Analysis & EDA (/services/data-analysis), Machine Learning models (/services/machine-learning), AI/LLM-based tools like chatbots and agents (/services/ai-llm-tools), Website Development (/services/website-development), and Inventory & Sales Systems (/services/inventory-sales-system). View all services at /services.',
       },
       {
         question: 'Can you build a custom AI chatbot?',
         answer:
-          'Yes. We build LLM-powered chatbots tailored to your data, workflows, and customer interactions using OpenAI, LangChain, and related tooling.',
+          'Yes. We build LLM-powered chatbots tailored to your data, workflows, and customer interactions using OpenAI, LangChain, and related tooling. Learn more at /services/ai-llm-tools.',
       },
       {
         question: 'Do you only take enterprise projects?',
@@ -119,7 +128,7 @@ const faqSections: {
       {
         question: 'How much does a project cost?',
         answer:
-          'Pricing is custom to scope, complexity, and timeline. We offer three tiers: Starter (students/individuals), Professional (startups/researchers), and Enterprise (businesses).',
+          'Pricing is custom to scope, complexity, and timeline. AI MVP projects start at $2,000, custom ML from $5,000, and enterprise AI from $25,000+. See full pricing details at /pricing.',
       },
       {
         question: 'What is the payment structure?',
@@ -200,7 +209,7 @@ const faqSections: {
       {
         question: 'Can I see previous work?',
         answer:
-          'Yes. See inventacore.org/portfolio for case studies like Sales Analytics, Churn Prediction, AI Data Analyst Tool, and more.',
+          'Yes. See inventacore.org/portfolio for case studies like Sales Analytics, Churn Prediction, AI Data Analyst Tool, and more. Or explore our services at /services.',
       },
     ],
   },
@@ -233,6 +242,25 @@ const faqSchema = {
   ),
 };
 
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: siteConfig.url,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'FAQ',
+      item: `${siteConfig.url}/faq`,
+    },
+  ],
+};
+
 export default function FAQPage() {
   return (
     <div className="w-full">
@@ -242,9 +270,12 @@ export default function FAQPage() {
             id: 'faq-schema',
             schema: faqSchema,
           },
+          {
+            id: 'breadcrumb-schema-faq',
+            schema: breadcrumbSchema,
+          },
         ]}
       />
-
       {/* Hero */}
       <section className="relative w-full overflow-hidden py-20 md:py-28">
         <div className="absolute inset-0 z-[-1]">

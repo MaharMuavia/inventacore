@@ -1,5 +1,4 @@
 import { Metadata } from 'next';
-import Script from 'next/script';
 import {
   BrainCircuit,
   BotMessageSquare,
@@ -27,6 +26,8 @@ import {
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { LogoIcon } from '@/components/icons/logo-icon';
+import { SchemaMarkup } from '@/components/SchemaMarkup';
+import { siteConfig } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: {
@@ -35,15 +36,23 @@ export const metadata: Metadata = {
   description:
     'Meet the team behind InventaCore. We are AI and data science specialists helping startups and businesses build intelligent solutions.',
   alternates: {
-    canonical: 'https://inventacore.org/about',
+    canonical: `${siteConfig.url}/about`,
   },
   openGraph: {
     title: 'About InventaCore | AI & Data Science Team',
     description:
       'Meet the team behind InventaCore. We are AI and data science specialists helping startups and businesses build intelligent solutions.',
-    url: 'https://inventacore.org/about',
-    siteName: 'InventaCore',
+    url: `${siteConfig.url}/about`,
+    siteName: siteConfig.name,
     type: 'website',
+    images: [
+      {
+        url: siteConfig.ogImage,
+        width: 1200,
+        height: 630,
+        alt: 'About InventaCore',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
@@ -182,16 +191,24 @@ const aboutSchema = {
   },
 };
 
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: siteConfig.url },
+    { '@type': 'ListItem', position: 2, name: 'About', item: `${siteConfig.url}/about` },
+  ],
+};
+
 export default function AboutPage() {
   return (
     <>
-      <Script
-        id="about-schema"
-        type="application/ld+json"
-        strategy="afterInteractive"
-      >
-        {JSON.stringify(aboutSchema)}
-      </Script>
+      <SchemaMarkup
+        schemas={[
+          { id: 'about-schema', schema: aboutSchema },
+          { id: 'breadcrumb-schema-about', schema: breadcrumbSchema },
+        ]}
+      />
       {/* Hero Section */}
       <section className="relative w-full overflow-hidden py-20 md:py-32">
         <div className="absolute inset-0 z-[-1]">

@@ -1,29 +1,38 @@
 import { Metadata } from 'next';
-import Script from 'next/script';
 import PortfolioClientPage from '@/components/portfolio/portfolio-client';
+import { SchemaMarkup } from '@/components/SchemaMarkup';
+import { siteConfig } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: {
     absolute: 'AI & Data Science Portfolio | InventaCore',
   },
   description:
-    'Explore our portfolio of data science, machine learning, and AI projects. See case studies on sales analytics, churn prediction, AI tools, and more.',
+    'Real-world AI & ML case studies: sales analytics, churn prediction, LLM tools, and more. See how InventaCore solves business problems with data science.',
   alternates: {
-    canonical: 'https://inventacore.org/portfolio',
+    canonical: `${siteConfig.url}/portfolio`,
   },
   openGraph: {
     title: 'AI & Data Science Portfolio | InventaCore',
     description:
-      'Explore our portfolio of data science, machine learning, and AI projects. See case studies on sales analytics, churn prediction, AI tools, and more.',
-    url: 'https://inventacore.org/portfolio',
-    siteName: 'InventaCore',
+      'Real-world AI & ML case studies: sales analytics, churn prediction, LLM tools, and more. See how InventaCore solves business problems with data science.',
+    url: `${siteConfig.url}/portfolio`,
+    siteName: siteConfig.name,
     type: 'website',
+    images: [
+      {
+        url: siteConfig.ogImage,
+        width: 1200,
+        height: 630,
+        alt: 'InventaCore Portfolio',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'AI & Data Science Portfolio | InventaCore',
     description:
-      'Explore our portfolio of data science, machine learning, and AI projects. See case studies on sales analytics, churn prediction, AI tools, and more.',
+      'Real-world AI & ML case studies: sales analytics, churn prediction, LLM tools, and more. See how InventaCore solves business problems with data science.',
   },
 };
 
@@ -66,15 +75,28 @@ export default function PortfolioPage() {
     ],
   };
 
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: siteConfig.url },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Portfolio',
+        item: `${siteConfig.url}/portfolio`,
+      },
+    ],
+  };
+
   return (
     <>
-      <Script
-        id="portfolio-schema"
-        type="application/ld+json"
-        strategy="afterInteractive"
-      >
-        {JSON.stringify(portfolioSchema)}
-      </Script>
+      <SchemaMarkup
+        schemas={[
+          { id: 'portfolio-schema', schema: portfolioSchema },
+          { id: 'breadcrumb-schema-portfolio', schema: breadcrumbSchema },
+        ]}
+      />
       <PortfolioClientPage />
     </>
   );

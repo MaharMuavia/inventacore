@@ -7,9 +7,28 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 export const metadata: Metadata = {
-  title: 'European Scholarships Tracker | InventaCore',
+  title: {
+    absolute: 'European Scholarships Tracker for Students | InventaCore',
+  },
   description:
     'A curated European universities and scholarships tracker for students. Verify every deadline, funding rule, and eligibility requirement on the official source before applying.',
+  alternates: {
+    canonical: 'https://inventacore.org/european-scholarships',
+  },
+  openGraph: {
+    title: 'European Scholarships Tracker for Students | InventaCore',
+    description:
+      'A curated European universities and scholarships tracker for students. Verify every deadline, funding rule, and eligibility requirement on the official source before applying.',
+    url: 'https://inventacore.org/european-scholarships',
+    siteName: 'InventaCore',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'European Scholarships Tracker for Students | InventaCore',
+    description:
+      'A curated European universities and scholarships tracker for students. Verify every deadline, funding rule, and eligibility requirement on the official source before applying.',
+  },
 };
 
 export default function EuropeanScholarshipsPage() {

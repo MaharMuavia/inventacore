@@ -31,6 +31,8 @@ import {
   Users,
 } from 'lucide-react';
 import Link from 'next/link';
+import { SchemaMarkup } from '@/components/SchemaMarkup';
+import { siteConfig } from '@/lib/site';
 import { Breadcrumb } from '@/components/Breadcrumb';
 
 export const metadata: Metadata = {
@@ -40,22 +42,67 @@ export const metadata: Metadata = {
   description:
     'Modern, fast, and conversion-focused websites for small businesses. Built with Next.js for maximum SEO performance and speed.',
   alternates: {
-    canonical: 'https://inventacore.org/services/website-development',
+    canonical: `${siteConfig.url}/services/website-development`,
   },
   openGraph: {
     title: 'Business Website Development for Startups | InventaCore',
     description:
       'Modern, fast, and conversion-focused websites for small businesses. Built with Next.js for maximum SEO performance and speed.',
-    url: 'https://inventacore.org/services/website-development',
-    siteName: 'InventaCore',
+    url: `${siteConfig.url}/services/website-development`,
+    siteName: siteConfig.name,
     type: 'website',
+    images: [
+      {
+        url: siteConfig.ogImage,
+        width: 1200,
+        height: 630,
+        alt: 'InventaCore Website Development Services',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Business Website Development for Startups | InventaCore',
     description:
       'Modern, fast, and conversion-focused websites for small businesses. Built with Next.js for maximum SEO performance and speed.',
+    images: [siteConfig.ogImage],
   },
+};
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Website Development Services',
+  provider: {
+    '@type': 'Organization',
+    name: siteConfig.name,
+    url: siteConfig.url,
+  },
+  serviceType: 'Business Website Development',
+  areaServed: 'Global',
+  url: `${siteConfig.url}/services/website-development`,
+  description:
+    'Modern, fast, and conversion-focused business websites built with SEO and performance best practices.',
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: siteConfig.url },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Services',
+      item: `${siteConfig.url}/services`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: 'Website Development',
+      item: `${siteConfig.url}/services/website-development`,
+    },
+  ],
 };
 
 const servicesOffered = [
@@ -119,6 +166,15 @@ const trustBadges = [
 export default function WebsiteDevelopmentPage() {
   return (
     <>
+      <SchemaMarkup
+        schemas={[
+          { id: 'service-schema-website-development', schema: serviceSchema },
+          {
+            id: 'breadcrumb-schema-website-development',
+            schema: breadcrumbSchema,
+          },
+        ]}
+      />
       <section className="relative w-full overflow-hidden py-20 md:py-32">
         <div className="absolute inset-0 z-[-1]">
           <div className="absolute inset-0 bg-background" />
@@ -135,7 +191,7 @@ export default function WebsiteDevelopmentPage() {
             className="mb-6 flex justify-center"
             items={[
               { label: 'Home', href: '/' },
-              { label: 'Services', href: '/#services' },
+              { label: 'Services', href: '/services' },
               {
                 label: 'Website Dev',
                 href: '/services/website-development',
@@ -156,8 +212,13 @@ export default function WebsiteDevelopmentPage() {
           </div>
           <div className="mt-12 flex justify-center gap-8">
             {trustBadges.map(badge => (
-              <div key={badge.text} className="flex items-center gap-2 text-muted-foreground">
-                {React.cloneElement(badge.icon, { className: 'h-5 w-5 text-primary' })}
+              <div
+                key={badge.text}
+                className="flex items-center gap-2 text-muted-foreground"
+              >
+                {React.cloneElement(badge.icon, {
+                  className: 'h-5 w-5 text-primary',
+                })}
                 <span>{badge.text}</span>
               </div>
             ))}
@@ -174,7 +235,10 @@ export default function WebsiteDevelopmentPage() {
           </div>
           <div className="mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
             {servicesOffered.map(service => (
-              <div key={service.name} className="flex flex-col items-center text-center">
+              <div
+                key={service.name}
+                className="flex flex-col items-center text-center"
+              >
                 <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary">
                   {service.icon}
                 </div>
@@ -221,14 +285,14 @@ export default function WebsiteDevelopmentPage() {
           </div>
         </div>
       </section>
-      
+
       <section className="py-16 bg-secondary/30">
         <div className="container mx-auto px-4 text-center">
           <h2 className="font-headline text-3xl font-bold">Ideal For</h2>
           <div className="mt-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-8">
             {idealFor.map(item => (
               <div key={item.name} className="flex flex-col items-center">
-                 <div className="flex h-16 w-16 items-center justify-center rounded-full bg-background text-primary border-2 border-primary/20">
+                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-background text-primary border-2 border-primary/20">
                   {item.icon}
                 </div>
                 <h3 className="mt-4 font-semibold">{item.name}</h3>
@@ -248,7 +312,9 @@ export default function WebsiteDevelopmentPage() {
           <Accordion type="single" collapsible className="w-full mt-8">
             {faqs.map(faq => (
               <AccordionItem key={faq.question} value={faq.question}>
-                <AccordionTrigger className="text-lg text-left">{faq.question}</AccordionTrigger>
+                <AccordionTrigger className="text-lg text-left">
+                  {faq.question}
+                </AccordionTrigger>
                 <AccordionContent className="text-base text-muted-foreground">
                   {faq.answer}
                 </AccordionContent>
@@ -261,7 +327,7 @@ export default function WebsiteDevelopmentPage() {
       <section className="py-20">
         <div className="container mx-auto px-4 text-center">
           <h2 className="font-headline text-3xl font-bold">
-            Let’s Build Your Online Presence
+            Let&apos;s Build Your Online Presence
           </h2>
           <div className="mt-8 flex justify-center gap-4">
             <Button asChild size="lg">

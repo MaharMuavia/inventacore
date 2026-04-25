@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Github, Globe, Linkedin } from 'lucide-react';
-import Script from 'next/script';
+import { SchemaMarkup } from '@/components/SchemaMarkup';
+import { siteConfig } from '@/lib/site';
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -15,15 +16,23 @@ export const metadata: Metadata = {
   description:
     'Meet the dedicated team of AI engineers, data scientists, and technology professionals behind InventaCore.',
   alternates: {
-    canonical: 'https://inventacore.org/team',
+    canonical: `${siteConfig.url}/team`,
   },
   openGraph: {
     title: 'AI & Data Science Team | InventaCore',
     description:
       'Meet the dedicated team of AI engineers, data scientists, and technology professionals behind InventaCore.',
-    url: 'https://inventacore.org/team',
-    siteName: 'InventaCore',
+    url: `${siteConfig.url}/team`,
+    siteName: siteConfig.name,
     type: 'website',
+    images: [
+      {
+        url: siteConfig.ogImage,
+        width: 1200,
+        height: 630,
+        alt: 'InventaCore Team',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
@@ -256,16 +265,24 @@ const teamSchema = {
   ],
 };
 
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: siteConfig.url },
+    { '@type': 'ListItem', position: 2, name: 'Team', item: `${siteConfig.url}/team` },
+  ],
+};
+
 export default function TeamPage() {
   return (
     <>
-      <Script
-        id="team-schema"
-        type="application/ld+json"
-        strategy="afterInteractive"
-      >
-        {JSON.stringify(teamSchema)}
-      </Script>
+      <SchemaMarkup
+        schemas={[
+          { id: 'team-schema', schema: teamSchema },
+          { id: 'breadcrumb-schema-team', schema: breadcrumbSchema },
+        ]}
+      />
       {/* Hero Section */}
       <section className="relative w-full overflow-hidden py-14 sm:py-20 md:py-32">
         <div className="absolute inset-0 z-[-1]">
@@ -298,6 +315,8 @@ export default function TeamPage() {
                     width={180}
                     height={180}
                     unoptimized
+                    priority
+                    sizes="(max-width: 768px) 144px, 180px"
                     className="h-36 w-36 rounded-full border-4 border-primary object-cover sm:h-44 sm:w-44"
                     data-ai-hint={founder.image.imageHint}
                   />
@@ -384,6 +403,8 @@ export default function TeamPage() {
                       width={128}
                       height={128}
                       unoptimized
+                      loading="lazy"
+                      sizes="128px"
                       className="mx-auto rounded-full border-2 border-border object-cover"
                       data-ai-hint={member.image.imageHint}
                     />

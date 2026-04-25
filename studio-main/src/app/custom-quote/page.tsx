@@ -6,16 +6,64 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { LeadForm } from '@/components/shared/lead-form';
+import { SchemaMarkup } from '@/components/SchemaMarkup';
+import { siteConfig } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Request a Custom Quote',
+  title: {
+    absolute: 'Request a Custom AI Project Quote | InventaCore AI',
+  },
   description:
     'Get a tailored quote for your AI, machine learning, or data analysis project. Fill out our form with your project details, and we will get back to you with a custom estimate.',
+  alternates: {
+    canonical: `${siteConfig.url}/custom-quote`,
+  },
+  openGraph: {
+    title: 'Request a Custom AI Project Quote | InventaCore AI',
+    description:
+      'Get a tailored quote for your AI, machine learning, or data analysis project. Fill out our form with your project details, and we will get back to you with a custom estimate.',
+    url: `${siteConfig.url}/custom-quote`,
+    siteName: siteConfig.name,
+    type: 'website',
+    images: [
+      {
+        url: siteConfig.ogImage,
+        width: 1200,
+        height: 630,
+        alt: 'Request a Custom Quote from InventaCore',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Request a Custom AI Project Quote | InventaCore AI',
+    description:
+      'Get a tailored quote for your AI, machine learning, or data analysis project. Fill out our form with your project details, and we will get back to you with a custom estimate.',
+  },
 };
 
 export default function CustomQuotePage() {
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: siteConfig.url },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Custom Quote',
+        item: `${siteConfig.url}/custom-quote`,
+      },
+    ],
+  };
+
   return (
     <>
+      <SchemaMarkup
+        schemas={[
+          { id: 'breadcrumb-schema-custom-quote', schema: breadcrumbSchema },
+        ]}
+      />
       <section className="w-full py-20 md:py-32 bg-secondary/30">
         <div className="container mx-auto px-4 text-center">
           <h1 className="font-headline text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl">

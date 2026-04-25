@@ -1,5 +1,4 @@
 import { Metadata } from 'next';
-import Script from 'next/script';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -11,72 +10,86 @@ import {
 } from '@/components/ui/card';
 import { Check, ShieldCheck, ChevronRight } from 'lucide-react';
 import Link from 'next/link';
+import { SchemaMarkup } from '@/components/SchemaMarkup';
+import { siteConfig } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Pricing & Plans for AI & Data Science Services | InventaCore',
+    absolute: 'AI Development Pricing & Plans — From $2,000 | InventaCore',
   },
   description:
-    'Flexible pricing for data analysis, ML model development, and AI tools. Starter plans for students, Professional for startups, Enterprise for businesses.',
+    'Transparent AI development pricing: AI MVP from $2K, custom ML models from $5K, enterprise AI from $25K. Free consultation included with every project.',
   alternates: {
-    canonical: 'https://inventacore.org/pricing',
+    canonical: `${siteConfig.url}/pricing`,
   },
   openGraph: {
-    title: 'Pricing & Plans for AI & Data Science Services | InventaCore',
+    title: 'AI Development Pricing & Plans — From $2,000 | InventaCore',
     description:
-      'Flexible pricing for data analysis, ML model development, and AI tools. Starter plans for students, Professional for startups, Enterprise for businesses.',
-    url: 'https://inventacore.org/pricing',
-    siteName: 'InventaCore',
+      'Transparent AI development pricing: AI MVP from $2K, custom ML models from $5K, enterprise AI from $25K. Free consultation included with every project.',
+    url: `${siteConfig.url}/pricing`,
+    siteName: siteConfig.name,
     type: 'website',
+    images: [
+      {
+        url: siteConfig.ogImage,
+        width: 1200,
+        height: 630,
+        alt: 'InventaCore Pricing',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Pricing & Plans for AI & Data Science Services | InventaCore',
+    title: 'AI Development Pricing & Plans — From $2,000 | InventaCore',
     description:
-      'Flexible pricing for data analysis, ML model development, and AI tools. Starter plans for students, Professional for startups, Enterprise for businesses.',
+      'Transparent AI development pricing: AI MVP from $2K, custom ML models from $5K, enterprise AI from $25K. Free consultation included with every project.',
   },
 };
 
 const tiers = [
   {
-    name: 'Starter',
-    for: 'For students & individuals starting with data',
+    name: 'AI MVP / Starter',
+    priceRange: '$2,000 – $10,000',
+    for: 'For students, individuals & early-stage startups',
     includes: [
-      'Basic data analysis & EDA',
-      'Report generation',
-      'Basic static website',
-      'Email support',
+      'Data analysis & exploratory insights (EDA)',
+      'Report generation & visualization',
+      'Basic static or portfolio website',
+      'Simple ML model (e.g. churn, classification)',
+      'Email support & documentation',
     ],
-    idealFor: ['Academic projects', 'Personal Portfolios', 'Concept validation'],
+    idealFor: ['Academic projects', 'Proof of concept', 'MVP validation'],
     popular: false,
   },
   {
-    name: 'Professional',
-    for: 'For startups & researchers building intelligent solutions',
+    name: 'Custom ML / Professional',
+    priceRange: '$5,000 – $25,000',
+    for: 'For startups & researchers building production AI',
     includes: [
       'Everything in Starter',
-      'Machine Learning model development',
-      'Business website + dashboard',
-      'Dashboards & visualizations',
-      'Priority support',
+      'Custom machine learning model development',
+      'Business website + interactive dashboard',
+      'API development & deployment',
+      'Priority support & weekly updates',
     ],
-    idealFor: ['MVP development', 'Predictive systems', 'Business Online Presence'],
+    idealFor: ['Predictive systems', 'SaaS AI features', 'Business automation'],
     popular: true,
   },
   {
-    name: 'Enterprise',
-    for: 'For businesses needing scalable AI systems',
+    name: 'Enterprise AI',
+    priceRange: '$25,000+',
+    for: 'For businesses needing scalable, production-grade AI',
     includes: [
       'Everything in Professional',
-      'Custom AI / LLM-based tools',
-      'AI-powered inventory & automation',
-      'API development & integration',
-      'Dedicated consultation',
+      'Custom LLM / AI agent development',
+      'AI-powered automation & inventory systems',
+      'Full-stack integration & cloud deployment',
+      'Dedicated project manager & consultation',
     ],
     idealFor: [
-      'Production AI systems',
-      'Enterprise analytics',
-      'Custom Business Systems',
+      'Production AI pipelines',
+      'Enterprise analytics platforms',
+      'Custom multi-system integrations',
     ],
     popular: false,
   },
@@ -91,11 +104,29 @@ const processSteps = [
 ];
 
 const transparencyPoints = [
-    'No hidden charges',
-    'Clear milestones',
-    '50% advance / 50% on completion',
-    'Confidentiality assured (NDA available)',
+    'No hidden charges — ever',
+    'Milestone-based payments',
+    '50% advance / 50% on delivery',
+    'NDA available before discussions',
+    'Full code & model ownership',
+    'Post-delivery support included',
+    '24-hour response guarantee',
+    'Free initial consultation',
 ];
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: siteConfig.url },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Pricing',
+      item: `${siteConfig.url}/pricing`,
+    },
+  ],
+};
 
 
 export default function PricingPage() {
@@ -133,22 +164,21 @@ export default function PricingPage() {
 
   return (
     <>
-      <Script
-        id="pricing-schema"
-        type="application/ld+json"
-        strategy="afterInteractive"
-      >
-        {JSON.stringify(pricingSchema)}
-      </Script>
+      <SchemaMarkup
+        schemas={[
+          { id: 'pricing-schema', schema: pricingSchema },
+          { id: 'breadcrumb-schema-pricing', schema: breadcrumbSchema },
+        ]}
+      />
       {/* Hero Section */}
       <section className="w-full py-20 md:py-32 bg-secondary/30">
         <div className="container mx-auto px-4 text-center">
           <h1 className="font-headline text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl">
-            Flexible Plans for Every Need
+            Transparent AI Development Pricing
           </h1>
           <p className="mt-6 max-w-3xl mx-auto text-lg leading-8 text-muted-foreground md:text-xl">
-            Choose the right engagement model — pricing is customized based on
-            your project scope, complexity, and goals.
+            Clear, upfront pricing for every AI and data science project.
+            Final cost is customized to your scope — these ranges give you a realistic starting point.
           </p>
         </div>
       </section>
@@ -176,6 +206,9 @@ export default function PricingPage() {
                         Most Popular
                       </div>
                     )}
+                  </div>
+                  <div className="mt-3 mb-1">
+                    <span className="text-3xl font-bold text-primary">{tier.priceRange}</span>
                   </div>
                   <CardDescription>{tier.for}</CardDescription>
                 </CardHeader>

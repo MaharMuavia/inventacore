@@ -13,14 +13,14 @@ import { LogoIcon } from '../icons/logo-icon';
 import { siteConfig } from '@/lib/site';
 
 const navLinks = [
-  { href: '/#home', label: 'Home' },
-  { href: '/#services', label: 'Services' },
-  { href: '/#process', label: 'Process' },
-  { href: '/#work', label: 'Work' },
+  { href: '/', label: 'Home' },
+  { href: '/services', label: 'Services' },
+  { href: '/process', label: 'Process' },
+  { href: '/portfolio', label: 'Work' },
   { href: '/blog', label: 'Blog' },
   { href: '/team', label: 'Team' },
   { href: '/faq', label: 'FAQ' },
-  { href: '/#contact', label: 'Contact' },
+  { href: '/contact', label: 'Contact' },
 ];
 
 export default function Header() {

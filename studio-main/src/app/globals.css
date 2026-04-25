@@ -2,6 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
+html {
+  scroll-behavior: smooth;
+}
+
 .team-hero-glow {
   background: radial-gradient(circle at center, hsl(var(--primary) / 0.1), transparent 40%);
 }

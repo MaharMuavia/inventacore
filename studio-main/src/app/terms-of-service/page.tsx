@@ -1,10 +1,30 @@
 import type { Metadata } from 'next';
 import { buildContactMailtoUrl } from '@/lib/contact-link';
+import { siteConfig } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Terms of Service',
+  title: {
+    absolute: 'Terms of Service | InventaCore',
+  },
   description:
     'Terms of Service for InventaCore website usage, project inquiries, and service engagement.',
+  alternates: {
+    canonical: `${siteConfig.url}/terms-of-service`,
+  },
+  openGraph: {
+    title: 'Terms of Service | InventaCore',
+    description:
+      'Terms of Service for InventaCore website usage, project inquiries, and service engagement.',
+    url: `${siteConfig.url}/terms-of-service`,
+    siteName: siteConfig.name,
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Terms of Service | InventaCore',
+    description:
+      'Terms of Service for InventaCore website usage, project inquiries, and service engagement.',
+  },
 };
 
 export default function TermsOfServicePage() {

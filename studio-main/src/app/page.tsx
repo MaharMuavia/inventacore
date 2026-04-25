@@ -11,26 +11,26 @@ import { siteConfig } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Data Science & Custom AI Solutions for Businesses',
+    absolute: 'Custom AI & Machine Learning Development Services | InventaCore',
   },
   description:
-    'InventaCore Ai builds custom AI development and data science solutions, including machine learning models, LLM chatbots, and analytics dashboards for startups and businesses. Get a free consultation.',
+    'InventaCore builds custom AI solutions, machine learning models, and LLM-powered tools for startups and businesses. Data science consulting with free consultation.',
   alternates: {
     canonical: siteConfig.url,
   },
   openGraph: {
-    title: 'Data Science & Custom AI Solutions for Businesses',
+    title: 'Custom AI & Machine Learning Development Services | InventaCore',
     description:
-      'InventaCore Ai builds custom AI development and data science solutions, including machine learning models, LLM chatbots, and analytics dashboards for startups and businesses. Get a free consultation.',
+      'InventaCore builds custom AI solutions, machine learning models, and LLM-powered tools for startups and businesses. Data science consulting with free consultation.',
     url: siteConfig.url,
     siteName: siteConfig.name,
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Data Science & Custom AI Solutions for Businesses',
+    title: 'Custom AI & Machine Learning Development Services | InventaCore',
     description:
-      'InventaCore Ai builds custom AI development and data science solutions, including machine learning models, LLM chatbots, and analytics dashboards for startups and businesses. Get a free consultation.',
+      'InventaCore builds custom AI solutions, machine learning models, and LLM-powered tools for startups and businesses. Data science consulting with free consultation.',
   },
 };
 

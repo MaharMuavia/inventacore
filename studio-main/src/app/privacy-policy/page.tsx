@@ -1,10 +1,30 @@
 import type { Metadata } from 'next';
 import { buildContactMailtoUrl } from '@/lib/contact-link';
+import { siteConfig } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy',
+  title: {
+    absolute: 'Privacy Policy | InventaCore',
+  },
   description:
     'Privacy Policy for InventaCore covering data collection, processing, storage, and user rights.',
+  alternates: {
+    canonical: `${siteConfig.url}/privacy-policy`,
+  },
+  openGraph: {
+    title: 'Privacy Policy | InventaCore',
+    description:
+      'Privacy Policy for InventaCore covering data collection, processing, storage, and user rights.',
+    url: `${siteConfig.url}/privacy-policy`,
+    siteName: siteConfig.name,
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Privacy Policy | InventaCore',
+    description:
+      'Privacy Policy for InventaCore covering data collection, processing, storage, and user rights.',
+  },
 };
 
 export default function PrivacyPolicyPage() {

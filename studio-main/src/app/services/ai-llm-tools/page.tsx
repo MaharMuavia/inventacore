@@ -25,6 +25,8 @@ import {
   Cloud
 } from 'lucide-react';
 import Link from 'next/link';
+import { SchemaMarkup } from '@/components/SchemaMarkup';
+import { siteConfig } from '@/lib/site';
 import { Breadcrumb } from '@/components/Breadcrumb';
 
 export const metadata: Metadata = {
@@ -34,15 +36,23 @@ export const metadata: Metadata = {
   description:
     'Build intelligent chatbots, Auto-EDA tools, and AI agents using LangChain and LLMs. Custom AI tools for your specific business workflows.',
   alternates: {
-    canonical: 'https://inventacore.org/services/ai-llm-tools',
+    canonical: `${siteConfig.url}/services/ai-llm-tools`,
   },
   openGraph: {
     title: 'LLM Chatbot & AI Agent Development for Business | InventaCore',
     description:
       'Build intelligent chatbots, Auto-EDA tools, and AI agents using LangChain and LLMs. Custom AI tools for your specific business workflows.',
-    url: 'https://inventacore.org/services/ai-llm-tools',
-    siteName: 'InventaCore',
+    url: `${siteConfig.url}/services/ai-llm-tools`,
+    siteName: siteConfig.name,
     type: 'website',
+    images: [
+      {
+        url: siteConfig.ogImage,
+        width: 1200,
+        height: 630,
+        alt: 'InventaCore AI LLM Tools',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
@@ -87,7 +97,7 @@ const faqs = [
       answer:
         'RAG is a technique that allows an LLM to access and use information from your own private documents or databases. This enables the AI to answer specific questions about your business data, creating powerful, context-aware chatbots and tools.',
     },
-     {
+    {
       question: 'How do you handle data privacy and security with LLMs?',
       answer:
         'We prioritize data security. For sensitive data, we use secure APIs and can implement solutions that do not require sending your data to third-party model providers. For RAG systems, your documents are stored securely in a vector database, and only relevant snippets are sent to the LLM at query time.',
@@ -100,9 +110,56 @@ const trustBadges = [
   { icon: <Cloud />, text: 'Reliable' },
 ];
 
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'LLM Chatbot & AI Agent Development',
+  provider: {
+    '@type': 'Organization',
+    name: siteConfig.name,
+    url: siteConfig.url,
+  },
+  serviceType: 'AI Chatbot, LLM Agent, Automation',
+  areaServed: 'Global',
+  url: `${siteConfig.url}/services/ai-llm-tools`,
+  description:
+    'Build intelligent chatbots, Auto-EDA tools, and AI agents using LangChain and LLMs. Custom AI tools for your specific business workflows.',
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: siteConfig.url,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Services',
+      item: `${siteConfig.url}/services`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: 'AI LLM Tools',
+      item: `${siteConfig.url}/services/ai-llm-tools`,
+    },
+  ],
+};
+
 export default function AiLlmToolsPage() {
   return (
     <>
+      <SchemaMarkup
+        schemas={[
+          { id: 'service-schema-ai-llm-tools', schema: serviceSchema },
+          { id: 'breadcrumb-schema-ai-llm-tools', schema: breadcrumbSchema },
+        ]}
+      />
       <section className="relative w-full overflow-hidden py-20 md:py-32">
         <div className="absolute inset-0 z-[-1]">
           <div className="absolute inset-0 bg-background" />
@@ -119,7 +176,7 @@ export default function AiLlmToolsPage() {
             className="mb-6 flex justify-center"
             items={[
               { label: 'Home', href: '/' },
-              { label: 'Services', href: '/#services' },
+              { label: 'Services', href: '/services' },
               { label: 'AI Tools', href: '/services/ai-llm-tools' },
             ]}
           />
