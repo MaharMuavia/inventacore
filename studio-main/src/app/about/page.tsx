@@ -257,7 +257,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <Card>
               <CardHeader>
-                <CardTitle>🎯 Mission</CardTitle>
+                <CardTitle> Mission</CardTitle>
               </CardHeader>
               <CardContent>
                 <p>
@@ -269,7 +269,7 @@ export default function AboutPage() {
             </Card>
             <Card>
               <CardHeader>
-                <CardTitle>🌍 Vision</CardTitle>
+                <CardTitle> Vision</CardTitle>
               </CardHeader>
               <CardContent>
                 <p>
