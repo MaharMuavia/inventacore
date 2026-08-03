@@ -17,7 +17,7 @@ export const blogPosts: BlogPost[] = [
     "category": "AI",
     "publishDate": "March 2026",
     "readingTime": "8 min read",
-    "author": "Muhammad Muavia",
+    "author": "Mahar Muavia",
     "description": "If you have been hearing the word \"AI\" everywhere lately - in the news, from competitors, at industry events - you are not alone. Artificial Intelligence has gone from a buzzword to a real business tool in a very short time.",
     "content": [
       "If you have been hearing the word \"AI\" everywhere lately - in the news, from competitors, at industry events - you are not alone. Artificial Intelligence has gone from a buzzword to a real business tool in a very short time.",
@@ -110,7 +110,7 @@ export const blogPosts: BlogPost[] = [
     "category": "Data Science",
     "publishDate": "March 2026",
     "readingTime": "7 min read",
-    "author": "Muhammad Muavia",
+    "author": "Mahar Muavia",
     "description": "Every day your business generates data - sales figures, customer orders, website clicks, support tickets, inventory movements. Most businesses collect this data, store it somewhere, and then... do nothing with it.",
     "content": [
       "Every day your business generates data - sales figures, customer orders, website clicks, support tickets, inventory movements. Most businesses collect this data, store it somewhere, and then... do nothing with it.",
@@ -254,7 +254,7 @@ export const blogPosts: BlogPost[] = [
     "category": "Machine Learning",
     "publishDate": "March 2026",
     "readingTime": "8 min read",
-    "author": "Muhammad Muavia",
+    "author": "Mahar Muavia",
     "description": "\"Machine learning\" is one of the most talked-about technologies in business today. But for most entrepreneurs and business owners, it remains a fuzzy concept wrapped in technical jargon - something that feels impressive but unclear, and definitely something that seems meant for Google or Amazon, not for a startup in Karachi or a growing SMB in Lahore.",
     "content": [
       "\"Machine learning\" is one of the most talked-about technologies in business today. But for most entrepreneurs and business owners, it remains a fuzzy concept wrapped in technical jargon - something that feels impressive but unclear, and definitely something that seems meant for Google or Amazon, not for a startup in Karachi or a growing SMB in Lahore.",
@@ -390,7 +390,7 @@ export const blogPosts: BlogPost[] = [
     "category": "AI Tools",
     "publishDate": "March 2026",
     "readingTime": "7 min read",
-    "author": "Muhammad Muavia",
+    "author": "Mahar Muavia",
     "description": "You have almost certainly interacted with an AI chatbot recently - whether it was on a bank website, an e-commerce store, or a customer support portal. And if you are a business owner, you may have wondered: could something like that work for my business?",
     "content": [
       "You have almost certainly interacted with an AI chatbot recently - whether it was on a bank website, an e-commerce store, or a customer support portal. And if you are a business owner, you may have wondered: could something like that work for my business?",
@@ -550,7 +550,7 @@ export const blogPosts: BlogPost[] = [
     "category": "AI Strategy",
     "publishDate": "March 2026",
     "readingTime": "8 min read",
-    "author": "Muhammad Muavia",
+    "author": "Mahar Muavia",
     "description": "So you have decided that AI or data science can help your business. You have identified a problem worth solving. Now comes the decision that will make or break the entire project: choosing the right company to build it with.",
     "content": [
       "So you have decided that AI or data science can help your business. You have identified a problem worth solving. Now comes the decision that will make or break the entire project: choosing the right company to build it with.",

@@ -43,9 +43,9 @@ export const metadata: Metadata = {
 };
 
 const founder = {
-  name: 'Muhammad Muavia',
+  name: 'Mahar Muavia',
   title: 'Founder & Lead AI Engineer',
-  bio: "Muhammad Muavia is the Founder of InventaCore AI and leads the company's AI architecture and software engineering initiatives. With expertise in Machine Learning, Data Systems, and LLM-based applications, he focuses on building scalable, production-ready AI solutions for startups, enterprises, and international clients.",
+  bio: "Mahar Muavia is the Founder of InventaCore AI and leads the company's AI architecture and software engineering initiatives. With expertise in Machine Learning, Data Systems, and LLM-based applications, he focuses on building scalable, production-ready AI solutions for startups, enterprises, and international clients.",
   skills: [
     'AI Architecture',
     'Machine Learning',
@@ -53,10 +53,16 @@ const founder = {
     'Python & TypeScript',
     'System Design',
   ],
-  image: PlaceHolderImages.find(i => i.id === 'team-muhammad-muavia'),
+  image: {
+    id: 'team-mahar-muavia',
+    description: 'Profile photo of Mahar Muavia, Founder & Lead AI Engineer.',
+    imageUrl:
+      'https://idvxgezfhhhosycrotcy.supabase.co/storage/v1/object/public/uploads/mahi%20suit.jpeg',
+    imageHint: 'male professional portrait',
+  },
   linkedin: 'https://www.linkedin.com/in/maharmuavia',
   github: 'https://github.com/MaharMuavia',
-  website: 'https://www.muhammadmuavia.me/',
+  website: 'https://muavia-potfolio-beta.vercel.app/',
 };
 
 const teamMembers = [
@@ -182,7 +188,7 @@ const teamSchema = {
   itemListElement: [
     {
       '@type': 'Person',
-      name: 'Muhammad Muavia',
+      name: 'Mahar Muavia',
       jobTitle: 'Founder & Lead AI Engineer',
       worksFor: { '@type': 'Organization', name: siteConfig.name },
       knowsAbout: ['Machine Learning', 'Data Science', 'AI', 'LLM Systems', 'Python'],

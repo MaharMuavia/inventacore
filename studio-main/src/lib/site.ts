@@ -22,7 +22,7 @@ export const siteConfig = {
     github: 'https://github.com/inventacore',
   },
   founder: {
-    name: 'Muhammad Muavia',
-    url: 'https://www.muhammadmuavia.me/',
+    name: 'Mahar Muavia',
+    url: 'https://muavia-potfolio-beta.vercel.app/',
   },
 } as const;

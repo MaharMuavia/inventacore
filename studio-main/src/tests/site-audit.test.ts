@@ -127,6 +127,16 @@ test('Team page contains correct spelling and no Unsplash stock photos', () => {
   assert.ok(fileContent.includes('AI and Software Engineering Team | InventaCore AI'));
 });
 
+test('Team page founder profile uses Mahar Muavia, custom image URL, and vercel portfolio link', () => {
+  const fileContent = fs.readFileSync(
+    path.join(rootDir, 'src/app/team/page.tsx'),
+    'utf-8'
+  );
+  assert.ok(fileContent.includes('Mahar Muavia'));
+  assert.ok(fileContent.includes('https://idvxgezfhhhosycrotcy.supabase.co/storage/v1/object/public/uploads/mahi%20suit.jpeg'));
+  assert.ok(fileContent.includes('https://muavia-potfolio-beta.vercel.app/'));
+});
+
 test('Legal copy is contractually safe across CTA, Engineering Standards, and Terms components', () => {
   const ctaContent = fs.readFileSync(
     path.join(rootDir, 'src/components/landing/cta.tsx'),
