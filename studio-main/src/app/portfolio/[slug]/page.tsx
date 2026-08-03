@@ -97,8 +97,9 @@ export default async function CaseStudyPage({ params }: PageProps) {
           />
           <div className="mt-8 max-w-4xl">
             <div className="flex flex-wrap gap-2 mb-4">
-              <Badge variant="outline">{project.type}</Badge>
-              <Badge variant="secondary">{project.category}</Badge>
+              <Badge variant="secondary" className="font-semibold">{project.truthfulCategory}</Badge>
+              <Badge variant="outline" className="border-primary/40 text-primary">{project.status}</Badge>
+              <Badge variant="outline">{project.category}</Badge>
             </div>
             <h1 className="font-headline text-3xl font-bold tracking-tight text-foreground sm:text-5xl">
               {project.title}
@@ -106,6 +107,15 @@ export default async function CaseStudyPage({ params }: PageProps) {
             <p className="mt-6 text-lg leading-8 text-muted-foreground md:text-xl">
               {project.problem}
             </p>
+            <div className="mt-4 p-3 rounded-md bg-secondary/50 border border-border text-xs text-muted-foreground">
+              {project.truthfulCategory === 'Internal Prototype' || project.truthfulCategory === 'Internal Product' ? (
+                <span>Note: This is an internal InventaCore AI product or prototype.</span>
+              ) : project.truthfulCategory === 'Research Prototype' || project.truthfulCategory === 'Demonstration Project' ? (
+                <span>Note: This project was developed as a technical demonstration or research pilot and is not presented as a client deployment.</span>
+              ) : (
+                <span>Note: This engagement is presented as an anonymized case study to preserve client confidentiality.</span>
+              )}
+            </div>
           </div>
         </div>
       </section>

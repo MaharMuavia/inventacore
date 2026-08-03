@@ -127,7 +127,7 @@ export default function Footer() {
               </ul>
             </div>
             <div>
-              <h3 className="font-semibold text-foreground">Legal & Talent</h3>
+              <h3 className="font-semibold text-foreground">Legal</h3>
               <ul className="mt-4 space-y-2">
                 <li>
                   <Link href="/privacy-policy" className="text-sm text-muted-foreground hover:text-foreground">
@@ -137,15 +137,6 @@ export default function Footer() {
                 <li>
                   <Link href="/terms-of-service" className="text-sm text-muted-foreground hover:text-foreground">
                     Terms of Service
-                  </Link>
-                </li>
-                <li className="pt-2">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground block mb-1">Workforce & Learning</span>
-                  <Link href="/students" className="text-sm text-muted-foreground hover:text-foreground block">
-                    Student & Intern Support
-                  </Link>
-                  <Link href="/european-scholarships" className="text-sm text-muted-foreground hover:text-foreground block mt-1">
-                    Scholarships Tracker
                   </Link>
                 </li>
               </ul>

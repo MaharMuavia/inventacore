@@ -26,17 +26,17 @@ import { siteConfig } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Frequently Asked Questions | InventaCore',
+    absolute: 'Frequently Asked Questions | InventaCore AI',
   },
   description:
-    'Answers to common questions about AI development, ML model pricing, project timelines, and working with InventaCore. Start with a free consultation.',
+    'Answers to common questions about AI engineering, custom LLM solutions, project timelines, engagement models, and working with InventaCore AI.',
   alternates: {
     canonical: `${siteConfig.url}/faq`,
   },
   openGraph: {
-    title: 'Frequently Asked Questions | InventaCore',
+    title: 'Frequently Asked Questions | InventaCore AI',
     description:
-      'Answers to common questions about AI development, ML model pricing, project timelines, and working with InventaCore. Start with a free consultation.',
+      'Answers to common questions about AI engineering, custom LLM solutions, project timelines, engagement models, and working with InventaCore AI.',
     url: `${siteConfig.url}/faq`,
     siteName: siteConfig.name,
     type: 'website',
@@ -45,15 +45,15 @@ export const metadata: Metadata = {
         url: siteConfig.ogImage,
         width: 1200,
         height: 630,
-        alt: 'InventaCore FAQ',
+        alt: 'InventaCore AI FAQ',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Frequently Asked Questions | InventaCore',
+    title: 'Frequently Asked Questions | InventaCore AI',
     description:
-      'Answers to common questions about AI development, ML model pricing, project timelines, and working with InventaCore. Start with a free consultation.',
+      'Answers to common questions about AI engineering, custom LLM solutions, project timelines, engagement models, and working with InventaCore AI.',
   },
 };
 
@@ -68,160 +68,133 @@ const faqSections: {
   {
     title: 'General',
     description:
-      'What InventaCore is, who we serve, and where we operate.',
+      'What InventaCore AI is, who we serve, and where we operate.',
     icon: <HelpCircle className="h-6 w-6 text-primary" />,
     items: [
       {
-        question: 'What is InventaCore?',
+        question: 'What is InventaCore AI?',
         answer:
-          'A custom AI development and data science company helping students, startups, and businesses turn raw data into intelligent, actionable solutions.',
+          'A registered AI and software engineering company that designs and builds custom AI agents, LLM applications, machine learning products, data platforms, and custom software for startups and organizations worldwide.',
       },
       {
         question: 'Where are you based?',
         answer:
-          'We are headquartered in Islamabad, Pakistan and operate remotely, serving clients worldwide.',
+          'We are headquartered in Islamabad, Pakistan and deliver software and AI solutions remotely to clients globally.',
       },
       {
         question: 'Who do you work with?',
         answer:
-          'Students (final year & MS projects), startups building AI products, SMBs needing insights or automation, and enterprises needing scalable AI systems.',
+          'Startups, SMEs, enterprises, NGOs, research organizations, and international business clients requiring applied AI, data engineering, and custom software development.',
       },
     ],
   },
   {
-    title: 'Services & Solutions',
-    description: 'What we build and how we can help.',
+    title: 'Services & Engagement',
+    description: 'What we build and how we partner with organizations.',
     icon: <Sparkles className="h-6 w-6 text-primary" />,
     items: [
       {
-        question: 'What services do you offer?',
+        question: 'What core services do you provide?',
         answer:
-          'Five core areas: Data Analysis & EDA (/services/data-analysis), Machine Learning models (/services/machine-learning), AI/LLM-based tools like chatbots and agents (/services/ai-llm-tools), Website Development (/services/website-development), and Inventory & Sales Systems (/services/inventory-sales-system). View all services at /services.',
+          'AI Agent Development, Generative AI & LLM integration, Machine Learning models, Data Engineering, Data Analytics platforms, AI Automation, and Custom Software engineering. View all capabilities at /services.',
       },
       {
-        question: 'Can you build a custom AI chatbot?',
+        question: 'Can you build custom AI agents and chatbots?',
         answer:
-          'Yes. We build LLM-powered chatbots tailored to your data, workflows, and customer interactions using OpenAI, LangChain, and related tooling. Learn more at /services/ai-llm-tools.',
+          'Yes. We architect LLM-powered agents and retrieval systems tailored to your domain data, internal tools, and business workflows using modern orchestration frameworks.',
       },
       {
-        question: 'Do you only take enterprise projects?',
+        question: 'Which engagement models do you offer?',
         answer:
-          'No. We work across all sizes—from student projects to full enterprise deployments. Our Starter plan is designed for individuals and students.',
-      },
-      {
-        question: 'Can you help with my university project?',
-        answer:
-          'Absolutely. We support final year and MS projects with data analysis, model development, and AI tool building.',
+          'We provide five engagement options: AI Discovery & Strategy, Prototype/POC, MVP Development, Production AI Systems, and Dedicated Engineering Partnerships. Explore details at /pricing.',
       },
       {
         question: 'Which industries do you serve?',
         answer:
-          'Retail, e-commerce, SaaS, manufacturing, healthcare data, finance, education, and any domain that needs data insights or automation.',
+          'Retail, e-commerce, SaaS, manufacturing, healthcare analytics, financial technology, and operations domains needing applied data intelligence or automated workflows.',
       },
     ],
   },
   {
-    title: 'Pricing & Payments',
-    description: 'How we price and bill projects.',
+    title: 'Pricing & Scoping',
+    description: 'How project costs and proposals are evaluated.',
     icon: <Wallet className="h-6 w-6 text-primary" />,
     items: [
       {
-        question: 'How much does a project cost?',
+        question: 'How are project estimates calculated?',
         answer:
-          'Pricing is custom to scope, complexity, and timeline. AI MVP projects start at $2,000, custom ML from $5,000, and enterprise AI from $25,000+. See full pricing details at /pricing.',
+          'Estimates are based on technical requirements, dataset complexity, model evaluation needs, architectural security, and integration scope. See engagement models at /pricing.',
       },
       {
         question: 'What is the payment structure?',
         answer:
-          '50% advance at project start and 50% on completion and delivery.',
+          'Projects are delivered under defined milestone contracts or monthly retainers as agreed in the project proposal.',
       },
       {
-        question: 'Are there hidden charges?',
+        question: 'Is initial technical consultation available?',
         answer:
-          'No. All costs and milestones are shared upfront in your proposal.',
-      },
-      {
-        question: 'Is the consultation free?',
-        answer:
-          'Yes. We analyze feasibility, recommend the right AI/ML approach, review your dataset if available, and share time and cost estimates at no charge.',
+          'Yes. We offer an initial consultation to discuss technical requirements, feasibility, data readiness, and high-level delivery options.',
       },
     ],
   },
   {
-    title: 'Project Process',
-    description: 'How we work together and keep you updated.',
+    title: 'Process & Communication',
+    description: 'How we manage delivery and keep you updated.',
     icon: <Clock3 className="h-6 w-6 text-primary" />,
     items: [
       {
-        question: 'What are the project steps?',
+        question: 'What are the delivery stages?',
         answer:
-          '1) You share project details; 2) Free consultation; 3) Technical feasibility; 4) Clear timeline and pricing proposal; 5) Project execution with regular updates.',
+          '1) Requirement discovery; 2) Technical & feasibility assessment; 3) Architecture design; 4) Prototype / POC; 5) Full-stack development; 6) Testing & evaluation; 7) Deployment; 8) Ongoing support.',
       },
       {
-        question: 'How long do projects take?',
+        question: 'How long do technical projects take?',
         answer:
-          'Data analysis/report: 3-7 days. ML model: 1-3 weeks. Full AI/LLM tool or website: 2-6 weeks. Exact timelines are provided in your proposal.',
+          'Timelines depend on scope. Discovery or POC engagements typically take 2-4 weeks, while full product MVPs or production AI systems range from 4-12+ weeks based on complexity.',
       },
       {
-        question: 'Will I receive updates during the project?',
+        question: 'Will our team receive regular updates?',
         answer:
-          'Yes. You get regular progress updates, milestone check-ins, and direct access via WhatsApp or email.',
-      },
-      {
-        question: 'Do you share code and documentation?',
-        answer:
-          'Yes. You receive clean, documented code, models, and deployment files with full ownership.',
+          'Yes. We provide sprint check-ins, milestone demos, and direct technical communication via Slack, Teams, or scheduled video calls.',
       },
     ],
   },
   {
-    title: 'Technology & Expertise',
-    description: 'Tools, deployment, and responsible AI.',
+    title: 'Technology & Security',
+    description: 'Infrastructure, deployment, and data privacy.',
     icon: <Cpu className="h-6 w-6 text-primary" />,
     items: [
       {
-        question: 'What technologies do you use?',
+        question: 'What technology stack do you use?',
         answer:
-          'Python, Pandas, NumPy, Scikit-learn, TensorFlow, PyTorch, FastAPI, Docker, OpenAI API, LangChain, Power BI, Streamlit, AWS, Firebase, and more—selected per project.',
+          'Python, TypeScript, Next.js, FastAPI, PostgreSQL, BigQuery, Docker, Scikit-learn, PyTorch, LangChain, OpenAI, Anthropic, Google Gemini, and major cloud infrastructure provider tools.',
       },
       {
-        question: 'Can you deploy the solutions you build?',
+        question: 'Can solutions be deployed in our cloud environment?',
         answer:
-          'Yes. We deliver deployment-ready solutions and can handle cloud deployment (AWS, Firebase, etc.), especially for Professional and Enterprise plans.',
+          'Yes. Solutions can be engineered for deployment within your managed cloud, dedicated private cloud, or customer-controlled infrastructure based on your security policies.',
       },
       {
-        question: 'Are your models explainable?',
+        question: 'Are Mutual NDAs available?',
         answer:
-          'Yes. We prioritize ethical, responsible AI with explainable models so decisions are transparent for business-critical use cases.',
-      },
-    ],
-  },
-  {
-    title: 'Trust & Confidentiality',
-    description: 'How we protect your data and share proof of work.',
-    icon: <ShieldCheck className="h-6 w-6 text-primary" />,
-    items: [
-      {
-        question: 'Is my data kept confidential?',
-        answer:
-          'Absolutely. We can sign an NDA before discussions. Your data and project details are never shared with third parties.',
+          'Yes. Mutual NDAs are available prior to sharing sensitive technical, operational, or business information.',
       },
       {
-        question: 'Can I see previous work?',
+        question: 'How is code and deliverable ownership handled?',
         answer:
-          'Yes. See inventacore.org/portfolio for case studies like Sales Analytics, Churn Prediction, AI Data Analyst Tool, and more. Or explore our services at /services.',
+          'Ownership of custom project deliverables is defined in the signed project agreement, while pre-existing or open-source libraries remain under their respective licenses.',
       },
     ],
   },
   {
     title: 'Getting Started',
-    description: 'Quick ways to reach us.',
+    description: 'How to connect with our technical team.',
     icon: <MessageCircle className="h-6 w-6 text-primary" />,
     items: [
       {
-        question: 'How do I begin?',
+        question: 'How do we begin a discussion?',
         answer:
-          'Book a free consultation at inventacore.org/free-consultation, chat on WhatsApp at +92 326 689 0766, or email contact@inventacore.org. We reply within 24 hours.',
+          'Book a consultation at /free-consultation, send a project inquiry at /contact, or email us directly at contact@inventacore.org. Our team responds within 24 hours.',
       },
     ],
   },
@@ -293,17 +266,17 @@ export default function FAQPage() {
             FAQ
           </Badge>
           <h1 className="font-headline text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl">
-            Answers to Your InventaCore Questions
+            Frequently Asked Questions
           </h1>
           <p className="mt-6 max-w-3xl mx-auto text-lg leading-8 text-muted-foreground md:text-xl">
-            Everything you need to know about our AI, data science, and engineering services—process, pricing, tech stack, and how to get started.
+            Everything you need to know about our AI engineering services, delivery process, engagement models, technology stack, and security standards.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Button asChild>
-              <Link href="/free-consultation">Book a Free Consultation</Link>
+            <Button asChild size="lg">
+              <Link href="/free-consultation">Book an AI Consultation</Link>
             </Button>
-            <Button asChild variant="outline">
-              <Link href="/contact">Talk to Us</Link>
+            <Button asChild size="lg" variant="outline">
+              <Link href="/contact">Contact Our Team</Link>
             </Button>
           </div>
         </div>
@@ -333,7 +306,7 @@ export default function FAQPage() {
                   {section.items.map(item => (
                     <div key={item.question} className="rounded-lg bg-secondary/40 p-4">
                       <p className="font-semibold text-foreground">{item.question}</p>
-                      <p className="mt-2 text-sm text-muted-foreground">
+                      <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
                         {item.answer}
                       </p>
                     </div>
@@ -350,26 +323,21 @@ export default function FAQPage() {
         <div className="container mx-auto px-4">
           <Card className="max-w-4xl mx-auto border-primary/30 bg-primary/5">
             <CardHeader className="text-center">
-              <CardTitle className="text-2xl">Still have questions?</CardTitle>
+              <CardTitle className="text-2xl">Have Specific Technical Questions?</CardTitle>
               <CardDescription>
-                We reply within 24 hours. Choose the channel that suits you.
+                Speak directly with our technical team to evaluate your project requirements.
               </CardDescription>
             </CardHeader>
             <CardContent className="flex flex-col gap-3 sm:flex-row sm:justify-center sm:gap-4">
-              <Button asChild size="lg" className="w-full sm:w-auto">
-                <Link href="https://wa.me/923266890766" target="_blank" rel="noopener noreferrer">
-                  WhatsApp +92 326 689 0766
-                </Link>
-              </Button>
               <EmailLinkButton
-                variant="outline"
+                variant="default"
                 size="lg"
                 className="w-full sm:w-auto justify-center"
               >
                 contact@inventacore.org
               </EmailLinkButton>
-              <Button asChild size="lg" variant="ghost" className="w-full sm:w-auto">
-                <Link href="/free-consultation">Book a free consultation</Link>
+              <Button asChild size="lg" variant="outline" className="w-full sm:w-auto">
+                <Link href="/free-consultation">Book an AI Consultation</Link>
               </Button>
             </CardContent>
           </Card>

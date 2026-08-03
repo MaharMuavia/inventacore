@@ -25,9 +25,9 @@ const FAQ_ITEMS = [
       'Use the contact form in the Contact section or open the Custom Quote page. We usually reply within 24 hours.',
   },
   {
-    question: 'Do you work with startups and students?',
+    question: 'Do you work with startups and enterprise teams?',
     answer:
-      'Yes. We support students, startups, and established businesses with scoped project plans and practical delivery.',
+      'Yes. We support startups, SMBs, and enterprise organizations with scoped project plans and practical delivery.',
   },
   {
     question: 'What is your business email?',
@@ -73,7 +73,7 @@ function getReply(input: string): string {
     return FAQ_ITEMS[1].answer;
   }
 
-  if (normalized.includes('student') || normalized.includes('startup')) {
+  if (normalized.includes('enterprise') || normalized.includes('startup')) {
     return FAQ_ITEMS[2].answer;
   }
 

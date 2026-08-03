@@ -4,7 +4,23 @@ export interface ProjectItem {
   slug: string;
   title: string;
   category: string;
-  type: string;
+  truthfulCategory:
+    | 'Verified Client Project'
+    | 'Anonymized Client Engagement'
+    | 'Internal Product'
+    | 'Internal Prototype'
+    | 'Research Prototype'
+    | 'Open-Source Project'
+    | 'Demonstration Project'
+    | 'Conceptual Case Study';
+  status:
+    | 'Live'
+    | 'In Production'
+    | 'Pilot'
+    | 'Prototype'
+    | 'In Development'
+    | 'Demonstration'
+    | 'Archived';
   problem: string;
   solution: string;
   tools: string[];
@@ -23,13 +39,15 @@ export const allProjects: ProjectItem[] = [
     slug: 'sales-analytics-platform',
     title: 'Executive Sales Analytics Platform',
     category: 'Data Analytics',
-    type: 'Commercial Project',
+    truthfulCategory: 'Anonymized Client Engagement',
+    status: 'Live',
     problem:
-      'A retail business needed centralized visibility across multi-regional sales performance, product profitability, and customer cohort trends.',
+      'A multi-channel business required centralized visibility across sales performance, product profitability, and regional cohort trends.',
     solution:
-      'Cleaned raw transactional data, modeled dimensional SQL schemas, built real-time interactive dashboards, and automated weekly executive summaries.',
+      'Cleaned transactional data, modeled dimensional SQL schemas, built interactive dashboards, and automated weekly executive summaries.',
     tools: ['Python', 'Pandas', 'Power BI', 'PostgreSQL', 'FastAPI'],
-    outcome: 'Delivered unified 360° visibility over revenue drivers, improving marketing spend efficiency across sales regions.',
+    outcome:
+      'Delivered unified 360° visibility over revenue drivers, improving marketing spend efficiency across sales regions.',
     serviceLink: '/services/data-analytics',
     image: PlaceHolderImages.find(i => i.id === 'portfolio-dashboard'),
   },
@@ -37,12 +55,15 @@ export const allProjects: ProjectItem[] = [
     slug: 'customer-churn-prediction',
     title: 'Customer Churn Prediction Engine',
     category: 'Machine Learning',
-    type: 'Commercial Project',
-    problem: 'An enterprise service provider needed to proactively identify customers showing high probability of cancellation.',
+    truthfulCategory: 'Anonymized Client Engagement',
+    status: 'In Production',
+    problem:
+      'A subscription service business needed to proactively identify accounts showing high risk of churn.',
     solution:
-      'Engineered behavioral features, benchmarked XGBoost and Random Forest models, and integrated automated risk scoring into the team CRM.',
+      'Engineered customer usage features, trained gradient boosting algorithms, and integrated automated risk scoring into the team workflow.',
     tools: ['Python', 'Scikit-learn', 'XGBoost', 'PostgreSQL', 'Docker'],
-    outcome: 'Identified at-risk accounts with high classification accuracy, allowing customer success teams to initiate targeted retention campaigns.',
+    outcome:
+      'Built a churn-risk analysis workflow that identifies high-risk customer segments and supports retention planning.',
     serviceLink: '/services/machine-learning-development',
     image: PlaceHolderImages.find(i => i.id === 'portfolio-churn'),
   },
@@ -50,13 +71,15 @@ export const allProjects: ProjectItem[] = [
     slug: 'ai-data-analyst-agent',
     title: 'Conversational AI Data Analyst Agent',
     category: 'AI Agent Development',
-    type: 'Engineering Prototype',
+    truthfulCategory: 'Internal Prototype',
+    status: 'Prototype',
     problem:
-      'Non-technical business stakeholders required instant data insights without submitting manual SQL request tickets.',
+      'Non-technical team members required fast data analysis without writing custom database queries.',
     solution:
-      'Architected an LLM agent with custom code-execution tools to inspect CSV datasets, execute Pandas transformations, and generate charts from natural language questions.',
+      'Architected an LLM agent with code-execution tools to inspect CSV datasets, execute Pandas transformations, and generate visualizations from natural language prompts.',
     tools: ['OpenAI API', 'LangChain', 'Python', 'FastAPI', 'React'],
-    outcome: 'Accelerated analytical turnarounds from hours to seconds for internal operators.',
+    outcome:
+      'Demonstrated natural language data query capability with automated Pandas code generation and interactive visualization.',
     serviceLink: '/services/ai-agent-development',
     image: PlaceHolderImages.find(i => i.id === 'portfolio-ai-analyst'),
   },
@@ -64,11 +87,15 @@ export const allProjects: ProjectItem[] = [
     slug: 'industrial-anomaly-detection',
     title: 'Real-Time Industrial Anomaly Detection',
     category: 'Machine Learning',
-    type: 'Proof of Concept',
-    problem: 'Identify operational outliers and equipment anomalies from high-frequency sensor streams in a manufacturing setting.',
-    solution: 'Engineered an unsupervised Isolation Forest anomaly detection pipeline running on streaming telemetry data with automated alert thresholds.',
+    truthfulCategory: 'Research Prototype',
+    status: 'Pilot',
+    problem:
+      'Identify operational outliers and equipment anomalies from telemetry streams in a industrial setup.',
+    solution:
+      'Engineered an unsupervised Isolation Forest anomaly detection pipeline running on telemetry streams with automated alert thresholds.',
     tools: ['Scikit-learn', 'Kafka', 'Python', 'Grafana', 'Docker'],
-    outcome: 'Demonstrated automated detection of equipment degradation patterns prior to physical failure.',
+    outcome:
+      'Evaluated unsupervised Isolation Forest algorithms on telemetry data to identify sensor drift and anomaly patterns.',
     serviceLink: '/services/machine-learning-development',
     image: PlaceHolderImages.find(i => i.id === 'portfolio-anomaly'),
   },
@@ -76,13 +103,15 @@ export const allProjects: ProjectItem[] = [
     slug: 'b2b-customer-portal',
     title: 'Cloud-Native B2B Customer Portal',
     category: 'Custom Software',
-    type: 'Commercial Project',
+    truthfulCategory: 'Anonymized Client Engagement',
+    status: 'Live',
     problem:
-      'A regional business required an online portal for client order placement, document access, and automated invoice tracking.',
+      'A regional business required an online portal for client order intake, invoice tracking, and document access.',
     solution:
-      'Developed a responsive Next.js application with secure authentication, cloud document uploads, and Stripe payment gateway integration.',
+      'Developed a responsive Next.js application with secure authentication, cloud document uploads, and automated invoice tracking.',
     tools: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Supabase'],
-    outcome: 'Streamlined client intake and reduced manual order processing overhead.',
+    outcome:
+      'Engineered an online client portal that automates order processing, invoice visibility, and document management.',
     serviceLink: '/services/custom-software-development',
     image: PlaceHolderImages.find(i => i.id === 'portfolio-smb-website'),
   },
@@ -90,11 +119,15 @@ export const allProjects: ProjectItem[] = [
     slug: 'warehouse-inventory-system',
     title: 'Automated Warehouse Inventory System',
     category: 'Custom Software',
-    type: 'Commercial Project',
-    problem: 'A distribution operator faced manual inventory discrepancies, stockout risks, and inefficient supplier reordering.',
-    solution: 'Engineered a cloud management dashboard with real-time stock tracking, automatic reorder threshold alerts, and supplier management.',
+    truthfulCategory: 'Anonymized Client Engagement',
+    status: 'In Production',
+    problem:
+      'A distribution operator faced manual inventory tracking overhead and stock visibility challenges.',
+    solution:
+      'Engineered a cloud management dashboard with real-time stock tracking, automatic reorder threshold alerts, and supplier management.',
     tools: ['Next.js', 'React', 'Supabase', 'Node.js', 'Recharts'],
-    outcome: 'Eliminated manual tracking errors and established real-time inventory auditability.',
+    outcome:
+      'Developed an inventory-tracking workflow designed to improve stock visibility, reorder thresholds, and reconciliation.',
     serviceLink: '/services/custom-software-development',
     image: PlaceHolderImages.find(i => i.id === 'portfolio-inventory'),
   },

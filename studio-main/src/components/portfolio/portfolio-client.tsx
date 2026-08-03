@@ -79,13 +79,20 @@ export default function PortfolioClientPage() {
                       className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
                       data-ai-hint={project.image.imageHint}
                     />
-                    <Badge variant="secondary" className="absolute top-3 left-3 shadow-md bg-background/90 text-xs">
-                      {project.type}
-                    </Badge>
+                    <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                      <Badge variant="secondary" className="shadow-md bg-background/90 text-xs font-semibold">
+                        {project.truthfulCategory}
+                      </Badge>
+                      <Badge variant="outline" className="shadow-md bg-background/90 text-xs border-primary/40 text-primary">
+                        {project.status}
+                      </Badge>
+                    </div>
                   </div>
                 )}
                 <CardHeader>
-                  <Badge variant="outline" className="w-fit mb-1">{project.category}</Badge>
+                  <div className="flex items-center gap-2 mb-1 flex-wrap">
+                    <Badge variant="outline" className="text-xs">{project.category}</Badge>
+                  </div>
                   <CardTitle className="text-xl font-bold">{project.title}</CardTitle>
                 </CardHeader>
                 <CardContent className="flex-grow space-y-4">

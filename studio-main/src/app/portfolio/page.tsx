@@ -5,17 +5,17 @@ import { siteConfig } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'AI & Data Science Portfolio | InventaCore',
+    absolute: 'AI Projects and Case Studies | InventaCore AI',
   },
   description:
-    'Real-world AI & ML case studies: sales analytics, churn prediction, LLM tools, and more. See how InventaCore solves business problems with data science.',
+    'Explore AI engineering projects and case studies: sales analytics, churn prediction, LLM agents, anomaly detection, and custom software systems built by InventaCore AI.',
   alternates: {
     canonical: `${siteConfig.url}/portfolio`,
   },
   openGraph: {
-    title: 'AI & Data Science Portfolio | InventaCore',
+    title: 'AI Projects and Case Studies | InventaCore AI',
     description:
-      'Real-world AI & ML case studies: sales analytics, churn prediction, LLM tools, and more. See how InventaCore solves business problems with data science.',
+      'Explore AI engineering projects and case studies: sales analytics, churn prediction, LLM agents, anomaly detection, and custom software systems built by InventaCore AI.',
     url: `${siteConfig.url}/portfolio`,
     siteName: siteConfig.name,
     type: 'website',
@@ -24,15 +24,15 @@ export const metadata: Metadata = {
         url: siteConfig.ogImage,
         width: 1200,
         height: 630,
-        alt: 'InventaCore Portfolio',
+        alt: 'InventaCore AI Portfolio',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'AI & Data Science Portfolio | InventaCore',
+    title: 'AI Projects and Case Studies | InventaCore AI',
     description:
-      'Real-world AI & ML case studies: sales analytics, churn prediction, LLM tools, and more. See how InventaCore solves business problems with data science.',
+      'Explore AI engineering projects and case studies: sales analytics, churn prediction, LLM agents, anomaly detection, and custom software systems built by InventaCore AI.',
   },
 };
 
@@ -40,37 +40,37 @@ export default function PortfolioPage() {
   const portfolioSchema = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'InventaCore Portfolio',
+    name: 'InventaCore AI Portfolio',
     description:
-      'Real-world AI, Data Science, and Machine Learning projects by InventaCore',
+      'AI, Data Science, and Machine Learning engineering projects by InventaCore AI',
     itemListElement: [
       {
         '@type': 'CreativeWork',
-        name: 'Sales Performance Analytics',
+        name: 'Executive Sales Analytics Platform',
         description:
-          'Interactive dashboard to visualize sales trends, identify top-performing products, and track KPIs for a retail startup.',
-        creator: { '@type': 'Organization', name: 'InventaCore' },
+          'Interactive dashboard to visualize sales trends, identify top-performing products, and track KPIs.',
+        creator: { '@type': 'Organization', name: siteConfig.name },
       },
       {
         '@type': 'CreativeWork',
-        name: 'Customer Churn Prediction Model',
+        name: 'Customer Churn Prediction Engine',
         description:
-          'Machine learning model that predicts which customers are likely to churn, enabling proactive retention strategies.',
-        creator: { '@type': 'Organization', name: 'InventaCore' },
+          'Machine learning model that identifies customer churn risk patterns to support retention planning.',
+        creator: { '@type': 'Organization', name: siteConfig.name },
       },
       {
         '@type': 'CreativeWork',
-        name: 'AI Data Analyst Tool',
+        name: 'Conversational AI Data Analyst Agent',
         description:
-          'AI-powered tool allowing users to upload CSV files and ask questions in natural language for instant data analysis.',
-        creator: { '@type': 'Organization', name: 'InventaCore' },
+          'AI agent tool allowing users to upload datasets and ask natural language questions for automated analysis.',
+        creator: { '@type': 'Organization', name: siteConfig.name },
       },
       {
         '@type': 'CreativeWork',
-        name: 'Anomaly Detection System',
+        name: 'Real-Time Industrial Anomaly Detection',
         description:
-          'Isolation forest model detecting anomalies in sensor readings in real-time, reducing equipment downtime by 15%.',
-        creator: { '@type': 'Organization', name: 'InventaCore' },
+          'Unsupervised machine learning model detecting anomalies in telemetry streams to support equipment maintenance.',
+        creator: { '@type': 'Organization', name: siteConfig.name },
       },
     ],
   };

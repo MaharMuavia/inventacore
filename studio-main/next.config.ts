@@ -1,9 +1,9 @@
-import type {NextConfig} from 'next';
+import path from 'path';
 
 const CANONICAL_DOMAIN = 'https://inventacore.org';
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  outputFileTracingRoot: path.join(__dirname),
   trailingSlash: false,
   async redirects() {
     return [
@@ -31,6 +31,17 @@ const nextConfig: NextConfig = {
       {
         source: '/services/website-development',
         destination: '/services/custom-software-development',
+        permanent: true,
+      },
+      // Legacy Student & Scholarship Redirects
+      {
+        source: '/students',
+        destination: '/team',
+        permanent: true,
+      },
+      {
+        source: '/european-scholarships',
+        destination: '/about',
         permanent: true,
       },
       // Collapse www to the apex domain for all protocols.

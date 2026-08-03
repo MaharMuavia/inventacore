@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   },
   title: {
     template: `%s | ${siteConfig.name}`,
-    default: `${siteConfig.name} | Custom AI Development & Data Science Solutions`,
+    default: `Custom AI Development Company | ${siteConfig.name}`,
   },
   description: siteConfig.description,
   keywords: [

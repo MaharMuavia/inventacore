@@ -459,7 +459,7 @@ export default function TeamPage() {
       <section className="bg-secondary/30 py-16 md:py-20">
         <div className="container mx-auto px-4 text-center">
           <h2 className="font-headline text-2xl font-bold sm:text-3xl">
-            Ready to Build Intelligent Solutions with Our Team?
+            Discuss Your Project with Our Technical Team
           </h2>
           <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:gap-4">
             <Button asChild size="lg" className="w-full sm:w-auto">

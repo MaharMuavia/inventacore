@@ -81,7 +81,7 @@ export default function AiAnalystDemo() {
               Ask about our app, pages, and services.
             </CardDescription>
             <div className="text-sm text-muted-foreground pt-2">
-              Try asking: "What services do you offer?" or "How can I get a custom quote?"
+              Try asking: &quot;What services do you offer?&quot; or &quot;How can I get a custom quote?&quot;
             </div>
           </CardHeader>
           <CardContent>

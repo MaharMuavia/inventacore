@@ -24,14 +24,14 @@ export const metadata: Metadata = {
     absolute: 'Free AI & Data Science Consultation | InventaCore AI',
   },
   description:
-    'Book a free consultation with InventaCore to discuss your project. Get expert advice on AI, machine learning, and data analysis for your business, startup, or academic work.',
+    'Book a free consultation with InventaCore AI to discuss your project. Get expert advice on AI, machine learning, and data engineering for your business, startup, or enterprise organization.',
   alternates: {
     canonical: `${siteConfig.url}/free-consultation`,
   },
   openGraph: {
     title: 'Free AI & Data Science Consultation | InventaCore AI',
     description:
-      'Book a free consultation with InventaCore to discuss your project. Get expert advice on AI, machine learning, and data analysis for your business, startup, or academic work.',
+      'Book a free consultation with InventaCore AI to discuss your project. Get expert advice on AI, machine learning, and data engineering for your business, startup, or enterprise organization.',
     url: `${siteConfig.url}/free-consultation`,
     siteName: siteConfig.name,
     type: 'website',
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
         url: siteConfig.ogImage,
         width: 1200,
         height: 630,
-        alt: 'Free AI Consultation with InventaCore',
+        alt: 'Free AI Consultation with InventaCore AI',
       },
     ],
   },
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Free AI & Data Science Consultation | InventaCore AI',
     description:
-      'Book a free consultation with InventaCore to discuss your project. Get expert advice on AI, machine learning, and data analysis for your business, startup, or academic work.',
+      'Book a free consultation with InventaCore AI to discuss your project. Get expert advice on AI, machine learning, and data engineering for your business, startup, or enterprise organization.',
   },
 };
 

@@ -139,20 +139,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.5,
     },
 
-    // ── Student Pages ───────────────────────────────────────────
-    {
-      url: `${baseUrl}/students`,
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/european-scholarships`,
-      lastModified: now,
-      changeFrequency: 'weekly',
-      priority: 0.5,
-    },
-
     // ── Legal ───────────────────────────────────────────────────
     {
       url: `${baseUrl}/privacy-policy`,
