@@ -1,23 +1,23 @@
 import type { Metadata } from 'next';
-
 import ServicesSection from '@/components/landing/services';
 import { SchemaMarkup } from '@/components/SchemaMarkup';
 import { siteConfig } from '@/lib/site';
+import Breadcrumb from '@/components/Breadcrumb';
 
 export const metadata: Metadata = {
   title: {
     absolute:
-      'Custom AI & Machine Learning Development Services | InventaCore AI',
+      'AI Development Services | Custom AI, ML & Data Engineering | InventaCore AI',
   },
   description:
-    'AI development, ML models, LLM chatbots, data analysis, and website development. Explore InventaCore services with a free consultation.',
+    'Custom AI agent development, generative AI & LLM applications, machine learning, data engineering, analytics platforms, and AI automation for business.',
   alternates: {
     canonical: `${siteConfig.url}/services`,
   },
   openGraph: {
-    title: 'Custom AI & Machine Learning Development Services | InventaCore AI',
+    title: 'AI Development Services | Custom AI, ML & Data Engineering | InventaCore AI',
     description:
-      'AI development, ML models, LLM chatbots, data analysis, and website development. Explore InventaCore services with a free consultation.',
+      'Custom AI agent development, generative AI & LLM applications, machine learning, data engineering, analytics platforms, and AI automation for business.',
     url: `${siteConfig.url}/services`,
     siteName: siteConfig.name,
     type: 'website',
@@ -26,15 +26,15 @@ export const metadata: Metadata = {
         url: siteConfig.ogImage,
         width: 1200,
         height: 630,
-        alt: 'InventaCore AI Services',
+        alt: 'InventaCore AI Services Hub',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Custom AI & Machine Learning Development Services | InventaCore AI',
+    title: 'AI Development Services | Custom AI, ML & Data Engineering | InventaCore AI',
     description:
-      'AI development, ML models, LLM chatbots, data analysis, and website development. Explore InventaCore services with a free consultation.',
+      'Custom AI agent development, generative AI & LLM applications, machine learning, data engineering, analytics platforms, and AI automation for business.',
     images: [siteConfig.ogImage],
   },
 };
@@ -61,59 +61,75 @@ const breadcrumbSchema = {
 const servicesSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
-  name: 'Custom AI & Machine Learning Development Services',
+  name: 'Custom AI Development & Engineering Services',
   provider: {
     '@type': 'Organization',
     name: siteConfig.name,
     url: siteConfig.url,
   },
-  serviceType: 'AI Development, Data Science, Machine Learning',
+  serviceType: 'AI Development, Machine Learning, Data Engineering, Software Automation',
   areaServed: 'Worldwide',
   url: `${siteConfig.url}/services`,
   description:
-    'Production-ready AI, machine learning, and data engineering services to help your business automate, optimize, and scale.',
+    'Production-ready AI agents, LLMs, machine learning, and data engineering services for startups and enterprise organizations.',
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'AI & Data Science Services',
+    name: 'InventaCore AI B2B Services Catalog',
     itemListElement: [
       {
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
-          name: 'Data Analysis & EDA',
-          url: `${siteConfig.url}/services/data-analysis`,
+          name: 'AI Agent Development',
+          url: `${siteConfig.url}/services/ai-agent-development`,
         },
       },
       {
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
-          name: 'Machine Learning Model Development',
-          url: `${siteConfig.url}/services/machine-learning`,
+          name: 'Generative AI & LLM Applications',
+          url: `${siteConfig.url}/services/generative-ai-development`,
         },
       },
       {
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
-          name: 'AI & LLM-Based Tools',
-          url: `${siteConfig.url}/services/ai-llm-tools`,
+          name: 'Machine Learning Development',
+          url: `${siteConfig.url}/services/machine-learning-development`,
         },
       },
       {
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
-          name: 'Website Development',
-          url: `${siteConfig.url}/services/website-development`,
+          name: 'Data Engineering Services',
+          url: `${siteConfig.url}/services/data-engineering`,
         },
       },
       {
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
-          name: 'Inventory & Sales Management Systems',
-          url: `${siteConfig.url}/services/inventory-sales-system`,
+          name: 'Data Analytics Platforms',
+          url: `${siteConfig.url}/services/data-analytics`,
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'AI Automation Services',
+          url: `${siteConfig.url}/services/ai-automation`,
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Custom Software Development',
+          url: `${siteConfig.url}/services/custom-software-development`,
         },
       },
     ],
@@ -131,12 +147,14 @@ export default function ServicesPage() {
       />
       <section className="w-full py-16 md:py-24 bg-secondary/30">
         <div className="container mx-auto px-4 text-center">
+          <div className="flex justify-center mb-4">
+            <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Services' }]} />
+          </div>
           <h1 className="font-headline text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl">
-            Custom AI & Machine Learning Development Services
+            Custom AI &amp; Software Engineering Services
           </h1>
           <p className="mt-6 max-w-3xl mx-auto text-lg leading-8 text-muted-foreground md:text-xl">
-            Production-ready AI, machine learning, and data engineering services
-            to help your business automate, optimize, and scale.
+            From technical feasibility and architecture to production deployment and monitoring, InventaCore AI builds secure, scalable technology solutions for modern organizations.
           </p>
         </div>
       </section>

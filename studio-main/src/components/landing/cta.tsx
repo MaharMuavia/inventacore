@@ -13,47 +13,46 @@ export default function Cta() {
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-12">
             <div>
               <h2 className="font-headline text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-                Let {siteConfig.name} Power Your Digital Growth
+                Ready to Build Custom AI Systems for Your Business?
               </h2>
               <p className="mt-4 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg">
-                Share your goals and constraints. We will respond with a practical
-                direction, suggested scope, and next steps within 24 hours.
+                Schedule a technical consultation with our engineering team to discuss your architecture, data requirements, and deployment strategy.
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button asChild variant="outline">
                   <a
-                    href="https://wa.me/923266890766"
+                    href={siteConfig.contact.whatsapp}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
                     <MessageCircle className="mr-2 h-4 w-4" />
-                    Chat on WhatsApp
+                    WhatsApp Us
                   </a>
                 </Button>
                 <EmailLinkButton
                   variant="outline"
                   icon={<Mail className="mr-2 h-4 w-4" />}
                 >
-                  Email Us
+                  contact@inventacore.org
                 </EmailLinkButton>
               </div>
 
               <p className="mt-6 text-sm text-muted-foreground">
-                No spam, no pressure. Just focused guidance for your project.
+                We sign NDAs before technical discussions. Full code and model IP ownership guaranteed.
               </p>
             </div>
 
             <Card className="bg-background/95">
               <CardHeader>
-                <CardTitle>Start Your Project</CardTitle>
+                <CardTitle>Book an AI Consultation</CardTitle>
               </CardHeader>
               <CardContent>
                 <LeadForm
-                  source="Homepage Contact Section"
-                  formFields={['name', 'email', 'projectType', 'message']}
-                  buttonText="Send Project Details"
-                  successMessage="Thanks. We have received your details and will reach out soon."
+                  source="Homepage CTA Section"
+                  formFields={['name', 'email', 'company', 'role', 'projectType', 'message']}
+                  buttonText="Request Consultation"
+                  successMessage="Thank you. Your consultation request has been submitted. Our engineering lead will contact you shortly."
                 />
               </CardContent>
             </Card>

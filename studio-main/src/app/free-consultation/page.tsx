@@ -77,19 +77,19 @@ const benefits = [
 
 const whoIsThisFor = [
   {
-    icon: <GraduationCap className="w-8 h-8 text-primary" />,
-    title: 'Students',
-    description: 'Final year / MS projects',
-  },
-  {
     icon: <Rocket className="w-8 h-8 text-primary" />,
-    title: 'Startups',
-    description: 'Building AI products',
+    title: 'Startups & Founders',
+    description: 'Scoping AI MVPs, agent architectures & feasibility',
   },
   {
     icon: <Briefcase className="w-8 h-8 text-primary" />,
-    title: 'Businesses',
-    description: 'Needing insights or automation',
+    title: 'SME & Enterprise Leaders',
+    description: 'Automating operational workflows & analytics',
+  },
+  {
+    icon: <Database className="w-8 h-8 text-primary" />,
+    title: 'Research & Product Teams',
+    description: 'Fine-tuning models & data pipeline engineering',
   },
 ];
 
@@ -97,22 +97,22 @@ export default function FreeConsultationPage() {
   const consultationSchema = {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    name: 'Free AI & Data Science Consultation',
+    name: 'Free AI Consultation & Technical Assessment',
     provider: {
       '@type': 'Organization',
-      name: 'InventaCore',
-      url: 'https://inventacore.org',
+      name: siteConfig.name,
+      url: siteConfig.url,
     },
     description:
-      'Free consultation for students, startups, and businesses. Includes project feasibility analysis, AI/ML approach recommendation, dataset review, and cost estimate.',
+      'Free 30-minute technical consultation with InventaCore AI engineers for startups, business owners, and product teams. Includes project feasibility, architecture options, and budget scoping.',
     offers: {
       '@type': 'Offer',
       price: '0',
       priceCurrency: 'USD',
-      name: 'Free Consultation',
+      name: 'Free Technical Consultation',
     },
     areaServed: 'Worldwide',
-    serviceType: 'AI and Data Science Consultation',
+    serviceType: 'AI Engineering & Technical Feasibility Assessment',
   };
 
   const breadcrumbSchema = {
@@ -210,13 +210,15 @@ export default function FreeConsultationPage() {
                   formFields={[
                     'name',
                     'email',
-                    'phone',
+                    'company',
                     'role',
-                    'message',
+                    'projectType',
+                    'budget',
                     'contactMethod',
+                    'message',
                   ]}
-                  buttonText="Book My Free Consultation"
-                  successMessage="Your consultation request has been submitted!"
+                  buttonText="Schedule AI Consultation"
+                  successMessage="Thank you! Your consultation request has been submitted. An AI engineer will reach out to confirm your session."
                 />
             </CardContent>
           </Card>

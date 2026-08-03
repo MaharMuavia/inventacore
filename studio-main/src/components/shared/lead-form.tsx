@@ -172,11 +172,14 @@ const fieldComponents = {
               </SelectTrigger>
             </FormControl>
             <SelectContent>
-              <SelectItem value="data-analysis">Data Analysis & EDA</SelectItem>
-              <SelectItem value="machine-learning">
-                Machine Learning Model
-              </SelectItem>
-              <SelectItem value="ai-llm-tool">AI / LLM-Based Tool</SelectItem>
+              <SelectItem value="ai-agent">AI Agent Development</SelectItem>
+              <SelectItem value="generative-ai">Generative AI & LLM App</SelectItem>
+              <SelectItem value="machine-learning">Machine Learning Model</SelectItem>
+              <SelectItem value="data-engineering">Data Engineering & Pipelines</SelectItem>
+              <SelectItem value="analytics-platform">Analytics Platform / BI</SelectItem>
+              <SelectItem value="ai-automation">AI Workflow Automation</SelectItem>
+              <SelectItem value="custom-software">Custom AI Software</SelectItem>
+              <SelectItem value="consultation">Technical AI Strategy & Feasibility</SelectItem>
               <SelectItem value="other">Other</SelectItem>
             </SelectContent>
           </Select>
@@ -198,10 +201,10 @@ const fieldComponents = {
               </SelectTrigger>
             </FormControl>
             <SelectContent>
-              <SelectItem value="<1k">Less than $1,000</SelectItem>
-              <SelectItem value="1k-5k">$1,000 - $5,000</SelectItem>
-              <SelectItem value="5k-10k">$5,000 - $10,000</SelectItem>
-              <SelectItem value=">10k">More than $10,000</SelectItem>
+              <SelectItem value="<5k">Discovery / Prototype (&lt; $5,000)</SelectItem>
+              <SelectItem value="5k-15k">MVP Development ($5,000 - $15,000)</SelectItem>
+              <SelectItem value="15k-35k">Production AI System ($15,000 - $35,000)</SelectItem>
+              <SelectItem value=">35k">Enterprise Partnership ($35,000+)</SelectItem>
             </SelectContent>
           </Select>
           <FormMessage />
@@ -214,18 +217,21 @@ const fieldComponents = {
       name="role"
       render={({ field }) => (
         <FormItem>
-          <FormLabel>Are you a...</FormLabel>
+          <FormLabel>Your Role</FormLabel>
           <Select onValueChange={field.onChange} defaultValue={field.value}>
             <FormControl>
               <SelectTrigger>
-                <SelectValue placeholder="Select one" />
+                <SelectValue placeholder="Select your role" />
               </SelectTrigger>
             </FormControl>
             <SelectContent>
-              <SelectItem value="student">Student</SelectItem>
-              <SelectItem value="startup">Startup</SelectItem>
-              <SelectItem value="business">Business</SelectItem>
-              <SelectItem value="researcher">Researcher</SelectItem>
+              <SelectItem value="founder-csuite">Founder / C-Suite Executive</SelectItem>
+              <SelectItem value="product-manager">Product Lead / Manager</SelectItem>
+              <SelectItem value="tech-lead">Engineering / Tech Lead</SelectItem>
+              <SelectItem value="operations-lead">Operations Leader</SelectItem>
+              <SelectItem value="researcher">Research Organization / Academic</SelectItem>
+              <SelectItem value="business-owner">Business Owner / Partner</SelectItem>
+              <SelectItem value="other">Other</SelectItem>
             </SelectContent>
           </Select>
           <FormMessage />

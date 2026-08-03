@@ -1,11 +1,12 @@
 export const siteConfig = {
-  name: 'InventaCore Ai',
+  name: 'InventaCore AI',
+  legalName: 'INVENTACORE AI (PRIVATE) LIMITED',
   alternateName: 'InventaCore',
   url: 'https://inventacore.org',
   ogImage: 'https://inventacore.org/og-image.png',
   logo: 'https://inventacore.org/logo.png',
   description:
-    'InventaCore offers expert AI and data science services. We build custom machine learning models, AI-powered tools, and provide in-depth data analysis for startups, students, and businesses.',
+    'InventaCore AI designs and builds custom AI agents, LLM applications, machine learning systems, data platforms, and intelligent business automation for startups and organizations worldwide.',
   contact: {
     email: 'contact@inventacore.org',
     phone: '+92-326-689-0766',

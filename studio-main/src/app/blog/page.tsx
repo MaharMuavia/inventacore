@@ -10,17 +10,17 @@ import { siteConfig } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'AI & Data Science Blog for Business Owners | InventaCore',
+    absolute: 'AI & Data Science Engineering Insights | InventaCore AI',
   },
   description:
-    'Plain-English guides on AI, machine learning, and data analysis. Written for founders, students, and business leaders.',
+    'Practical guides on AI agent architecture, LLM deployment, machine learning models, and enterprise data engineering written by InventaCore AI specialists.',
   alternates: {
     canonical: `${siteConfig.url}/blog`,
   },
   openGraph: {
-    title: 'AI & Data Science Blog for Business Owners | InventaCore',
+    title: 'AI & Data Science Engineering Insights | InventaCore AI',
     description:
-      'Plain-English guides on AI, machine learning, and data analysis. Written for founders, students, and business leaders.',
+      'Practical guides on AI agent architecture, LLM deployment, machine learning models, and enterprise data engineering written by InventaCore AI specialists.',
     url: `${siteConfig.url}/blog`,
     siteName: siteConfig.name,
     type: 'website',
@@ -29,15 +29,15 @@ export const metadata: Metadata = {
         url: siteConfig.ogImage,
         width: 1200,
         height: 630,
-        alt: 'InventaCore Blog',
+        alt: 'InventaCore AI Blog',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'AI & Data Science Blog for Business Owners | InventaCore',
+    title: 'AI & Data Science Engineering Insights | InventaCore AI',
     description:
-      'Plain-English guides on AI, machine learning, and data analysis. Written for founders, students, and business leaders.',
+      'Practical guides on AI agent architecture, LLM deployment, machine learning models, and enterprise data engineering written by InventaCore AI specialists.',
   },
 };
 
@@ -50,14 +50,15 @@ export default function BlogIndexPage() {
             className="mb-6 flex justify-center"
             items={[
               { label: 'Home', href: '/' },
-              { label: 'Blog', href: '/blog' },
+              { label: 'Blog & Insights', href: '/blog' },
             ]}
           />
+          <Badge variant="outline" className="mb-4">Engineering Insights</Badge>
           <h1 className="font-headline text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl">
-            InventaCore Blog
+            InventaCore AI Engineering Blog
           </h1>
           <p className="mt-6 max-w-3xl mx-auto text-lg leading-8 text-muted-foreground md:text-xl">
-            Plain-English guides on AI, data science, and machine learning for founders, students, and business leaders.
+            Practical insights on AI agents, LLM applications, machine learning systems, and enterprise data architecture.
           </p>
         </div>
       </section>
@@ -77,14 +78,14 @@ export default function BlogIndexPage() {
                     <span aria-hidden="true">•</span>
                     <span>{post.readingTime}</span>
                   </div>
-                  <CardTitle className="text-2xl">
+                  <CardTitle className="text-2xl font-bold">
                     <Link href={`/blog/${post.slug}`}>{post.title}</Link>
                   </CardTitle>
-                  <p className="text-muted-foreground">{post.description}</p>
+                  <p className="text-muted-foreground text-sm leading-relaxed">{post.description}</p>
                 </CardHeader>
                 <CardContent>
                   <Button asChild variant="outline">
-                    <Link href={`/blog/${post.slug}`}>Read article</Link>
+                    <Link href={`/blog/${post.slug}`}>Read Article →</Link>
                   </Button>
                 </CardContent>
               </Card>
@@ -97,27 +98,29 @@ export default function BlogIndexPage() {
       <section className="py-16 bg-secondary/30">
         <div className="container mx-auto px-4 text-center">
           <h2 className="font-headline text-2xl font-bold text-foreground sm:text-3xl">
-            Ready to Apply AI to Your Business?
+            Ready to Build Production AI Infrastructure?
           </h2>
           <p className="mt-4 max-w-2xl mx-auto text-muted-foreground">
-            Our blog covers the strategy — our team builds the solutions. Explore our services or start with a free consultation.
+            Our insights cover technical strategy — our engineering team builds custom solutions for your organization.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Button asChild size="lg">
-              <Link href="/services">Explore Our Services</Link>
+              <Link href="/services">Explore Core Services</Link>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <Link href="/free-consultation">Get Free Consultation</Link>
+              <Link href="/free-consultation">Book an AI Consultation</Link>
             </Button>
           </div>
           <div className="mt-6 flex flex-wrap justify-center gap-3 text-sm text-muted-foreground">
-            <Link href="/services/machine-learning" className="hover:text-primary transition-colors">ML Models</Link>
+            <Link href="/services/ai-agent-development" className="hover:text-primary transition-colors">AI Agents</Link>
             <span>•</span>
-            <Link href="/services/ai-llm-tools" className="hover:text-primary transition-colors">LLM & AI Agents</Link>
+            <Link href="/services/generative-ai-development" className="hover:text-primary transition-colors">Generative AI &amp; RAG</Link>
             <span>•</span>
-            <Link href="/services/data-analysis" className="hover:text-primary transition-colors">Data Analysis</Link>
+            <Link href="/services/machine-learning-development" className="hover:text-primary transition-colors">Machine Learning</Link>
             <span>•</span>
-            <Link href="/services/website-development" className="hover:text-primary transition-colors">Website Development</Link>
+            <Link href="/services/data-engineering" className="hover:text-primary transition-colors">Data Engineering</Link>
+            <span>•</span>
+            <Link href="/services/data-analytics" className="hover:text-primary transition-colors">Data Analytics</Link>
           </div>
         </div>
       </section>

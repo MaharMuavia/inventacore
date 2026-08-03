@@ -1,32 +1,32 @@
 import { Button } from '@/components/ui/button';
-import { Phone, BrainCircuit, DatabaseZap, BotMessageSquare, LineChart } from 'lucide-react';
+import { Bot, BrainCircuit, Cpu, Database, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { siteConfig } from '@/lib/site';
 
 const servicePillars = [
   {
+    icon: Bot,
+    title: 'AI Agent Development',
+    description: 'Autonomous agents with tool access, workflow automation, and human oversight.',
+    href: '/services/ai-agent-development',
+  },
+  {
     icon: BrainCircuit,
-    title: 'AI Development Services',
-    description: 'End-to-end custom AI solutions from prototype to production deployment.',
-    href: '/services/ai-llm-tools',
+    title: 'Generative AI & LLMs',
+    description: 'Enterprise RAG pipelines, fine-tuned models, and custom knowledge assistants.',
+    href: '/services/generative-ai-development',
   },
   {
-    icon: DatabaseZap,
-    title: 'ML Solutions',
-    description: 'Predictive models, classification, and intelligent automation for your business.',
-    href: '/services/machine-learning',
+    icon: Cpu,
+    title: 'Machine Learning',
+    description: 'Predictive modeling, anomaly detection, forecasting, and classification systems.',
+    href: '/services/machine-learning-development',
   },
   {
-    icon: BotMessageSquare,
-    title: 'LLM Development',
-    description: 'Custom chatbots, RAG systems, and AI agents powered by large language models.',
-    href: '/services/ai-llm-tools',
-  },
-  {
-    icon: LineChart,
-    title: 'Data Science Consulting',
-    description: 'Expert analysis, dashboards, and data-driven strategy for smarter decisions.',
-    href: '/services/data-analysis',
+    icon: Database,
+    title: 'Data Engineering',
+    description: 'Scalable data pipelines, cloud warehouses, and AI-ready infrastructure.',
+    href: '/services/data-engineering',
   },
 ];
 
@@ -50,15 +50,18 @@ export default function Hero() {
 
       <div className="container relative z-10 mx-auto px-4 sm:px-6 text-center">
         <div className="mx-auto max-w-4xl">
+          <div className="mb-4 inline-flex items-center rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-xs font-semibold text-primary backdrop-blur-sm">
+            B2B AI Software &amp; Engineering Firm
+          </div>
           <h1 className="font-headline text-balance text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-7xl">
-            Custom AI &amp; Machine Learning Development Services
+            Custom AI Development for Startups and Businesses
           </h1>
-          <p className="mt-6 text-balance text-base leading-relaxed text-muted-foreground sm:text-lg md:text-xl">
-            {siteConfig.name} builds production-ready AI solutions, machine learning models, LLM-powered tools, and data-driven systems for startups and businesses worldwide.
+          <p className="mt-6 text-balance text-base leading-relaxed text-muted-foreground sm:text-lg md:text-xl max-w-3xl mx-auto">
+            {siteConfig.name} designs and builds production-ready AI agents, LLM applications, machine learning platforms, data systems, and intelligent business automation for organizations worldwide.
           </p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-center sm:gap-6">
             <Button asChild size="lg" className="w-full sm:w-auto">
-              <Link href="/free-consultation">Get Free Consultation</Link>
+              <Link href="/free-consultation">Book an AI Consultation</Link>
             </Button>
             <Button
               asChild
@@ -66,12 +69,16 @@ export default function Hero() {
               size="lg"
               className="w-full sm:w-auto"
             >
-              <Link href="/contact">
-                <Phone className="mr-2 h-5 w-5" />
-                Contact Us
+              <Link href="/services">
+                Explore Our Services
+                <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </Button>
           </div>
+
+          <p className="mt-8 text-xs text-muted-foreground max-w-2xl mx-auto">
+            From discovery and architecture to deployment and monitoring, we help organizations turn complex business problems into secure, scalable AI products.
+          </p>
         </div>
 
         {/* Keyword-Rich Service Pillars */}
@@ -87,7 +94,7 @@ export default function Hero() {
                 <div className="mb-3 inline-flex rounded-lg bg-primary/10 p-2.5 transition-colors group-hover:bg-primary/20">
                   <Icon className="h-5 w-5 text-primary" />
                 </div>
-                <h2 className="text-sm font-semibold text-foreground">{pillar.title}</h2>
+                <h3 className="text-sm font-semibold text-foreground">{pillar.title}</h3>
                 <p className="mt-1 text-xs text-muted-foreground leading-relaxed">{pillar.description}</p>
               </Link>
             );

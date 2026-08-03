@@ -92,11 +92,10 @@ export default function ContactPage() {
       <section className="w-full py-20 md:py-32">
         <div className="container mx-auto px-4 text-center">
           <h1 className="font-headline text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl">
-            Contact InventaCore
+            Contact InventaCore AI
           </h1>
           <p className="mt-6 max-w-3xl mx-auto text-lg leading-8 text-muted-foreground md:text-xl">
-            Have a project in mind or a question? We’re here to help you turn
-            ideas into intelligent solutions.
+            Discuss your AI engineering project, schedule a technical consultation, or request a scoping proposal.
           </p>
         </div>
       </section>
@@ -113,9 +112,9 @@ export default function ContactPage() {
                       <Mail className="w-8 h-8 text-primary" />
                     </div>
                     <div>
-                      <h3 className="text-xl font-bold">Email</h3>
-                      <p className="text-muted-foreground">
-                        Reach out for detailed discussions.
+                      <h3 className="text-xl font-bold">Email Consultation</h3>
+                      <p className="text-muted-foreground text-sm">
+                        Direct inquiry with our technical leadership.
                       </p>
                     </div>
                   </div>
@@ -133,7 +132,7 @@ export default function ContactPage() {
 
               <Card className="group transition-all duration-300 ease-in-out hover:bg-secondary/30 hover:border-primary/30">
                 <Link
-                  href="https://wa.me/923266890766"
+                  href={siteConfig.contact.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="block p-6 h-full"
@@ -143,9 +142,9 @@ export default function ContactPage() {
                       <MessageCircle className="w-8 h-8 text-primary" />
                     </div>
                     <div>
-                      <h3 className="text-xl font-bold">WhatsApp</h3>
-                      <p className="text-muted-foreground">
-                        The fastest way to connect with us.
+                      <h3 className="text-xl font-bold">WhatsApp Direct</h3>
+                      <p className="text-muted-foreground text-sm">
+                        Fast direct line for project scoping.
                       </p>
                     </div>
                   </div>
@@ -164,14 +163,14 @@ export default function ContactPage() {
                       <MapPin className="w-8 h-8 text-primary" />
                     </div>
                     <div>
-                      <h3 className="text-xl font-bold">Location</h3>
-                      <p className="text-muted-foreground">
-                        Islamabad, Pakistan — serving clients worldwide.
+                      <h3 className="text-xl font-bold">Location &amp; Delivery</h3>
+                      <p className="text-muted-foreground text-sm">
+                        INVENTACORE AI (PRIVATE) LIMITED — Islamabad, Pakistan.
                       </p>
                     </div>
                   </div>
-                  <div className="mt-4 text-sm text-muted-foreground">
-                    Remote-first; available for in-person meetings in Islamabad on request.
+                  <div className="mt-4 text-xs text-muted-foreground">
+                    Remote-first software delivery worldwide; in-person briefings in Islamabad upon schedule.
                   </div>
                 </div>
               </Card>
@@ -180,14 +179,14 @@ export default function ContactPage() {
             {/* Contact Form */}
             <Card className="p-6">
               <CardHeader>
-                <CardTitle>Send a Message</CardTitle>
+                <CardTitle>Send a Project Inquiry</CardTitle>
               </CardHeader>
               <CardContent>
                 <LeadForm
-                  source="Contact Form"
-                  formFields={['name', 'email', 'message']}
-                  buttonText="Send Message"
-                  successMessage="Your message has been sent successfully!"
+                  source="Contact Page Form"
+                  formFields={['name', 'email', 'company', 'role', 'projectType', 'budget', 'contactMethod', 'message']}
+                  buttonText="Submit Project Inquiry"
+                  successMessage="Thank you! Your project inquiry has been received. Our team will contact you within 24 hours."
                 />
               </CardContent>
             </Card>

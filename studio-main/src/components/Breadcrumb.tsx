@@ -4,7 +4,7 @@ import { SchemaMarkup } from './SchemaMarkup';
 
 export type BreadcrumbItem = {
   label: string;
-  href: string;
+  href?: string;
 };
 
 type BreadcrumbProps = {
@@ -20,7 +20,7 @@ function buildBreadcrumbSchema(items: BreadcrumbItem[]) {
       '@type': 'ListItem',
       position: index + 1,
       name: item.label,
-      item: new URL(item.href, 'https://inventacore.org').href,
+      ...(item.href ? { item: new URL(item.href, 'https://inventacore.org').href } : {}),
     })),
   };
 }
@@ -37,10 +37,10 @@ export function Breadcrumb({ items, className }: BreadcrumbProps) {
 
             return (
               <li
-                key={`${item.label}-${item.href}`}
+                key={`${item.label}-${item.href || index}`}
                 className="flex items-center gap-2"
               >
-                {isLast ? (
+                {isLast || !item.href ? (
                   <span aria-current="page" className="font-medium text-foreground">
                     {item.label}
                   </span>
@@ -69,3 +69,5 @@ export function Breadcrumb({ items, className }: BreadcrumbProps) {
     </div>
   );
 }
+
+export default Breadcrumb;

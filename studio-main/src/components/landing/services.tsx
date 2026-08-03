@@ -1,9 +1,10 @@
 import {
+  Bot,
   BrainCircuit,
-  DatabaseZap,
-  BotMessageSquare,
-  LayoutTemplate,
-  Boxes,
+  Cpu,
+  Database,
+  LineChart,
+  Workflow,
 } from 'lucide-react';
 import Link from 'next/link';
 import {
@@ -17,39 +18,46 @@ import { Button } from '../ui/button';
 
 const services = [
   {
-    icon: DatabaseZap,
-    title: 'Data Analysis & EDA',
+    icon: Bot,
+    title: 'AI Agent Development',
     description:
-      'Unlock insights from your data with cleaning, visualization, and exploratory analysis to create dashboards and reports that tell a story.',
-    link: '/services/data-analysis',
+      'Design and deploy AI agents that reason, use tools, access approved business data, automate workflows, and operate with human oversight.',
+    link: '/services/ai-agent-development',
   },
   {
     icon: BrainCircuit,
-    title: 'Machine Learning Models',
+    title: 'Generative AI and LLM Applications',
     description:
-      'Build intelligent systems with custom predictive models, from development and training to deployment and optimization.',
-    link: '/services/machine-learning',
+      'Build secure LLM-powered applications, retrieval-augmented generation systems, knowledge assistants, and domain-specific AI tools.',
+    link: '/services/generative-ai-development',
   },
   {
-    icon: BotMessageSquare,
-    title: 'AI / LLM-Based Tools',
+    icon: Cpu,
+    title: 'Machine Learning Development',
     description:
-      'Leverage the power of Large Language Models to build intelligent chatbots, Auto-EDA tools, and automated agents for your business.',
-    link: '/services/ai-llm-tools',
+      'Develop forecasting, classification, recommendation, anomaly detection, and predictive systems designed for real operational use.',
+    link: '/services/machine-learning-development',
   },
   {
-    icon: LayoutTemplate,
-    title: 'Website Development',
+    icon: Database,
+    title: 'Data Engineering',
     description:
-      'Modern, responsive, and conversion-driven websites that help small businesses establish a strong online presence and grow.',
-    link: '/services/website-development',
+      'Create reliable data pipelines, warehouses, integrations, and processing systems that prepare business data for analytics and AI.',
+    link: '/services/data-engineering',
   },
   {
-    icon: Boxes,
-    title: 'Inventory & Sales Systems',
+    icon: LineChart,
+    title: 'Data Analytics Platforms',
     description:
-      'Customized systems to manage stock, track sales, and optimize operations with real-time data and optional AI-powered insights.',
-    link: '/services/inventory-sales-system',
+      'Build decision-support dashboards, business intelligence systems, KPI platforms, and custom analytics applications.',
+    link: '/services/data-analytics',
+  },
+  {
+    icon: Workflow,
+    title: 'AI Automation',
+    description:
+      'Automate repetitive business processes using AI, workflow orchestration, system integrations, and controlled human approval.',
+    link: '/services/ai-automation',
   },
 ];
 
@@ -57,12 +65,12 @@ export default function Services() {
   return (
     <section id="services" className="py-20 sm:py-32">
       <div className="container mx-auto px-4">
-        <div className="text-center">
+        <div className="text-center max-w-3xl mx-auto">
           <h2 className="font-headline text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Our Expertise
+            Core AI &amp; Software Engineering Services
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            We transform your raw data into intelligent, actionable solutions.
+            Production-ready technology solutions tailored for startups, growth-stage businesses, enterprise teams, and research organizations.
           </p>
         </div>
         <div className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
@@ -83,13 +91,13 @@ export default function Services() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="flex-grow text-center">
-                  <p className="text-base text-muted-foreground">
+                  <p className="text-sm leading-relaxed text-muted-foreground">
                     {service.description}
                   </p>
                 </CardContent>
                 <CardFooter>
                   <Button asChild className="w-full" variant="outline">
-                    <Link href={service.link}>Learn More</Link>
+                    <Link href={service.link}>Explore Service</Link>
                   </Button>
                 </CardFooter>
               </Card>

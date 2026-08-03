@@ -1,32 +1,31 @@
 import {
-  ArrowRight,
-  Sigma,
-  UploadCloud,
-  Zap,
+  FileText,
+  Cpu,
+  Layers,
+  ShieldCheck,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
-import { LogoIcon } from '../icons/logo-icon';
 
 const steps = [
   {
-    icon: <UploadCloud className="h-8 w-8" />,
-    name: 'Upload Data',
-    description: 'Securely provide your raw data source.',
+    icon: <FileText className="h-8 w-8" />,
+    name: 'Discovery & Feasibility',
+    description: 'Analyze requirements, evaluate data readiness, and design solution architecture.',
   },
   {
-    icon: <LogoIcon className="h-8 w-8" />,
-    name: 'Analyze',
-    description: 'We clean, explore, and visualize your data.',
+    icon: <Cpu className="h-8 w-8" />,
+    name: 'Data & AI Development',
+    description: 'Build pipelines, train models, develop agents, and create application logic.',
   },
   {
-    icon: <Sigma className="h-8 w-8" />,
-    name: 'Predict',
-    description: 'Build and train custom machine learning models.',
+    icon: <Layers className="h-8 w-8" />,
+    name: 'Integration & Testing',
+    description: 'Rigorous integration, validation, security checks, and user acceptance testing.',
   },
   {
-    icon: <Zap className="h-8 w-8" />,
-    name: 'Automate with AI',
-    description: 'Deploy intelligent tools and agents.',
+    icon: <ShieldCheck className="h-8 w-8" />,
+    name: 'Production Deployment',
+    description: 'Deploy to cloud infrastructure with real-time monitoring and ongoing optimization.',
   },
 ];
 
@@ -35,12 +34,12 @@ export default function HowItWorks() {
     <section id="process" className="bg-secondary/50 py-20 sm:py-32">
       <div className="container mx-auto px-4">
         <div className="text-center">
-          <Badge variant="outline">Our Process</Badge>
+          <Badge variant="outline">Our Delivery Process</Badge>
           <h2 className="mt-4 font-headline text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            A Simple Path to Intelligence
+            Structured Engineering Approach
           </h2>
           <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
-            We follow a proven, streamlined process to deliver results fast.
+            From initial strategy to secure deployment, we deliver robust AI systems with transparent milestones.
           </p>
         </div>
 

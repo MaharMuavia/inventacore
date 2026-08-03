@@ -11,17 +11,17 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'AI & Data Science Team | InventaCore',
+    absolute: 'AI & Data Engineering Team | InventaCore AI',
   },
   description:
-    'Meet the dedicated team of AI engineers, data scientists, and technology professionals behind InventaCore.',
+    'Meet the dedicated team of AI engineers, data scientists, and technology professionals behind InventaCore AI.',
   alternates: {
     canonical: `${siteConfig.url}/team`,
   },
   openGraph: {
-    title: 'AI & Data Science Team | InventaCore',
+    title: 'AI & Data Engineering Team | InventaCore AI',
     description:
-      'Meet the dedicated team of AI engineers, data scientists, and technology professionals behind InventaCore.',
+      'Meet the dedicated team of AI engineers, data scientists, and technology professionals behind InventaCore AI.',
     url: `${siteConfig.url}/team`,
     siteName: siteConfig.name,
     type: 'website',
@@ -30,28 +30,28 @@ export const metadata: Metadata = {
         url: siteConfig.ogImage,
         width: 1200,
         height: 630,
-        alt: 'InventaCore Team',
+        alt: 'InventaCore AI Team',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'AI & Data Science Team | InventaCore',
+    title: 'AI & Data Engineering Team | InventaCore AI',
     description:
-      'Meet the dedicated team of AI engineers, data scientists, and technology professionals behind InventaCore.',
+      'Meet the dedicated team of AI engineers, data scientists, and technology professionals behind InventaCore AI.',
   },
 };
 
 const founder = {
   name: 'Muhammad Muavia',
-  title: 'Founder & Lead Data Scientist',
-  bio: "Muhammad Muavia is the Founder of InventaCore and leads the company's AI and Data Science initiatives. With expertise in Machine Learning, Data Analysis, and LLM-based systems, he focuses on building practical, scalable, and research-driven AI solutions for students, startups, and businesses.",
+  title: 'Founder & Lead AI Engineer',
+  bio: "Muhammad Muavia is the Founder of InventaCore AI and leads the company's AI architecture and software engineering initiatives. With expertise in Machine Learning, Data Systems, and LLM-based applications, he focuses on building scalable, production-ready AI solutions for startups, enterprises, and international clients.",
   skills: [
-    'Data Science',
+    'AI Architecture',
     'Machine Learning',
-    'AI / LLM Systems',
-    'Python',
-    'System Architecture',
+    'LLM & RAG Systems',
+    'Python & TypeScript',
+    'System Design',
   ],
   image: PlaceHolderImages.find(i => i.id === 'team-muhammad-muavia'),
   linkedin: 'https://www.linkedin.com/in/maharmuavia',

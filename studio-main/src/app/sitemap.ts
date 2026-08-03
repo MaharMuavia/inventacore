@@ -15,42 +15,54 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
 
-    // ── Services Hub ────────────────────────────────────────────
+    // ── Services Hub & B2B Solutions ─────────────────────────────
     {
       url: `${baseUrl}/services`,
       lastModified: now,
-      changeFrequency: 'monthly',
+      changeFrequency: 'weekly',
       priority: 0.95,
     },
     {
-      url: `${baseUrl}/services/data-analysis`,
+      url: `${baseUrl}/services/ai-agent-development`,
       lastModified: now,
-      changeFrequency: 'monthly',
+      changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/services/machine-learning`,
+      url: `${baseUrl}/services/generative-ai-development`,
       lastModified: now,
-      changeFrequency: 'monthly',
+      changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/services/ai-llm-tools`,
+      url: `${baseUrl}/services/machine-learning-development`,
       lastModified: now,
-      changeFrequency: 'monthly',
+      changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/services/website-development`,
+      url: `${baseUrl}/services/data-engineering`,
       lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.8,
+      changeFrequency: 'weekly',
+      priority: 0.9,
     },
     {
-      url: `${baseUrl}/services/inventory-sales-system`,
+      url: `${baseUrl}/services/data-analytics`,
       lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.8,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/services/ai-automation`,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/services/custom-software-development`,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.9,
     },
 
     // ── Blog ────────────────────────────────────────────────────

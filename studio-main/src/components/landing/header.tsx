@@ -16,8 +16,9 @@ const navLinks = [
   { href: '/', label: 'Home' },
   { href: '/services', label: 'Services' },
   { href: '/process', label: 'Process' },
-  { href: '/portfolio', label: 'Work' },
-  { href: '/blog', label: 'Blog' },
+  { href: '/portfolio', label: 'Case Studies' },
+  { href: '/about', label: 'About' },
+  { href: '/blog', label: 'Insights' },
   { href: '/team', label: 'Team' },
   { href: '/faq', label: 'FAQ' },
   { href: '/contact', label: 'Contact' },
@@ -127,7 +128,7 @@ export default function Header() {
         <div className="flex flex-1 items-center justify-end space-x-2">
           <ThemeToggle />
           <Button asChild className="hidden sm:inline-flex">
-            <Link href="/free-consultation">Get Free Consultation</Link>
+            <Link href="/free-consultation">Book an AI Consultation</Link>
           </Button>
         </div>
       </div>

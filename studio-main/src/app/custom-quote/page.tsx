@@ -91,12 +91,13 @@ export default function CustomQuotePage() {
                   'name',
                   'email',
                   'company',
+                  'role',
                   'projectType',
                   'budget',
                   'message',
                 ]}
-                buttonText="Submit Quote Request"
-                successMessage="Your quote request has been submitted!"
+                buttonText="Submit Technical Quote Request"
+                successMessage="Thank you! Your quote request has been submitted. Our engineering lead will review your specifications and provide a preliminary scoping estimate."
               />
             </CardContent>
           </Card>

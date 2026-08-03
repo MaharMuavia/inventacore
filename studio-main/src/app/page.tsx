@@ -11,26 +11,26 @@ import { siteConfig } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Custom AI & Machine Learning Development Services | InventaCore',
+    absolute: 'Custom AI Development Company | AI Agents & Machine Learning | InventaCore AI',
   },
   description:
-    'InventaCore builds custom AI solutions, machine learning models, and LLM-powered tools for startups and businesses. Data science consulting with free consultation.',
+    'InventaCore AI builds custom AI agents, LLM applications, machine learning systems, data platforms, and intelligent automation for startups and businesses worldwide.',
   alternates: {
     canonical: siteConfig.url,
   },
   openGraph: {
-    title: 'Custom AI & Machine Learning Development Services | InventaCore',
+    title: 'Custom AI Development Company | AI Agents & Machine Learning | InventaCore AI',
     description:
-      'InventaCore builds custom AI solutions, machine learning models, and LLM-powered tools for startups and businesses. Data science consulting with free consultation.',
+      'InventaCore AI builds custom AI agents, LLM applications, machine learning systems, data platforms, and intelligent automation for startups and businesses worldwide.',
     url: siteConfig.url,
     siteName: siteConfig.name,
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Custom AI & Machine Learning Development Services | InventaCore',
+    title: 'Custom AI Development Company | AI Agents & Machine Learning | InventaCore AI',
     description:
-      'InventaCore builds custom AI solutions, machine learning models, and LLM-powered tools for startups and businesses. Data science consulting with free consultation.',
+      'InventaCore AI builds custom AI agents, LLM applications, machine learning systems, data platforms, and intelligent automation for startups and businesses worldwide.',
   },
 };
 
@@ -48,6 +48,26 @@ export default function Home() {
     },
   };
 
+  const organizationSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    name: siteConfig.name,
+    legalName: siteConfig.legalName,
+    url: siteConfig.url,
+    logo: siteConfig.logo,
+    email: siteConfig.contact.email,
+    telephone: siteConfig.contact.phone,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: siteConfig.location.city,
+      addressCountry: siteConfig.location.country,
+    },
+    sameAs: [
+      siteConfig.social.linkedin,
+      siteConfig.social.github,
+    ],
+  };
+
   return (
     <>
       <SchemaMarkup
@@ -55,6 +75,10 @@ export default function Home() {
           {
             id: 'website-schema',
             schema: websiteSchema,
+          },
+          {
+            id: 'organization-schema',
+            schema: organizationSchema,
           },
         ]}
       />

@@ -7,6 +7,32 @@ const nextConfig: NextConfig = {
   trailingSlash: false,
   async redirects() {
     return [
+      // Legacy Service Route Redirects
+      {
+        source: '/services/ai-llm-tools',
+        destination: '/services/generative-ai-development',
+        permanent: true,
+      },
+      {
+        source: '/services/machine-learning',
+        destination: '/services/machine-learning-development',
+        permanent: true,
+      },
+      {
+        source: '/services/data-analysis',
+        destination: '/services/data-analytics',
+        permanent: true,
+      },
+      {
+        source: '/services/inventory-sales-system',
+        destination: '/services/custom-software-development',
+        permanent: true,
+      },
+      {
+        source: '/services/website-development',
+        destination: '/services/custom-software-development',
+        permanent: true,
+      },
       // Collapse www to the apex domain for all protocols.
       {
         source: '/:path*',

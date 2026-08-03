@@ -15,17 +15,17 @@ import { siteConfig } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'AI Development Pricing & Plans — From $2,000 | InventaCore',
+    absolute: 'Commercial AI Engineering Engagement Models | InventaCore AI',
   },
   description:
-    'Transparent AI development pricing: AI MVP from $2K, custom ML models from $5K, enterprise AI from $25K. Free consultation included with every project.',
+    'Transparent B2B AI development engagement models: Discovery & Strategy, Prototype/POC, MVP Development, Production AI Systems, and Engineering Partnerships.',
   alternates: {
     canonical: `${siteConfig.url}/pricing`,
   },
   openGraph: {
-    title: 'AI Development Pricing & Plans — From $2,000 | InventaCore',
+    title: 'Commercial AI Engineering Engagement Models | InventaCore AI',
     description:
-      'Transparent AI development pricing: AI MVP from $2K, custom ML models from $5K, enterprise AI from $25K. Free consultation included with every project.',
+      'Transparent B2B AI development engagement models: Discovery & Strategy, Prototype/POC, MVP Development, Production AI Systems, and Engineering Partnerships.',
     url: `${siteConfig.url}/pricing`,
     siteName: siteConfig.name,
     type: 'website',
@@ -34,84 +34,116 @@ export const metadata: Metadata = {
         url: siteConfig.ogImage,
         width: 1200,
         height: 630,
-        alt: 'InventaCore Pricing',
+        alt: 'InventaCore AI Pricing & Engagement Models',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'AI Development Pricing & Plans — From $2,000 | InventaCore',
+    title: 'Commercial AI Engineering Engagement Models | InventaCore AI',
     description:
-      'Transparent AI development pricing: AI MVP from $2K, custom ML models from $5K, enterprise AI from $25K. Free consultation included with every project.',
+      'Transparent B2B AI development engagement models: Discovery & Strategy, Prototype/POC, MVP Development, Production AI Systems, and Engineering Partnerships.',
   },
 };
 
 const tiers = [
   {
-    name: 'AI MVP / Starter',
-    priceRange: '$2,000 – $10,000',
-    for: 'For students, individuals & early-stage startups',
+    name: 'Discovery & AI Strategy',
+    priceRange: 'Fixed-Scope Consulting',
+    for: 'For technical feasibility, data readiness audits & solution architecture',
     includes: [
-      'Data analysis & exploratory insights (EDA)',
-      'Report generation & visualization',
-      'Basic static or portfolio website',
-      'Simple ML model (e.g. churn, classification)',
-      'Email support & documentation',
+      'Data readiness & security assessment',
+      'System & API architecture design',
+      'Model selection & benchmark report',
+      'Implementation roadmap & cost estimate',
+      'Executive debriefing session',
     ],
-    idealFor: ['Academic projects', 'Proof of concept', 'MVP validation'],
+    idealFor: ['Architecture planning', 'AI feasibility studies', 'Vendor selection'],
     popular: false,
+    ctaText: 'Request Discovery Consultation',
+    ctaLink: '/free-consultation',
   },
   {
-    name: 'Custom ML / Professional',
-    priceRange: '$5,000 – $25,000',
-    for: 'For startups & researchers building production AI',
+    name: 'Prototype / Proof of Concept',
+    priceRange: 'Custom Estimate',
+    for: 'For startups & product teams validating AI capabilities',
     includes: [
-      'Everything in Starter',
-      'Custom machine learning model development',
-      'Business website + interactive dashboard',
-      'API development & deployment',
-      'Priority support & weekly updates',
+      'Functional AI agent or LLM prototype',
+      'Vector search & document ingestion (RAG)',
+      'Basic UI dashboard or API endpoint',
+      'Accuracy & latency benchmarking',
+      'Technical handover documentation',
     ],
-    idealFor: ['Predictive systems', 'SaaS AI features', 'Business automation'],
+    idealFor: ['Investor demos', 'UseCase validation', 'Internal pilot testing'],
     popular: true,
+    ctaText: 'Discuss a Prototype',
+    ctaLink: '/custom-quote',
   },
   {
-    name: 'Enterprise AI',
-    priceRange: '$25,000+',
-    for: 'For businesses needing scalable, production-grade AI',
+    name: 'MVP Development',
+    priceRange: 'Custom Scope',
+    for: 'For early-stage startups & commercial AI applications',
     includes: [
-      'Everything in Professional',
-      'Custom LLM / AI agent development',
-      'AI-powered automation & inventory systems',
-      'Full-stack integration & cloud deployment',
-      'Dedicated project manager & consultation',
+      'Full-stack Next.js web application',
+      'Custom LLM / ML integration & prompt engineering',
+      'Database, auth & role-based access setup',
+      'Cloud hosting configuration & CI/CD',
+      'Post-launch warranty & maintenance support',
     ],
-    idealFor: [
-      'Production AI pipelines',
-      'Enterprise analytics platforms',
-      'Custom multi-system integrations',
-    ],
+    idealFor: ['SaaS product launch', 'Automated business tools', 'AI agent MVP'],
     popular: false,
+    ctaText: 'Plan an MVP',
+    ctaLink: '/custom-quote',
+  },
+  {
+    name: 'Production AI System',
+    priceRange: 'Enterprise Scope',
+    for: 'For growth businesses & enterprise systems needing high reliability',
+    includes: [
+      'Scalable multi-agent & data pipelines',
+      'Private cloud / VPC infrastructure',
+      'Automated MLOps monitoring & drift alerts',
+      'Human-in-the-loop audit controls',
+      'SLA-backed technical support & maintenance',
+    ],
+    idealFor: ['Production AI pipelines', 'Enterprise analytics', 'Multi-system automation'],
+    popular: false,
+    ctaText: 'Request Technical Estimate',
+    ctaLink: '/custom-quote',
+  },
+  {
+    name: 'Dedicated Engineering Partnership',
+    priceRange: 'Monthly Retainer',
+    for: 'For ongoing AI development, iteration, and dedicated engineering throughput',
+    includes: [
+      'Dedicated AI & full-stack software engineers',
+      'Sprint-based backlog delivery',
+      'Continuous model retraining & fine-tuning',
+      'Architecture iteration & new integrations',
+      'Direct Slack/Teams technical communication',
+    ],
+    idealFor: ['Long-term product scaling', 'Continuous AI feature rollouts', 'Dedicated dev capacity'],
+    popular: false,
+    ctaText: 'Discuss Partnership',
+    ctaLink: '/contact',
   },
 ];
 
 const processSteps = [
-  'Submit your project details',
-  'Free consultation with InventaCore',
-  'Technical feasibility analysis',
-  'Clear timeline & pricing proposal',
-  'Project execution begins',
+  'Submit technical requirements & goals',
+  'Technical consultation with InventaCore AI engineers',
+  'Architecture & feasibility evaluation',
+  'Clear scope of work & milestone contract',
+  'Agile sprint execution begins',
 ];
 
 const transparencyPoints = [
-    'No hidden charges — ever',
-    'Milestone-based payments',
-    '50% advance / 50% on delivery',
-    'NDA available before discussions',
-    'Full code & model ownership',
-    'Post-delivery support included',
-    '24-hour response guarantee',
-    'Free initial consultation',
+    'Fixed milestones & transparent invoicing',
+    '100% Code & IP ownership guaranteed',
+    'Mutual NDA before technical discussions',
+    'Secure cloud deployment in your environment',
+    'Comprehensive documentation & codebase handover',
+    'Dedicated engineering communication',
 ];
 
 const breadcrumbSchema = {
@@ -186,7 +218,7 @@ export default function PricingPage() {
       {/* Pricing Plans */}
       <section className="py-16">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {tiers.map(tier => (
               <Card
                 key={tier.name}
@@ -198,7 +230,7 @@ export default function PricingPage() {
               >
                 <CardHeader>
                   <div className="flex justify-between items-center">
-                    <CardTitle className="font-headline text-2xl">
+                    <CardTitle className="font-headline text-xl font-bold">
                       {tier.name}
                     </CardTitle>
                     {tier.popular && (
@@ -208,28 +240,28 @@ export default function PricingPage() {
                     )}
                   </div>
                   <div className="mt-3 mb-1">
-                    <span className="text-3xl font-bold text-primary">{tier.priceRange}</span>
+                    <span className="text-xl font-bold text-primary">{tier.priceRange}</span>
                   </div>
-                  <CardDescription>{tier.for}</CardDescription>
+                  <CardDescription className="text-xs leading-relaxed">{tier.for}</CardDescription>
                 </CardHeader>
                 <CardContent className="flex-grow space-y-6">
                   <div>
-                    <h4 className="font-semibold mb-2">Includes:</h4>
-                    <ul className="space-y-2">
+                    <h4 className="font-semibold text-xs uppercase tracking-wider text-muted-foreground mb-3">Includes:</h4>
+                    <ul className="space-y-2 text-sm">
                       {tier.includes.map(feature => (
                         <li key={feature} className="flex items-start">
-                          <Check className="mr-2 h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
+                          <Check className="mr-2 h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
                           <span>{feature}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
                   <div>
-                    <h4 className="font-semibold mb-2">Ideal For:</h4>
-                    <ul className="space-y-2">
+                    <h4 className="font-semibold text-xs uppercase tracking-wider text-muted-foreground mb-3">Ideal For:</h4>
+                    <ul className="space-y-2 text-sm">
                       {tier.idealFor.map(item => (
                         <li key={item} className="flex items-start">
-                          <ChevronRight className="mr-2 h-5 w-5 text-muted-foreground flex-shrink-0 mt-0.5" />
+                          <ChevronRight className="mr-2 h-4 w-4 text-muted-foreground flex-shrink-0 mt-0.5" />
                            <span className="text-muted-foreground">{item}</span>
                         </li>
                       ))}
@@ -237,9 +269,9 @@ export default function PricingPage() {
                   </div>
                 </CardContent>
                 <CardFooter>
-                  <Button asChild className="w-full" size="lg">
-                    <Link href="/custom-quote">
-                      Request a Custom Quote
+                  <Button asChild className="w-full" size="lg" variant={tier.popular ? 'default' : 'outline'}>
+                    <Link href={tier.ctaLink}>
+                      {tier.ctaText}
                     </Link>
                   </Button>
                 </CardFooter>

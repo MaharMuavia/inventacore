@@ -12,32 +12,33 @@ import Link from 'next/link';
 
 const tiers = [
   {
-    name: 'Starter',
-    description: 'For students and individuals starting with data.',
+    name: 'Discovery & AI Strategy',
+    description: 'For business analysis, feasibility studies, and architecture planning.',
     features: [
-      'Basic Data Analysis',
-      'Report Generation',
-      'Email Support',
+      'Technical feasibility assessment',
+      'Data readiness audit',
+      'AI architecture roadmap',
+      'Fixed-scope consulting report',
     ],
   },
   {
-    name: 'Professional',
-    description: 'For startups and researchers needing advanced models.',
+    name: 'MVP & Prototype Development',
+    description: 'For startups & product teams validating AI capabilities.',
     features: [
-      'Everything in Starter',
-      'ML Model Development',
-      'Dashboard Creation',
-      'Priority Support',
+      'Functional prototype / proof of concept',
+      'Core LLM / ML integration',
+      'API & web dashboard framework',
+      'User feedback & iteration',
     ],
   },
   {
-    name: 'Enterprise',
-    description: 'For businesses requiring scalable AI solutions.',
+    name: 'Production AI System',
+    description: 'For organizations deploying secure, scalable AI into operations.',
     features: [
-      'Everything in Professional',
-      'Custom AI/LLM Tools',
-      'API Integration',
-      'Dedicated Support',
+      'Full-stack AI application & agent tools',
+      'Scalable cloud pipeline & database',
+      'Role-based access & security compliance',
+      'SLA-backed deployment & support',
     ],
   },
 ];
@@ -48,11 +49,10 @@ export default function PricingTeaser() {
       <div className="container mx-auto px-4">
         <div className="text-center">
           <h2 className="font-headline text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Flexible Plans for Every Need
+            Flexible Commercial Engagement Models
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            Choose the perfect plan to kickstart your data intelligence
-            journey.
+            Structured engagements tailored to your project stage, technical complexity, and timeline.
           </p>
         </div>
 
@@ -61,20 +61,20 @@ export default function PricingTeaser() {
             <Card
               key={tier.name}
               className={`flex flex-col ${
-                tier.name === 'Professional'
+                tier.name === 'MVP & Prototype Development'
                   ? 'border-primary shadow-2xl shadow-primary/10'
                   : ''
               }`}
             >
               <CardHeader className="flex-grow">
                 <CardTitle className="font-headline">{tier.name}</CardTitle>
-                <CardDescription>{tier.description}</CardDescription>
+                <CardDescription className="leading-relaxed mt-1">{tier.description}</CardDescription>
               </CardHeader>
               <CardContent className="flex-grow">
-                <ul className="space-y-3">
+                <ul className="space-y-3 text-sm">
                   {tier.features.map(feature => (
-                    <li key={feature} className="flex items-center">
-                      <Check className="mr-2 h-4 w-4 text-primary" />
+                    <li key={feature} className="flex items-start">
+                      <Check className="mr-2 h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
                       <span>{feature}</span>
                     </li>
                   ))}
@@ -85,10 +85,10 @@ export default function PricingTeaser() {
                   asChild
                   className="w-full"
                   variant={
-                    tier.name === 'Professional' ? 'default' : 'outline'
+                    tier.name === 'MVP & Prototype Development' ? 'default' : 'outline'
                   }
                 >
-                  <Link href="/custom-quote">Request a Custom Quote</Link>
+                  <Link href="/custom-quote">Request Estimate</Link>
                 </Button>
               </CardFooter>
             </Card>
@@ -96,7 +96,7 @@ export default function PricingTeaser() {
         </div>
          <div className="mt-12 text-center">
           <Button asChild variant="ghost">
-            <Link href="/pricing">View Pricing Details <ChevronRight className="ml-1 h-4 w-4" /></Link>
+            <Link href="/pricing">View Detailed Engagement Framework <ChevronRight className="ml-1 h-4 w-4" /></Link>
           </Button>
         </div>
       </div>
