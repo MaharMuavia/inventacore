@@ -16,25 +16,25 @@ const features = [
     icon: <Lock className="h-8 w-8" />,
     title: 'Security & Data Privacy',
     description:
-      'Architected with strict access controls, data isolation, and enterprise security practices.',
+      'Solutions can include role-based access controls, data isolation, monitoring, and security controls according to agreed project requirements.',
   },
   {
     icon: <Code2 className="h-8 w-8" />,
-    title: 'Full Code & Model Ownership',
+    title: 'Clear Deliverable Ownership',
     description:
-      'You maintain 100% IP ownership of code, model artifacts, datasets, and infrastructure setup.',
+      'Custom deliverables are transferred or licensed according to the signed agreement, while third-party and pre-existing components remain subject to their respective terms.',
   },
   {
     icon: <Activity className="h-8 w-8" />,
     title: 'Production Monitoring',
     description:
-      'Continuous performance tracking, latency benchmarking, and automated model drift alerts.',
+      'Monitoring, latency evaluation, and model-performance tracking options are available where required by the project.',
   },
   {
     icon: <Layers className="h-8 w-8" />,
     title: 'Scalable Architecture',
     description:
-      'Cloud-native systems designed for reliability, concurrency, and enterprise growth.',
+      'Architectures can be designed for scalable cloud deployment based on expected usage, availability, and operational requirements.',
   },
   {
     icon: <CheckCircle2 className="h-8 w-8" />,

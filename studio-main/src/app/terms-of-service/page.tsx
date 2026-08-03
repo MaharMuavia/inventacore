@@ -4,26 +4,26 @@ import { siteConfig } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Terms of Service | InventaCore',
+    absolute: 'Terms of Service | InventaCore AI',
   },
   description:
-    'Terms of Service for InventaCore website usage, project inquiries, and service engagement.',
+    'Terms of Service for InventaCore AI website usage, project inquiries, and service engagement.',
   alternates: {
     canonical: `${siteConfig.url}/terms-of-service`,
   },
   openGraph: {
-    title: 'Terms of Service | InventaCore',
+    title: 'Terms of Service | InventaCore AI',
     description:
-      'Terms of Service for InventaCore website usage, project inquiries, and service engagement.',
+      'Terms of Service for InventaCore AI website usage, project inquiries, and service engagement.',
     url: `${siteConfig.url}/terms-of-service`,
     siteName: siteConfig.name,
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Terms of Service | InventaCore',
+    title: 'Terms of Service | InventaCore AI',
     description:
-      'Terms of Service for InventaCore website usage, project inquiries, and service engagement.',
+      'Terms of Service for InventaCore AI website usage, project inquiries, and service engagement.',
   },
 };
 
@@ -40,13 +40,13 @@ export default function TermsOfServicePage() {
 
         <div className="prose prose-neutral mt-8 max-w-none dark:prose-invert">
           <p>
-            These Terms of Service govern your use of InventaCore&apos;s website
+            These Terms of Service govern your use of InventaCore AI&apos;s website
             and inquiry forms. By using this site, you agree to these terms.
           </p>
 
           <h2>1. Services</h2>
           <p>
-            InventaCore provides AI, machine learning, data analysis, and web
+            InventaCore AI provides AI, machine learning, data analysis, and web
             development services. Final project scope, pricing, and delivery
             are defined in separate written agreements.
           </p>
@@ -62,14 +62,13 @@ export default function TermsOfServicePage() {
           <h2>3. User Content and Data</h2>
           <p>
             You retain ownership of your submitted materials. You grant
-            InventaCore permission to process shared data solely to evaluate or
+            InventaCore AI permission to process shared data solely to evaluate or
             deliver requested services.
           </p>
 
-          <h2>4. Intellectual Property</h2>
+          <h2>4. Intellectual Property &amp; Deliverables</h2>
           <p>
-            All website content, branding, and materials are owned by
-            InventaCore unless otherwise stated. Reuse requires permission.
+            Ownership of custom project deliverables is defined in individual signed agreements. Third-party libraries, foundation models, external APIs, open-source packages, cloud services, and pre-existing company components remain subject to their respective licenses and terms.
           </p>
 
           <h2>5. No Warranty</h2>

@@ -13,7 +13,7 @@ import {
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { TechTag } from '@/components/shared/tech-tag';
-import { allProjects } from '@/lib/portfolio-data';
+import { allProjects, ProjectItem, getResultHeading } from '@/lib/portfolio-data';
 
 const categories = [
   'All',
@@ -105,7 +105,7 @@ export default function PortfolioClientPage() {
                     <p className="text-muted-foreground text-sm mt-1">{project.solution}</p>
                   </div>
                   <div>
-                    <h4 className="font-semibold text-xs uppercase tracking-wider text-muted-foreground">Outcome &amp; Impact</h4>
+                    <h4 className="font-semibold text-xs uppercase tracking-wider text-muted-foreground">{getResultHeading(project.truthfulCategory)}</h4>
                     <p className="text-muted-foreground text-sm mt-1">{project.outcome}</p>
                   </div>
                 </CardContent>

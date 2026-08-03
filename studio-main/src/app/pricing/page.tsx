@@ -15,17 +15,17 @@ import { siteConfig } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'AI Development Engagement Models | InventaCore AI',
+    absolute: 'AI Development Pricing & Engagement Models | InventaCore AI',
   },
   description:
-    'Flexible engagement models for AI and software engineering projects: Discovery & Strategy, Prototype/POC, MVP Development, Production AI Systems, and Dedicated Partnerships.',
+    'Explore flexible engagement models for AI discovery, prototypes, MVP development, production systems, and ongoing engineering support.',
   alternates: {
     canonical: `${siteConfig.url}/pricing`,
   },
   openGraph: {
-    title: 'AI Development Engagement Models | InventaCore AI',
+    title: 'AI Development Pricing & Engagement Models | InventaCore AI',
     description:
-      'Flexible engagement models for AI and software engineering projects: Discovery & Strategy, Prototype/POC, MVP Development, Production AI Systems, and Dedicated Partnerships.',
+      'Explore flexible engagement models for AI discovery, prototypes, MVP development, production systems, and ongoing engineering support.',
     url: `${siteConfig.url}/pricing`,
     siteName: siteConfig.name,
     type: 'website',
@@ -40,9 +40,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'AI Development Engagement Models | InventaCore AI',
+    title: 'AI Development Pricing & Engagement Models | InventaCore AI',
     description:
-      'Flexible engagement models for AI and software engineering projects: Discovery & Strategy, Prototype/POC, MVP Development, Production AI Systems, and Dedicated Partnerships.',
+      'Explore flexible engagement models for AI discovery, prototypes, MVP development, production systems, and ongoing engineering support.',
   },
 };
 
@@ -75,7 +75,7 @@ const engagementModels = [
     name: 'Prototype or Proof of Concept',
     pricingLabel: 'Custom Estimate',
     suitableFor: [
-      'Validating an AI use case',
+      'Use-case validation',
       'Testing models',
       'Testing available data',
       'Evaluating integrations',
@@ -228,10 +228,10 @@ export default function PricingPage() {
       <section className="w-full py-20 md:py-32 bg-secondary/30">
         <div className="container mx-auto px-4 text-center">
           <h1 className="font-headline text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl">
-            Flexible Engagement Models for AI and Software Projects
+            AI Development Engagement Models
           </h1>
           <p className="mt-6 max-w-3xl mx-auto text-lg leading-8 text-muted-foreground md:text-xl">
-            Every AI project has different requirements, risks, data constraints, and integration needs. We provide clear engagement options after understanding the business problem and technical scope.
+            Clear engagement models and custom estimates based on project scope, technical complexity, data requirements, integrations, and delivery needs.
           </p>
         </div>
       </section>

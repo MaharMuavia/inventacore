@@ -11,26 +11,26 @@ import { siteConfig } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Custom AI Development Company | AI Agents & Machine Learning | InventaCore AI',
+    absolute: 'Custom AI Development Company | InventaCore AI',
   },
   description:
-    'InventaCore AI builds custom AI agents, LLM applications, machine learning systems, data platforms, and intelligent automation for startups and businesses worldwide.',
+    'InventaCore AI builds custom AI agents, LLM applications, machine learning systems, data platforms, and intelligent automation for startups and organizations.',
   alternates: {
     canonical: siteConfig.url,
   },
   openGraph: {
-    title: 'Custom AI Development Company | AI Agents & Machine Learning | InventaCore AI',
+    title: 'Custom AI Development Company | InventaCore AI',
     description:
-      'InventaCore AI builds custom AI agents, LLM applications, machine learning systems, data platforms, and intelligent automation for startups and businesses worldwide.',
+      'InventaCore AI builds custom AI agents, LLM applications, machine learning systems, data platforms, and intelligent automation for startups and organizations.',
     url: siteConfig.url,
     siteName: siteConfig.name,
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Custom AI Development Company | AI Agents & Machine Learning | InventaCore AI',
+    title: 'Custom AI Development Company | InventaCore AI',
     description:
-      'InventaCore AI builds custom AI agents, LLM applications, machine learning systems, data platforms, and intelligent automation for startups and businesses worldwide.',
+      'InventaCore AI builds custom AI agents, LLM applications, machine learning systems, data platforms, and intelligent automation for startups and organizations.',
   },
 };
 

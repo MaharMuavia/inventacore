@@ -10,7 +10,7 @@ import { SchemaMarkup } from '@/components/SchemaMarkup';
 import { siteConfig } from '@/lib/site';
 import Breadcrumb from '@/components/Breadcrumb';
 import { LeadForm } from '@/components/shared/lead-form';
-import { allProjects } from '@/lib/portfolio-data';
+import { allProjects, getResultHeading } from '@/lib/portfolio-data';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -150,7 +150,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
               </div>
 
               <div>
-                <h2 className="font-headline text-2xl font-bold">Results &amp; Impact</h2>
+                <h2 className="font-headline text-2xl font-bold">{getResultHeading(project.truthfulCategory)}</h2>
                 <p className="mt-4 text-muted-foreground leading-relaxed">
                   {project.outcome}
                 </p>

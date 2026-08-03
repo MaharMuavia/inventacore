@@ -4,26 +4,26 @@ import { siteConfig } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Privacy Policy | InventaCore',
+    absolute: 'Privacy Policy | InventaCore AI',
   },
   description:
-    'Privacy Policy for InventaCore covering data collection, processing, storage, and user rights.',
+    'Privacy Policy for InventaCore AI covering data collection, processing, storage, and user rights.',
   alternates: {
     canonical: `${siteConfig.url}/privacy-policy`,
   },
   openGraph: {
-    title: 'Privacy Policy | InventaCore',
+    title: 'Privacy Policy | InventaCore AI',
     description:
-      'Privacy Policy for InventaCore covering data collection, processing, storage, and user rights.',
+      'Privacy Policy for InventaCore AI covering data collection, processing, storage, and user rights.',
     url: `${siteConfig.url}/privacy-policy`,
     siteName: siteConfig.name,
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Privacy Policy | InventaCore',
+    title: 'Privacy Policy | InventaCore AI',
     description:
-      'Privacy Policy for InventaCore covering data collection, processing, storage, and user rights.',
+      'Privacy Policy for InventaCore AI covering data collection, processing, storage, and user rights.',
   },
 };
 
@@ -40,7 +40,7 @@ export default function PrivacyPolicyPage() {
 
         <div className="prose prose-neutral mt-8 max-w-none dark:prose-invert">
           <p>
-            This Privacy Policy explains how InventaCore collects, uses, and
+            This Privacy Policy explains how InventaCore AI collects, uses, and
             protects personal information when you use our website and submit
             project inquiries.
           </p>

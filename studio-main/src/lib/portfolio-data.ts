@@ -34,6 +34,27 @@ export interface ProjectItem {
   };
 }
 
+export function getResultHeading(truthfulCategory: string): string {
+  switch (truthfulCategory) {
+    case 'Verified Client Project':
+      return 'Verified Result';
+    case 'Anonymized Client Engagement':
+      return 'Implementation Result';
+    case 'Internal Prototype':
+      return 'Prototype Evaluation';
+    case 'Research Prototype':
+      return 'Research Evaluation';
+    case 'Internal Product':
+      return 'Current Capability';
+    case 'Demonstration Project':
+      return 'Technical Demonstration';
+    case 'Conceptual Case Study':
+      return 'Proposed Outcome';
+    default:
+      return 'Implementation Result';
+  }
+}
+
 export const allProjects: ProjectItem[] = [
   {
     slug: 'sales-analytics-platform',
@@ -47,7 +68,7 @@ export const allProjects: ProjectItem[] = [
       'Cleaned transactional data, modeled dimensional SQL schemas, built interactive dashboards, and automated weekly executive summaries.',
     tools: ['Python', 'Pandas', 'Power BI', 'PostgreSQL', 'FastAPI'],
     outcome:
-      'Delivered unified 360° visibility over revenue drivers, improving marketing spend efficiency across sales regions.',
+      'Provided centralized visibility into regional sales and marketing performance.',
     serviceLink: '/services/data-analytics',
     image: PlaceHolderImages.find(i => i.id === 'portfolio-dashboard'),
   },
@@ -63,7 +84,7 @@ export const allProjects: ProjectItem[] = [
       'Engineered customer usage features, trained gradient boosting algorithms, and integrated automated risk scoring into the team workflow.',
     tools: ['Python', 'Scikit-learn', 'XGBoost', 'PostgreSQL', 'Docker'],
     outcome:
-      'Built a churn-risk analysis workflow that identifies high-risk customer segments and supports retention planning.',
+      'Designed a risk-scoring workflow suitable for CRM integration.',
     serviceLink: '/services/machine-learning-development',
     image: PlaceHolderImages.find(i => i.id === 'portfolio-churn'),
   },
@@ -79,7 +100,7 @@ export const allProjects: ProjectItem[] = [
       'Architected an LLM agent with code-execution tools to inspect CSV datasets, execute Pandas transformations, and generate visualizations from natural language prompts.',
     tools: ['OpenAI API', 'LangChain', 'Python', 'FastAPI', 'React'],
     outcome:
-      'Demonstrated natural language data query capability with automated Pandas code generation and interactive visualization.',
+      'Enabled users to query project data through a conversational analytics interface.',
     serviceLink: '/services/ai-agent-development',
     image: PlaceHolderImages.find(i => i.id === 'portfolio-ai-analyst'),
   },
@@ -95,7 +116,7 @@ export const allProjects: ProjectItem[] = [
       'Engineered an unsupervised Isolation Forest anomaly detection pipeline running on telemetry streams with automated alert thresholds.',
     tools: ['Scikit-learn', 'Kafka', 'Python', 'Grafana', 'Docker'],
     outcome:
-      'Evaluated unsupervised Isolation Forest algorithms on telemetry data to identify sensor drift and anomaly patterns.',
+      'Demonstrated anomaly-detection workflows on project telemetry data under prototype test conditions.',
     serviceLink: '/services/machine-learning-development',
     image: PlaceHolderImages.find(i => i.id === 'portfolio-anomaly'),
   },
@@ -127,7 +148,7 @@ export const allProjects: ProjectItem[] = [
       'Engineered a cloud management dashboard with real-time stock tracking, automatic reorder threshold alerts, and supplier management.',
     tools: ['Next.js', 'React', 'Supabase', 'Node.js', 'Recharts'],
     outcome:
-      'Developed an inventory-tracking workflow designed to improve stock visibility, reorder thresholds, and reconciliation.',
+      'Centralized inventory records and introduced automated stock, reorder, and audit workflows.',
     serviceLink: '/services/custom-software-development',
     image: PlaceHolderImages.find(i => i.id === 'portfolio-inventory'),
   },

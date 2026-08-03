@@ -20,29 +20,47 @@ test('About page contains professional B2B positioning and required sections', (
   assert.ok(!fileContent.includes('100% IP & Code Ownership'));
 });
 
-test('Pricing page contains 5 professional engagement models and no student packages', () => {
+test('Homepage contains Clear Deliverable Ownership and updated metadata', () => {
+  const pageContent = fs.readFileSync(
+    path.join(rootDir, 'src/app/page.tsx'),
+    'utf-8'
+  );
+  assert.ok(pageContent.includes('Custom AI Development Company | InventaCore AI'));
+  assert.ok(!pageContent.includes('AI Agents & Machine Learning'));
+
+  const whyChooseContent = fs.readFileSync(
+    path.join(rootDir, 'src/components/landing/why-choose-us.tsx'),
+    'utf-8'
+  );
+  assert.ok(whyChooseContent.includes('Clear Deliverable Ownership'));
+  assert.ok(!whyChooseContent.includes('Full Code & Model Ownership'));
+  assert.ok(!whyChooseContent.includes('You maintain 100% IP ownership'));
+});
+
+test('Pricing page contains updated title, H1, intro text, and no student packages', () => {
   const fileContent = fs.readFileSync(
     path.join(rootDir, 'src/app/pricing/page.tsx'),
     'utf-8'
   );
-  assert.ok(fileContent.includes('Flexible Engagement Models for AI and Software Projects'));
-  assert.ok(fileContent.includes('AI Discovery & Strategy'));
-  assert.ok(fileContent.includes('Prototype or Proof of Concept'));
-  assert.ok(fileContent.includes('MVP Development'));
-  assert.ok(fileContent.includes('Production AI System'));
-  assert.ok(fileContent.includes('Dedicated Engineering Partnership'));
+  assert.ok(fileContent.includes('AI Development Pricing & Engagement Models | InventaCore AI'));
+  assert.ok(fileContent.includes('AI Development Engagement Models'));
+  assert.ok(fileContent.includes('Clear engagement models and custom estimates'));
+  assert.ok(fileContent.includes('Use-case validation'));
   assert.ok(!fileContent.includes('Starter Plan'));
   assert.ok(!fileContent.includes('Students and Individuals'));
   assert.ok(!fileContent.includes('$2,000'));
 });
 
-test('Portfolio data items contain truthfulCategory, status, and no unsupported metrics', () => {
+test('Portfolio data items contain truthfulCategory, status, getResultHeading helper, and no unsupported metrics', () => {
   const fileContent = fs.readFileSync(
     path.join(rootDir, 'src/lib/portfolio-data.ts'),
     'utf-8'
   );
+  assert.ok(fileContent.includes('getResultHeading'));
   assert.ok(fileContent.includes('truthfulCategory'));
   assert.ok(fileContent.includes('status'));
+  assert.ok(fileContent.includes('Provided centralized visibility into regional sales and marketing performance.'));
+  assert.ok(fileContent.includes('Designed a risk-scoring workflow suitable for CRM integration.'));
   assert.ok(!fileContent.includes('reducing equipment downtime by 15%'));
   assert.ok(!fileContent.includes('Reduced monthly churn by 18%'));
   assert.ok(!fileContent.includes('Reduced stock discrepancies by 95%'));
@@ -109,7 +127,7 @@ test('Team page contains correct spelling and no Unsplash stock photos', () => {
   assert.ok(fileContent.includes('AI and Software Engineering Team | InventaCore AI'));
 });
 
-test('Legal copy is contractually safe across CTA and Engineering Standards components', () => {
+test('Legal copy is contractually safe across CTA, Engineering Standards, and Terms components', () => {
   const ctaContent = fs.readFileSync(
     path.join(rootDir, 'src/components/landing/cta.tsx'),
     'utf-8'
@@ -123,4 +141,11 @@ test('Legal copy is contractually safe across CTA and Engineering Standards comp
   );
   assert.ok(!portfolioClientContent.includes('Production Engineering Guarantee'));
   assert.ok(portfolioClientContent.includes('Our Engineering Standards'));
+
+  const termsContent = fs.readFileSync(
+    path.join(rootDir, 'src/app/terms-of-service/page.tsx'),
+    'utf-8'
+  );
+  assert.ok(termsContent.includes('Terms of Service | InventaCore AI'));
+  assert.ok(termsContent.includes('Intellectual Property &amp; Deliverables'));
 });
