@@ -180,3 +180,92 @@ test('Legal copy is contractually safe across CTA, Engineering Standards, and Te
   assert.ok(termsContent.includes('Terms of Service | InventaCore AI'));
   assert.ok(termsContent.includes('Intellectual Property &amp; Deliverables'));
 });
+
+test('All schema areaServed values use [PK, International] instead of Worldwide/Global', () => {
+  const files = [
+    'src/app/layout.tsx',
+    'src/app/about/page.tsx',
+    'src/app/free-consultation/page.tsx',
+    'src/app/services/page.tsx',
+    'src/app/services/ai-llm-tools/page.tsx',
+    'src/app/services/data-analysis/page.tsx',
+    'src/app/services/inventory-sales-system/page.tsx',
+    'src/app/services/machine-learning/page.tsx',
+    'src/app/services/website-development/page.tsx',
+  ];
+  for (const file of files) {
+    const content = fs.readFileSync(path.join(rootDir, file), 'utf-8');
+    assert.ok(
+      !content.includes("areaServed: 'Worldwide'") && !content.includes("areaServed: 'Global'"),
+      `${file} still uses Worldwide or Global in areaServed`
+    );
+    assert.ok(
+      content.includes("areaServed: ['PK', 'International']"),
+      `${file} missing areaServed: ['PK', 'International']`
+    );
+  }
+});
+
+test('Team page uses neutral titles (no Senior prefix) and factual bios', () => {
+  const fileContent = fs.readFileSync(
+    path.join(rootDir, 'src/app/team/page.tsx'),
+    'utf-8'
+  );
+  assert.ok(!fileContent.includes("role: 'Senior Data Scientist'"));
+  assert.ok(!fileContent.includes("role: 'AI Systems Engineer'"));
+  assert.ok(!fileContent.includes("role: 'Web App Developer'"));
+  assert.ok(!fileContent.includes("role: 'Full Stack & AI Solutions Developer'"));
+  assert.ok(!fileContent.includes("role: 'Web Developer'"));
+  assert.ok(fileContent.includes("role: 'Data Scientist'"));
+  assert.ok(fileContent.includes("role: 'AI Engineer'"));
+  assert.ok(fileContent.includes("role: 'Frontend Developer'"));
+  assert.ok(fileContent.includes("role: 'Full-Stack Developer'"));
+});
+
+test('Contact page uses neutral delivery claims without worldwide/global language', () => {
+  const fileContent = fs.readFileSync(
+    path.join(rootDir, 'src/app/contact/page.tsx'),
+    'utf-8'
+  );
+  assert.ok(!fileContent.includes('delivery worldwide'));
+  assert.ok(!fileContent.includes('Serving clients globally'));
+  assert.ok(fileContent.includes('Remote-first project delivery'));
+  assert.ok(fileContent.includes('Remote-first AI company based in Islamabad'));
+});
+
+test('Pricing page NDA text uses updated contractually safe wording', () => {
+  const fileContent = fs.readFileSync(
+    path.join(rootDir, 'src/app/pricing/page.tsx'),
+    'utf-8'
+  );
+  assert.ok(!fileContent.includes('Mutual NDAs available before technical discussions'));
+  assert.ok(fileContent.includes('Mutual NDAs are available when confidential technical, commercial, or data-related information needs to be shared.'));
+});
+
+test('Portfolio data getResultHeading handles Open-Source Project case', () => {
+  const fileContent = fs.readFileSync(
+    path.join(rootDir, 'src/lib/portfolio-data.ts'),
+    'utf-8'
+  );
+  assert.ok(fileContent.includes("case 'Open-Source Project'"));
+  assert.ok(fileContent.includes("return 'Implementation Result'"));
+});
+
+test('Sitemap includes portfolio detail routes', () => {
+  const fileContent = fs.readFileSync(
+    path.join(rootDir, 'src/app/sitemap.ts'),
+    'utf-8'
+  );
+  assert.ok(fileContent.includes('allProjects'));
+  assert.ok(fileContent.includes('portfolio/${project.slug}'));
+});
+
+test('Hero uses neutral language without worldwide or production-ready claims', () => {
+  const fileContent = fs.readFileSync(
+    path.join(rootDir, 'src/components/landing/hero.tsx'),
+    'utf-8'
+  );
+  assert.ok(!fileContent.includes('for organizations worldwide'));
+  assert.ok(!fileContent.includes('production-ready'));
+  assert.ok(fileContent.includes('for startups and organizations'));
+});

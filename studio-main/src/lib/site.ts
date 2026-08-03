@@ -6,7 +6,7 @@ export const siteConfig = {
   ogImage: 'https://inventacore.org/og-image.png',
   logo: 'https://inventacore.org/logo.png',
   description:
-    'InventaCore AI designs and builds custom AI agents, LLM applications, machine learning systems, data platforms, and intelligent business automation for startups and organizations worldwide.',
+    'InventaCore AI builds custom AI agents, LLM applications, machine learning systems, data platforms, automation, and custom software for startups and organizations.',
   contact: {
     email: 'contact@inventacore.org',
     phone: '+92-326-689-0766',

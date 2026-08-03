@@ -57,7 +57,7 @@ export default function Hero() {
             Custom AI Development for Startups and Businesses
           </h1>
           <p className="mt-6 text-balance text-base leading-relaxed text-muted-foreground sm:text-lg md:text-xl max-w-3xl mx-auto">
-            {siteConfig.name} designs and builds production-ready AI agents, LLM applications, machine learning platforms, data systems, and intelligent business automation for organizations worldwide.
+            {siteConfig.name} designs and builds custom AI agents, LLM applications, machine learning platforms, data systems, and intelligent business automation for startups and organizations.
           </p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-center sm:gap-6">
             <Button asChild size="lg" className="w-full sm:w-auto">

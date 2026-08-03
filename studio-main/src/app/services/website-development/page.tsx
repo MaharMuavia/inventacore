@@ -79,7 +79,7 @@ const serviceSchema = {
     url: siteConfig.url,
   },
   serviceType: 'Business Website Development',
-  areaServed: 'Global',
+  areaServed: ['PK', 'International'],
   url: `${siteConfig.url}/services/website-development`,
   description:
     'Modern, fast, and conversion-focused business websites built with SEO and performance best practices.',

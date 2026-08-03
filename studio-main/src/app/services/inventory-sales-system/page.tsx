@@ -130,7 +130,7 @@ const serviceSchema = {
     url: siteConfig.url,
   },
   serviceType: 'Inventory Management and Sales Automation',
-  areaServed: 'Global',
+  areaServed: ['PK', 'International'],
   url: `${siteConfig.url}/services/inventory-sales-system`,
   description:
     'AI-powered inventory tracking and sales management systems with real-time dashboards for retail and e-commerce businesses.',

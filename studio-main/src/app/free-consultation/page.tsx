@@ -111,7 +111,7 @@ export default function FreeConsultationPage() {
       priceCurrency: 'USD',
       name: 'Free Technical Consultation',
     },
-    areaServed: 'Worldwide',
+    areaServed: ['PK', 'International'],
     serviceType: 'AI Engineering & Technical Feasibility Assessment',
   };
 

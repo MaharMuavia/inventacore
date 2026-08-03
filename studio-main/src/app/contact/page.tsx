@@ -170,7 +170,7 @@ export default function ContactPage() {
                     </div>
                   </div>
                   <div className="mt-4 text-xs text-muted-foreground">
-                    Remote-first software delivery worldwide; in-person briefings in Islamabad upon schedule.
+                    Remote-first project delivery; in-person briefings available in Islamabad by appointment.
                   </div>
                 </div>
               </Card>
@@ -205,7 +205,7 @@ export default function ContactPage() {
               ⏱ Response Time: Within 24 hours
             </p>
             <p className="mt-4 text-sm text-muted-foreground">
-              🌍 Serving clients globally — remote-first AI company.
+              🌍 Remote-first AI company based in Islamabad, Pakistan.
             </p>
           </Card>
         </div>

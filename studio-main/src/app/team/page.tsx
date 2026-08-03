@@ -45,7 +45,7 @@ export const metadata: Metadata = {
 const founder = {
   name: 'Mahar Muavia',
   title: 'Founder & Lead AI Engineer',
-  bio: "Mahar Muavia is the Founder of InventaCore AI and leads the company's AI architecture and software engineering initiatives. With expertise in Machine Learning, Data Systems, and LLM-based applications, he focuses on building scalable, production-ready AI solutions for startups, enterprises, and international clients.",
+  bio: 'Muhammad Muavia leads the company’s AI architecture and software engineering work, focusing on machine learning, data systems, LLM applications, and product development.',
   skills: [
     'AI Architecture',
     'Machine Learning',
@@ -68,8 +68,8 @@ const founder = {
 const teamMembers = [
   {
     name: 'Mr. Imran Shah Kazmi',
-    role: 'Senior Data Scientist',
-    bio: 'Imran Shah Kazmi specializes in advanced data analysis and predictive modeling. He focuses on transforming complex datasets into actionable insights and high-performance machine learning systems.',
+    role: 'Data Scientist',
+    bio: 'Works on data preparation, statistical analysis, predictive modelling, model evaluation, and analytics workflows.',
     skills: [
       'Data Analytics',
       'Predictive Modeling',
@@ -80,8 +80,8 @@ const teamMembers = [
   },
   {
     name: 'Dr. Faisal Shabbir',
-    role: 'Senior Data Scientist',
-    bio: 'Dr. Faisal Shabbir brings a research-driven approach to data science, combining rigorous statistical analysis, predictive modeling, and business insight to turn complex datasets into clear, decision-ready intelligence.',
+    role: 'Data Scientist',
+    bio: 'Works on data preparation, statistical analysis, predictive modelling, model evaluation, and analytics workflows.',
     skills: [
       'Advanced Analytics',
       'Predictive Modeling',
@@ -90,7 +90,7 @@ const teamMembers = [
     ],
     image: {
       id: 'team-dr-faisal-shabbir',
-      description: 'Profile photo of Dr. Faisal Shabbir, senior data scientist.',
+      description: 'Profile photo of Dr. Faisal Shabbir, data scientist.',
       imageUrl:
         'https://idvxgezfhhhosycrotcy.supabase.co/storage/v1/object/public/uploads/faisal.jpeg',
       imageHint: 'male professional portrait',
@@ -99,7 +99,7 @@ const teamMembers = [
   {
     name: 'Ms. Tayyaba Shehezad',
     role: 'Machine Learning Engineer',
-    bio: 'Tayyaba Shehezad works on designing and optimizing machine learning models, ensuring accuracy, scalability, and real-world impact across multiple industry use cases.',
+    bio: 'Works on machine learning model development, evaluation, API integration, and application workflows.',
     skills: [
       'Model Optimization',
       'Classification & Regression',
@@ -116,29 +116,29 @@ const teamMembers = [
   },
   {
     name: 'Hasnain Ali',
-    role: 'AI Systems Engineer',
-    bio: 'Hasnain Ali focuses on AI integrations, LLM-based systems, and intelligent automation workflows. He helps bridge AI technologies with scalable deployment solutions.',
+    role: 'AI Engineer',
+    bio: 'Contributes to LLM integrations, retrieval workflows, tool-enabled agents, APIs, and AI automation systems.',
     skills: ['LLM Integration', 'API Development', 'FastAPI', 'AI Automation'],
     image: null,
   },
   {
     name: 'Muhammad Hassan Raza',
     role: 'AI Engineer',
-    bio: 'Muhammad Hassan Raza focuses on practical AI engineering, building and integrating LLM-powered features, automation workflows, and data-driven tools that can be deployed reliably in real products.',
+    bio: 'Contributes to LLM integrations, retrieval workflows, tool-enabled agents, APIs, and AI automation systems.',
     skills: ['AI Engineering', 'LLM Integration', 'Automation', 'Python'],
     image: null,
   },
   {
     name: 'Muhammad Fahad',
-    role: 'Web App Developer',
-    bio: 'Muhammad Fahad develops performant web applications, focusing on clean user interfaces, responsive layouts, and smooth integrations across the stack.',
+    role: 'Frontend Developer',
+    bio: 'Works on responsive interfaces, reusable components, accessibility, and frontend application behaviour.',
     skills: ['Next.js', 'React', 'TypeScript', 'UI Implementation'],
     image: null,
   },
   {
     name: 'M. Shahan Subhani',
-    role: 'Full Stack & AI Solutions Developer',
-    bio: 'Shahan Subhani contributes to both frontend and backend AI systems, ensuring seamless user experience and robust infrastructure for data-driven applications.',
+    role: 'Full-Stack Developer',
+    bio: 'Works on frontend interfaces, backend services, APIs, databases, and application deployment.',
     skills: [
       'Frontend Development',
       'Backend APIs',
@@ -149,8 +149,8 @@ const teamMembers = [
   },
   {
     name: 'M Abdullah Bin Shakil',
-    role: 'Web Developer',
-    bio: 'M Abdullah Bin Shakil develops responsive and user-friendly web interfaces, focusing on clean design, performance, and reliable frontend implementation.',
+    role: 'Frontend Developer',
+    bio: 'Works on responsive interfaces, reusable components, accessibility, and frontend application behaviour.',
     skills: [
       'Frontend Development',
       'Responsive Design',
@@ -161,8 +161,8 @@ const teamMembers = [
   },
   {
     name: 'Umar Ahmad',
-    role: 'Full Stack Developer',
-    bio: 'Umar Ahmad builds end-to-end web applications across frontend and backend, with a focus on reliable APIs, responsive interfaces, and scalable architecture.',
+    role: 'Full-Stack Developer',
+    bio: 'Works on frontend interfaces, backend services, APIs, databases, and application deployment.',
     skills: [
       'Frontend Development',
       'Backend Development',
@@ -196,14 +196,14 @@ const teamSchema = {
     {
       '@type': 'Person',
       name: 'Imran Shah Kazmi',
-      jobTitle: 'Senior Data Scientist',
+      jobTitle: 'Data Scientist',
       worksFor: { '@type': 'Organization', name: siteConfig.name },
       knowsAbout: ['Data Analytics', 'Predictive Modeling', 'Feature Engineering'],
     },
     {
       '@type': 'Person',
       name: 'Dr. Faisal Shabbir',
-      jobTitle: 'Senior Data Scientist',
+      jobTitle: 'Data Scientist',
       worksFor: { '@type': 'Organization', name: siteConfig.name },
       knowsAbout: ['Advanced Analytics', 'Predictive Modeling', 'Statistical Research'],
     },
@@ -211,49 +211,49 @@ const teamSchema = {
       '@type': 'Person',
       name: 'Tayyaba Shehezad',
       jobTitle: 'Machine Learning Engineer',
-      worksFor: { '@type': 'Organization', name: 'InventaCore' },
+      worksFor: { '@type': 'Organization', name: siteConfig.name },
       knowsAbout: ['Model Optimization', 'Deep Learning', 'Scikit-learn'],
     },
     {
       '@type': 'Person',
       name: 'Hasnain Ali',
-      jobTitle: 'AI Systems Engineer',
-      worksFor: { '@type': 'Organization', name: 'InventaCore' },
+      jobTitle: 'AI Engineer',
+      worksFor: { '@type': 'Organization', name: siteConfig.name },
       knowsAbout: ['LLM Integration', 'API Development', 'FastAPI', 'AI Automation'],
     },
     {
       '@type': 'Person',
       name: 'Muhammad Hassan Raza',
       jobTitle: 'AI Engineer',
-      worksFor: { '@type': 'Organization', name: 'InventaCore' },
+      worksFor: { '@type': 'Organization', name: siteConfig.name },
       knowsAbout: ['AI Engineering', 'LLM Integration', 'Automation', 'Python'],
     },
     {
       '@type': 'Person',
       name: 'Muhammad Fahad',
-      jobTitle: 'Web App Developer',
-      worksFor: { '@type': 'Organization', name: 'InventaCore' },
+      jobTitle: 'Frontend Developer',
+      worksFor: { '@type': 'Organization', name: siteConfig.name },
       knowsAbout: ['Next.js', 'React', 'TypeScript', 'UI Implementation'],
     },
     {
       '@type': 'Person',
       name: 'M. Shahan Subhani',
-      jobTitle: 'Full Stack & AI Solutions Developer',
-      worksFor: { '@type': 'Organization', name: 'InventaCore' },
+      jobTitle: 'Full-Stack Developer',
+      worksFor: { '@type': 'Organization', name: siteConfig.name },
       knowsAbout: ['Frontend Development', 'Backend APIs', 'Cloud Deployment'],
     },
     {
       '@type': 'Person',
       name: 'M Abdullah Bin Shakil',
-      jobTitle: 'Web Developer',
-      worksFor: { '@type': 'Organization', name: 'InventaCore' },
+      jobTitle: 'Frontend Developer',
+      worksFor: { '@type': 'Organization', name: siteConfig.name },
       knowsAbout: ['Frontend Development', 'JavaScript', 'HTML', 'CSS'],
     },
     {
       '@type': 'Person',
       name: 'Umar Ahmad',
-      jobTitle: 'Full Stack Developer',
-      worksFor: { '@type': 'Organization', name: 'InventaCore' },
+      jobTitle: 'Full-Stack Developer',
+      worksFor: { '@type': 'Organization', name: siteConfig.name },
       knowsAbout: ['Frontend Development', 'Backend Development', 'API Integration'],
     },
   ],
@@ -342,6 +342,7 @@ export default function TeamPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-muted-foreground transition-colors hover:text-primary"
+                    aria-label={`${founder.name} LinkedIn profile`}
                   >
                     <Linkedin className="h-6 w-6" />
                   </Link>
@@ -350,6 +351,7 @@ export default function TeamPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-muted-foreground transition-colors hover:text-primary"
+                    aria-label={`${founder.name} GitHub profile`}
                   >
                     <Github className="h-6 w-6" />
                   </Link>
@@ -389,7 +391,7 @@ export default function TeamPage() {
                 key={member.name}
                 className="flex h-full flex-col rounded-lg border bg-card p-5 text-center shadow-md transition-all duration-300 ease-in-out hover:-translate-y-2 hover:shadow-xl hover:shadow-primary/10 sm:p-6"
               >
-                {member.image && (
+                {member.image ? (
                   <div className="mb-4">
                     <Image
                       src={member.image.imageUrl}
@@ -402,6 +404,23 @@ export default function TeamPage() {
                       className="mx-auto rounded-full border-2 border-border object-cover"
                       data-ai-hint={member.image.imageHint}
                     />
+                  </div>
+                ) : (
+                  <div className="mb-4 flex items-center justify-center">
+                    <div
+                      className="flex h-[128px] w-[128px] items-center justify-center rounded-full border-2 border-border bg-primary/10"
+                      aria-hidden="true"
+                    >
+                      <span className="text-3xl font-bold text-primary">
+                        {member.name
+                          .split(' ')
+                          .map(n => n[0])
+                          .filter(Boolean)
+                          .slice(0, 2)
+                          .join('')
+                          .toUpperCase()}
+                      </span>
+                    </div>
                   </div>
                 )}
                 <h3 className="text-xl font-bold">{member.name}</h3>

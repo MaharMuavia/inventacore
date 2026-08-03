@@ -141,7 +141,7 @@ const serviceSchema = {
     url: siteConfig.url,
   },
   serviceType: 'Machine Learning Development',
-  areaServed: 'Global',
+  areaServed: ['PK', 'International'],
   url: `${siteConfig.url}/services/machine-learning`,
   description:
     'Custom machine learning model development for prediction, classification, and automation use cases.',

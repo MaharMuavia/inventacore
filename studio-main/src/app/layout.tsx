@@ -121,7 +121,7 @@ export default function RootLayout({
         telephone: siteConfig.contact.phone,
         contactType: 'customer service',
         email: siteConfig.contact.email,
-        areaServed: 'Worldwide',
+        areaServed: ['PK', 'International'],
         availableLanguage: ['English', 'Urdu'],
       },
     ],

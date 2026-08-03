@@ -36,14 +36,14 @@ export const metadata: Metadata = {
     absolute: 'About InventaCore AI | AI and Software Engineering Company',
   },
   description:
-    'InventaCore AI is a Pakistan-based AI and software engineering company that designs and builds intelligent products, automation systems, data platforms, and custom software for startups and organizations worldwide.',
+    'InventaCore AI is a Pakistan-based AI and software engineering company that designs and builds intelligent products, automation systems, data platforms, and custom software for startups and organizations.',
   alternates: {
     canonical: `${siteConfig.url}/about`,
   },
   openGraph: {
     title: 'About InventaCore AI | AI and Software Engineering Company',
     description:
-      'InventaCore AI is a Pakistan-based AI and software engineering company that designs and builds intelligent products, automation systems, data platforms, and custom software for startups and organizations worldwide.',
+      'InventaCore AI is a Pakistan-based AI and software engineering company that designs and builds intelligent products, automation systems, data platforms, and custom software for startups and organizations.',
     url: `${siteConfig.url}/about`,
     siteName: siteConfig.name,
     type: 'website',
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'About InventaCore AI | AI and Software Engineering Company',
     description:
-      'InventaCore AI is a Pakistan-based AI and software engineering company that designs and builds intelligent products, automation systems, data platforms, and custom software for startups and organizations worldwide.',
+      'InventaCore AI is a Pakistan-based AI and software engineering company that designs and builds intelligent products, automation systems, data platforms, and custom software for startups and organizations.',
   },
 };
 
@@ -103,7 +103,7 @@ const engineeringPrinciples = [
   {
     icon: <Activity className="h-6 w-6 text-primary" />,
     title: 'Production Monitoring',
-    description: 'Observability, latency tracking, and operational drift detection.',
+    description: 'Monitoring, latency evaluation, and model-performance tracking options are available where required by the project.',
   },
 ];
 
@@ -118,7 +118,7 @@ const coreCapabilities = [
   },
   {
     title: 'LLM-Powered Systems',
-    description: 'Domain-tailored prompt engineering, evaluation benchmarks, and fine-tuning.',
+    description: 'Domain-tailored prompt engineering, evaluation workflows, and fine-tuning where justified by project requirements and available data.',
   },
   {
     title: 'Machine Learning Products',
@@ -148,7 +148,7 @@ const howWeWorkSteps = [
   { step: '3', title: 'Architecture', description: 'Designing secure, scalable data & AI system blueprints.' },
   { step: '4', title: 'Prototype', description: 'Validating capabilities and core user flows with a proof of concept.' },
   { step: '5', title: 'Product Development', description: 'Building modular applications, integrations, and data pipelines.' },
-  { step: '6', title: 'Testing', description: 'Comprehensive model evaluation, regression, and security testing.' },
+  { step: '6', title: 'Testing', description: 'Testing and delivery practices are selected according to project risk, architecture, and operational requirements.' },
   { step: '7', title: 'Deployment', description: 'Configuring cloud hosting, access controls, and CI/CD pipelines.' },
   { step: '8', title: 'Support & Iteration', description: 'Post-launch monitoring, optimization, and feature evolution.' },
 ];
@@ -159,13 +159,13 @@ const aboutSchema = {
   name: 'About InventaCore AI',
   url: 'https://inventacore.org/about',
   description:
-    'InventaCore AI (INVENTACORE AI PRIVATE LIMITED) is a professional AI software development company based in Islamabad, Pakistan, serving startups, businesses, enterprise teams, and research organizations globally.',
+    'InventaCore AI (INVENTACORE AI PRIVATE LIMITED) is a professional AI software development company based in Islamabad, Pakistan, serving startups, businesses, enterprise teams, and research organizations.',
   mainEntity: {
     '@type': 'Organization',
     name: siteConfig.name,
     legalName: siteConfig.legalName,
     foundingLocation: 'Islamabad, Pakistan',
-    areaServed: 'Worldwide',
+    areaServed: ['PK', 'International'],
     description: siteConfig.description,
   },
 };
@@ -209,11 +209,11 @@ export default function AboutPage() {
             Building Practical AI Systems for Real Organizations
           </h1>
           <p className="mt-6 max-w-3xl mx-auto text-lg leading-8 text-muted-foreground md:text-xl">
-            InventaCore AI is a Pakistan-based AI and software engineering company that designs and builds intelligent products, automation systems, data platforms, and custom software for startups and organizations worldwide.
+            InventaCore AI is a Pakistan-based AI and software engineering company that designs and builds intelligent products, automation systems, data platforms, and custom software for startups and organizations.
           </p>
           <div className="mt-6 flex items-center justify-center gap-3 text-sm font-medium text-primary">
             <MapPin className="h-4 w-4" />
-            <span>Headquartered in Islamabad, Pakistan • Remote global client delivery</span>
+            <span>Headquartered in Islamabad, Pakistan • Remote-first project delivery</span>
           </div>
         </div>
       </section>
@@ -224,7 +224,7 @@ export default function AboutPage() {
           <Badge variant="secondary" className="mb-3">Who We Are</Badge>
           <h2 className="font-headline text-3xl font-bold">Engineered for Measurable Value</h2>
           <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
-            Operating as {siteConfig.legalName}, InventaCore AI is a registered technology company based in Islamabad, Pakistan. We work remotely with startups, SMEs, enterprises, NGOs, research organizations, and international business clients to convert complex business challenges into production-grade software and AI applications.
+            Operating as {siteConfig.legalName}, InventaCore AI is a registered technology company based in Islamabad, Pakistan. Our remote-first delivery model allows us to collaborate with organizations in Pakistan and international markets to convert complex business challenges into custom software and AI applications.
           </p>
         </div>
       </section>
@@ -314,10 +314,10 @@ export default function AboutPage() {
             </CardHeader>
             <CardContent className="space-y-4 text-sm text-muted-foreground leading-relaxed">
               <p>
-                Mutual NDAs are available when confidential technical or business information needs to be shared.
+                Mutual NDAs are available when confidential technical, commercial, or data-related information needs to be shared.
               </p>
               <p>
-                Ownership of custom project deliverables is defined in the signed agreement. Third-party libraries, external APIs, foundation models, open-source software, and pre-existing components remain subject to their respective licenses and terms.
+                Ownership of custom project deliverables is defined in the signed agreement. Third-party libraries, foundation models, external APIs, cloud services, datasets, open-source components, and pre-existing intellectual property remain subject to their respective licences and terms.
               </p>
             </CardContent>
           </Card>

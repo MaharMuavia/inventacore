@@ -120,7 +120,7 @@ const serviceSchema = {
     url: siteConfig.url,
   },
   serviceType: 'AI Chatbot, LLM Agent, Automation',
-  areaServed: 'Global',
+  areaServed: ['PK', 'International'],
   url: `${siteConfig.url}/services/ai-llm-tools`,
   description:
     'Build intelligent chatbots, Auto-EDA tools, and AI agents using LangChain and LLMs. Custom AI tools for your specific business workflows.',

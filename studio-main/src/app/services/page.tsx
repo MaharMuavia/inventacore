@@ -68,7 +68,7 @@ const servicesSchema = {
     url: siteConfig.url,
   },
   serviceType: 'AI Development, Machine Learning, Data Engineering, Software Automation',
-  areaServed: 'Worldwide',
+  areaServed: ['PK', 'International'],
   url: `${siteConfig.url}/services`,
   description:
     'Production-ready AI agents, LLMs, machine learning, and data engineering services for startups and enterprise organizations.',

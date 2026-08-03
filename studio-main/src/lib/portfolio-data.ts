@@ -48,6 +48,8 @@ export function getResultHeading(truthfulCategory: string): string {
       return 'Current Capability';
     case 'Demonstration Project':
       return 'Technical Demonstration';
+    case 'Open-Source Project':
+      return 'Implementation Result';
     case 'Conceptual Case Study':
       return 'Proposed Outcome';
     default:

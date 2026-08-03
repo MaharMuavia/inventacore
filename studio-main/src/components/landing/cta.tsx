@@ -39,7 +39,7 @@ export default function Cta() {
               </div>
 
               <p className="mt-6 text-sm text-muted-foreground">
-                Mutual NDAs are available when confidential technical or data-related information needs to be shared. Ownership of custom deliverables is defined in the signed agreement.
+                Mutual NDAs are available when confidential technical, commercial, or data-related information needs to be shared. Ownership of custom deliverables is defined in the signed agreement.
               </p>
             </div>
 

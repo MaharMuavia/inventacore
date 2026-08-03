@@ -16,13 +16,13 @@ const features = [
     icon: <Lock className="h-8 w-8" />,
     title: 'Security & Data Privacy',
     description:
-      'Solutions can include role-based access controls, data isolation, monitoring, and security controls according to agreed project requirements.',
+      'Solutions can include role-based access controls, data isolation, auditability, and security controls based on the agreed project requirements and deployment environment.',
   },
   {
     icon: <Code2 className="h-8 w-8" />,
     title: 'Clear Deliverable Ownership',
     description:
-      'Custom deliverables are transferred or licensed according to the signed agreement, while third-party and pre-existing components remain subject to their respective terms.',
+      'Ownership and licensing of custom deliverables are defined in the signed agreement, while third-party and pre-existing components remain subject to their respective terms.',
   },
   {
     icon: <Activity className="h-8 w-8" />,
@@ -34,7 +34,7 @@ const features = [
     icon: <Layers className="h-8 w-8" />,
     title: 'Scalable Architecture',
     description:
-      'Architectures can be designed for scalable cloud deployment based on expected usage, availability, and operational requirements.',
+      'Architectures can be designed for scalable cloud deployment based on expected usage, reliability needs, integrations, and operational constraints.',
   },
   {
     icon: <CheckCircle2 className="h-8 w-8" />,

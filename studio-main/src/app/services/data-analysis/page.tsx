@@ -125,7 +125,7 @@ const serviceSchema = {
     url: siteConfig.url,
   },
   serviceType: 'Data Analysis, EDA, Dashboards',
-  areaServed: 'Global',
+  areaServed: ['PK', 'International'],
   url: `${siteConfig.url}/services/data-analysis`,
   description:
     'Professional data cleaning, exploratory analysis, and dashboards that turn raw business data into actionable insights.',

@@ -177,7 +177,7 @@ const processSteps = [
 ];
 
 const legalPoints = [
-  'Mutual NDAs available before technical discussions',
+  'Mutual NDAs are available when confidential technical, commercial, or data-related information needs to be shared.',
   'Deliverable ownership defined in signed agreements',
   'Secure cloud deployment in your cloud environment',
   'Defined post-launch support & maintenance options',

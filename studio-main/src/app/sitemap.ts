@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
 
 import { blogPosts } from '@/content/blog-posts';
+import { allProjects } from '@/lib/portfolio-data';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://inventacore.org';
@@ -86,6 +87,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.8,
     },
+    ...allProjects.map(project => ({
+      url: `${baseUrl}/portfolio/${project.slug}`,
+      lastModified: now,
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    })),
     {
       url: `${baseUrl}/process`,
       lastModified: now,
