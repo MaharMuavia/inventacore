@@ -67,6 +67,21 @@ test('Portfolio data items contain truthfulCategory, status, getResultHeading he
   assert.ok(!fileContent.includes('Generated $50,000 in annual savings'));
 });
 
+test('Portfolio page and components use approved intro copy and classification-aware headings', () => {
+  const clientContent = fs.readFileSync(
+    path.join(rootDir, 'src/components/portfolio/portfolio-client.tsx'),
+    'utf-8'
+  );
+  assert.ok(clientContent.includes('Explore selected client engagements, internal products, technical prototypes, data platforms, machine learning systems, and custom software projects.'));
+  assert.ok(!clientContent.includes('Explore commercial AI engineering projects'));
+
+  const landingPortfolioContent = fs.readFileSync(
+    path.join(rootDir, 'src/components/landing/portfolio.tsx'),
+    'utf-8'
+  );
+  assert.ok(landingPortfolioContent.includes('Explore selected AI products, prototypes, and engineering projects.'));
+});
+
 test('Footer does not contain student or scholarship tracker links', () => {
   const fileContent = fs.readFileSync(
     path.join(rootDir, 'src/components/landing/footer.tsx'),
@@ -98,13 +113,19 @@ test('FAQ page is updated with B2B engagement models and no student references',
   assert.ok(fileContent.includes('Frequently Asked Questions'));
 });
 
-test('Blog content contains no student references', () => {
-  const fileContent = fs.readFileSync(
+test('Blog content and metadata contain no student references and use InventaCore AI branding', () => {
+  const blogPostsContent = fs.readFileSync(
     path.join(rootDir, 'src/content/blog-posts.ts'),
     'utf-8'
   );
-  assert.ok(!fileContent.includes('Whether you are a student, a startup founder'));
-  assert.ok(!fileContent.includes('InventaCore helps students, startups, and businesses'));
+  assert.ok(!blogPostsContent.includes('Whether you are a student, a startup founder'));
+  assert.ok(!blogPostsContent.includes('InventaCore helps students, startups, and businesses'));
+
+  const blogPageContent = fs.readFileSync(
+    path.join(rootDir, 'src/app/blog/page.tsx'),
+    'utf-8'
+  );
+  assert.ok(blogPageContent.includes('Practical insights on AI agents, LLM applications, machine learning systems, data engineering, and intelligent automation for founders and technology teams.'));
 });
 
 test('Sitemap excludes redirected student pages', () => {

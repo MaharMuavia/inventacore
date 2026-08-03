@@ -43,7 +43,7 @@ export default function PortfolioClientPage() {
             Our Work &amp; Case Studies
           </h1>
           <p className="mt-6 max-w-3xl mx-auto text-lg leading-8 text-muted-foreground md:text-xl">
-            Explore commercial AI engineering projects, data analytics platforms, machine learning models, and custom software systems.
+            Explore selected client engagements, internal products, technical prototypes, data platforms, machine learning systems, and custom software projects.
           </p>
         </div>
       </section>

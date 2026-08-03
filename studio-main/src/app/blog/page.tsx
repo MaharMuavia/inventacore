@@ -13,14 +13,14 @@ export const metadata: Metadata = {
     absolute: 'AI Engineering Insights | InventaCore AI',
   },
   description:
-    'Practical guides on AI agent architecture, LLM deployment, machine learning models, and enterprise data engineering written by InventaCore AI specialists.',
+    'Practical insights on AI agents, LLM applications, machine learning systems, data engineering, and intelligent automation for founders and technology teams.',
   alternates: {
     canonical: `${siteConfig.url}/blog`,
   },
   openGraph: {
     title: 'AI Engineering Insights | InventaCore AI',
     description:
-      'Practical guides on AI agent architecture, LLM deployment, machine learning models, and enterprise data engineering written by InventaCore AI specialists.',
+      'Practical insights on AI agents, LLM applications, machine learning systems, data engineering, and intelligent automation for founders and technology teams.',
     url: `${siteConfig.url}/blog`,
     siteName: siteConfig.name,
     type: 'website',
@@ -29,15 +29,15 @@ export const metadata: Metadata = {
         url: siteConfig.ogImage,
         width: 1200,
         height: 630,
-        alt: 'InventaCore AI Blog',
+        alt: 'InventaCore AI Insights',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'AI & Data Science Engineering Insights | InventaCore AI',
+    title: 'AI Engineering Insights | InventaCore AI',
     description:
-      'Practical guides on AI agent architecture, LLM deployment, machine learning models, and enterprise data engineering written by InventaCore AI specialists.',
+      'Practical insights on AI agents, LLM applications, machine learning systems, data engineering, and intelligent automation for founders and technology teams.',
   },
 };
 

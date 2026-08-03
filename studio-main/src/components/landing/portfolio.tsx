@@ -59,7 +59,7 @@ export default function Portfolio() {
             Selected AI and Software Projects
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            Selected products, prototypes, and engineering work.
+            Explore selected AI products, prototypes, and engineering projects.
           </p>
         </div>
         <div className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">

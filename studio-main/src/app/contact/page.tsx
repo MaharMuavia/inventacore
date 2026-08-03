@@ -19,14 +19,14 @@ export const metadata: Metadata = {
     absolute: 'Contact InventaCore AI | Discuss Your Project',
   },
   description:
-    'Get in touch with InventaCore AI for your software engineering and AI development needs. Reach out via email, WhatsApp, or our contact form.',
+    'Contact InventaCore AI to discuss AI agents, LLM applications, machine learning, data platforms, automation, and custom software projects.',
   alternates: {
     canonical: `${siteConfig.url}/contact`,
   },
   openGraph: {
     title: 'Contact InventaCore AI | Discuss Your Project',
     description:
-      'Get in touch with InventaCore for your data science and AI development needs. Reach out via email, WhatsApp, or our contact form for a prompt response.',
+      'Contact InventaCore AI to discuss AI agents, LLM applications, machine learning, data platforms, automation, and custom software projects.',
     url: `${siteConfig.url}/contact`,
     siteName: siteConfig.name,
     type: 'website',
@@ -41,9 +41,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Contact AI & Data Science Experts | InventaCore AI',
+    title: 'Contact InventaCore AI | Discuss Your Project',
     description:
-      'Get in touch with InventaCore for your data science and AI development needs. Reach out via email, WhatsApp, or our contact form for a prompt response.',
+      'Contact InventaCore AI to discuss AI agents, LLM applications, machine learning, data platforms, automation, and custom software projects.',
     images: [siteConfig.ogImage],
   },
 };

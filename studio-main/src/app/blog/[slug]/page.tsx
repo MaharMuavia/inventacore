@@ -22,23 +22,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return {};
   return {
     title: {
-      absolute: `${post.title} | InventaCore`,
+      absolute: `${post.title} | InventaCore AI`,
     },
     description: post.description,
     alternates: {
       canonical: `https://inventacore.org/blog/${slug}`,
     },
     openGraph: {
-      title: `${post.title} | InventaCore`,
+      title: `${post.title} | InventaCore AI`,
       description: post.description,
       url: `https://inventacore.org/blog/${slug}`,
-      siteName: 'InventaCore',
+      siteName: 'InventaCore AI',
       type: 'article',
       images: ['/og-image.png'],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${post.title} | InventaCore`,
+      title: `${post.title} | InventaCore AI`,
       description: post.description,
       images: ['/og-image.png'],
     },
