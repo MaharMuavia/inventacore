@@ -1,3 +1,4 @@
+import type { NextConfig } from 'next';
 import path from 'path';
 
 const CANONICAL_DOMAIN = 'https://inventacore.org';

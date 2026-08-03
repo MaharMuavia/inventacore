@@ -157,7 +157,7 @@ export default function GenerativeAIDevelopmentPage() {
                 <CardTitle className="text-xl">Private LLM Infrastructure</CardTitle>
               </CardHeader>
               <CardContent className="text-sm text-muted-foreground leading-relaxed">
-                Deploy models on dedicated VPCs or on-premise GPU nodes, guaranteeing zero model training on your private business data.
+                Depending on project requirements, solutions can be designed for managed cloud, private-cloud, or customer-controlled infrastructure, configured to prevent model training on your private business data.
               </CardContent>
             </Card>
           </div>

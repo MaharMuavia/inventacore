@@ -16,15 +16,15 @@ import { siteConfig } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Contact AI & Data Science Experts | InventaCore AI',
+    absolute: 'Contact InventaCore AI | Discuss Your Project',
   },
   description:
-    'Get in touch with InventaCore for your data science and AI development needs. Reach out via email, WhatsApp, or our contact form for a prompt response.',
+    'Get in touch with InventaCore AI for your software engineering and AI development needs. Reach out via email, WhatsApp, or our contact form.',
   alternates: {
     canonical: `${siteConfig.url}/contact`,
   },
   openGraph: {
-    title: 'Contact AI & Data Science Experts | InventaCore AI',
+    title: 'Contact InventaCore AI | Discuss Your Project',
     description:
       'Get in touch with InventaCore for your data science and AI development needs. Reach out via email, WhatsApp, or our contact form for a prompt response.',
     url: `${siteConfig.url}/contact`,

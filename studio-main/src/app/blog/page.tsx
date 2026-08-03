@@ -10,7 +10,7 @@ import { siteConfig } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'AI & Data Science Engineering Insights | InventaCore AI',
+    absolute: 'AI Engineering Insights | InventaCore AI',
   },
   description:
     'Practical guides on AI agent architecture, LLM deployment, machine learning models, and enterprise data engineering written by InventaCore AI specialists.',
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     canonical: `${siteConfig.url}/blog`,
   },
   openGraph: {
-    title: 'AI & Data Science Engineering Insights | InventaCore AI',
+    title: 'AI Engineering Insights | InventaCore AI',
     description:
       'Practical guides on AI agent architecture, LLM deployment, machine learning models, and enterprise data engineering written by InventaCore AI specialists.',
     url: `${siteConfig.url}/blog`,

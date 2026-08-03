@@ -136,7 +136,7 @@ export default function PortfolioClientPage() {
       <section className="py-16 bg-secondary/30">
         <div className="container mx-auto px-4 text-center">
           <Card className="max-w-3xl mx-auto p-6 bg-card border">
-            <h3 className="text-xl font-bold font-headline">Production Engineering Guarantee</h3>
+            <h3 className="text-xl font-bold font-headline">Our Engineering Standards</h3>
             <div className="mt-4 flex flex-wrap justify-center gap-6 text-sm text-muted-foreground">
               <span>✓ Clean, Documented Codebase</span>
               <span>✓ Scalable Architecture</span>

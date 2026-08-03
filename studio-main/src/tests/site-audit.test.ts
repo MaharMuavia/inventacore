@@ -97,3 +97,30 @@ test('Sitemap excludes redirected student pages', () => {
   assert.ok(!fileContent.includes('/students'));
   assert.ok(!fileContent.includes('/european-scholarships'));
 });
+
+test('Team page contains correct spelling and no Unsplash stock photos', () => {
+  const fileContent = fs.readFileSync(
+    path.join(rootDir, 'src/app/team/page.tsx'),
+    'utf-8'
+  );
+  assert.ok(!fileContent.includes('Dr. Fiasal Shabbir'));
+  assert.ok(!fileContent.includes('images.unsplash.com'));
+  assert.ok(fileContent.includes('Dr. Faisal Shabbir'));
+  assert.ok(fileContent.includes('AI and Software Engineering Team | InventaCore AI'));
+});
+
+test('Legal copy is contractually safe across CTA and Engineering Standards components', () => {
+  const ctaContent = fs.readFileSync(
+    path.join(rootDir, 'src/components/landing/cta.tsx'),
+    'utf-8'
+  );
+  assert.ok(!ctaContent.includes('Full code and model IP ownership guaranteed'));
+  assert.ok(!ctaContent.includes('We sign NDAs before technical discussions'));
+
+  const portfolioClientContent = fs.readFileSync(
+    path.join(rootDir, 'src/components/portfolio/portfolio-client.tsx'),
+    'utf-8'
+  );
+  assert.ok(!portfolioClientContent.includes('Production Engineering Guarantee'));
+  assert.ok(portfolioClientContent.includes('Our Engineering Standards'));
+});

@@ -11,7 +11,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'AI & Data Engineering Team | InventaCore AI',
+    absolute: 'AI and Software Engineering Team | InventaCore AI',
   },
   description:
     'Meet the dedicated team of AI engineers, data scientists, and technology professionals behind InventaCore AI.',
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     canonical: `${siteConfig.url}/team`,
   },
   openGraph: {
-    title: 'AI & Data Engineering Team | InventaCore AI',
+    title: 'AI and Software Engineering Team | InventaCore AI',
     description:
       'Meet the dedicated team of AI engineers, data scientists, and technology professionals behind InventaCore AI.',
     url: `${siteConfig.url}/team`,
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'AI & Data Engineering Team | InventaCore AI',
+    title: 'AI and Software Engineering Team | InventaCore AI',
     description:
       'Meet the dedicated team of AI engineers, data scientists, and technology professionals behind InventaCore AI.',
   },
@@ -75,7 +75,7 @@ const teamMembers = [
   {
     name: 'Dr. Faisal Shabbir',
     role: 'Senior Data Scientist',
-    bio: 'Dr. Fiasal Shabbir brings a research-driven approach to data science, combining rigorous statistical analysis, predictive modeling, and business insight to turn complex datasets into clear, decision-ready intelligence.',
+    bio: 'Dr. Faisal Shabbir brings a research-driven approach to data science, combining rigorous statistical analysis, predictive modeling, and business insight to turn complex datasets into clear, decision-ready intelligence.',
     skills: [
       'Advanced Analytics',
       'Predictive Modeling',
@@ -83,8 +83,8 @@ const teamMembers = [
       'Machine Learning',
     ],
     image: {
-      id: 'team-dr-fiasal-shabbir',
-      description: 'Profile photo of Dr. Fiasal Shabbir, senior data scientist.',
+      id: 'team-dr-faisal-shabbir',
+      description: 'Profile photo of Dr. Faisal Shabbir, senior data scientist.',
       imageUrl:
         'https://idvxgezfhhhosycrotcy.supabase.co/storage/v1/object/public/uploads/faisal.jpeg',
       imageHint: 'male professional portrait',
@@ -120,13 +120,7 @@ const teamMembers = [
     role: 'AI Engineer',
     bio: 'Muhammad Hassan Raza focuses on practical AI engineering, building and integrating LLM-powered features, automation workflows, and data-driven tools that can be deployed reliably in real products.',
     skills: ['AI Engineering', 'LLM Integration', 'Automation', 'Python'],
-    image: {
-      id: 'team-muhammad-hassan-raza',
-      description: 'Profile photo of Muhammad Hassan Raza.',
-      imageUrl:
-        'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=512&q=80',
-      imageHint: 'male professional portrait',
-    },
+    image: null,
   },
   {
     name: 'Muhammad Fahad',
@@ -169,13 +163,7 @@ const teamMembers = [
       'API Integration',
       'Database Design',
     ],
-    image: {
-      id: 'team-umar-ahmad',
-      description: 'Profile photo of Umar Ahmad.',
-      imageUrl:
-        'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=512&q=80',
-      imageHint: 'male professional portrait',
-    },
+    image: null,
   },
 ];
 
@@ -190,27 +178,27 @@ const expertiseBadges = [
 const teamSchema = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
-  name: 'InventaCore Team',
+  name: 'InventaCore AI Team',
   itemListElement: [
     {
       '@type': 'Person',
       name: 'Muhammad Muavia',
-      jobTitle: 'Founder & Lead Data Scientist',
-      worksFor: { '@type': 'Organization', name: 'InventaCore' },
+      jobTitle: 'Founder & Lead AI Engineer',
+      worksFor: { '@type': 'Organization', name: siteConfig.name },
       knowsAbout: ['Machine Learning', 'Data Science', 'AI', 'LLM Systems', 'Python'],
     },
     {
       '@type': 'Person',
       name: 'Imran Shah Kazmi',
       jobTitle: 'Senior Data Scientist',
-      worksFor: { '@type': 'Organization', name: 'InventaCore' },
+      worksFor: { '@type': 'Organization', name: siteConfig.name },
       knowsAbout: ['Data Analytics', 'Predictive Modeling', 'Feature Engineering'],
     },
     {
       '@type': 'Person',
-      name: 'Dr. Fiasal Shabbir',
+      name: 'Dr. Faisal Shabbir',
       jobTitle: 'Senior Data Scientist',
-      worksFor: { '@type': 'Organization', name: 'InventaCore' },
+      worksFor: { '@type': 'Organization', name: siteConfig.name },
       knowsAbout: ['Advanced Analytics', 'Predictive Modeling', 'Statistical Research'],
     },
     {

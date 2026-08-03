@@ -39,7 +39,7 @@ export default function Cta() {
               </div>
 
               <p className="mt-6 text-sm text-muted-foreground">
-                We sign NDAs before technical discussions. Full code and model IP ownership guaranteed.
+                Mutual NDAs are available when confidential technical or data-related information needs to be shared. Ownership of custom deliverables is defined in the signed agreement.
               </p>
             </div>
 
