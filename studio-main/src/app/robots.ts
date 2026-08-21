@@ -11,6 +11,8 @@ export default function robots(): MetadataRoute.Robots {
           '/free-consultation/thank-you',
           '/custom-quote/thank-you',
           '/_next/',
+          '/verify',
+          '/certificates/',
         ],
       },
       {

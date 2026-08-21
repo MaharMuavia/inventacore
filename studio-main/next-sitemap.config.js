@@ -9,7 +9,7 @@ module.exports = {
   priority: 0.7,
   sitemapSize: 5000,
   trailingSlash: false,
-  exclude: ['/api/*'],
+  exclude: ['/api/*', '/verify', '/verify/*'],
   transform: async (_, path) => ({
     loc: `${siteUrl}${path}`,
     changefreq: 'weekly',
@@ -21,6 +21,7 @@ module.exports = {
       {
         userAgent: '*',
         allow: '/',
+        disallow: ['/verify', '/certificates/'],
       },
     ],
     additionalSitemaps: [`${siteUrl}/sitemap.xml`],

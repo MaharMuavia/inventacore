@@ -1,0 +1,212 @@
+[
+  {
+    "serial": "INV-INT-2026-0101",
+    "name": "Musfirah Ather",
+    "university": "Islamia University of Bahawalpur",
+    "certTrack": "AI & Machine Learning",
+    "projectTitle": "Fake Job Posting Detector",
+    "projectCategory": "Apps for Everyday Life",
+    "summary": "A machine-learning web app that reads a job advertisement and instantly rates how likely it is to be a scam. It gives a clear Low / Medium / High risk score and shows the red flags behind it, so job seekers can avoid fraud before they apply.",
+    "features": [
+      "Paste any job post and get an instant 0–100% fraud-risk score",
+      "Clear Low / Medium / High risk label",
+      "Shows the specific red flags (e.g. missing salary, no company logo)",
+      "Built-in example posts for quick testing",
+      "Runs as a live, public web app"
+    ],
+    "tech": ["Python", "scikit-learn", "XGBoost", "TF-IDF", "Streamlit"],
+    "status": "Functional",
+    "liveUrl": "https://fake-job-detector-mbyyeujkd4mapp3bfjdxlb8.streamlit.app/",
+    "duration": "11 Jul – 10 Aug 2026",
+    "issued": "10 Aug 2026"
+  },
+  {
+    "serial": "INV-INT-2026-0102",
+    "name": "Fajar Khalid",
+    "university": "University of the Punjab, Lahore",
+    "certTrack": "Machine Learning & Analytics",
+    "projectTitle": "Retention Radar",
+    "projectCategory": "Work and Productivity",
+    "summary": "An HR dashboard that predicts which employees are at risk of resigning. HR uploads staff data and instantly sees a Low / Medium / High resignation-risk score for each person, the main reasons behind it, and a suggested action — so teams can act before good people leave.",
+    "features": [
+      "Secure email / password login",
+      "Bulk CSV upload or manual entry of employee data",
+      "AI risk score for every employee with the top driving factors",
+      "Add, edit, delete records and leave dated notes",
+      "Dashboard charts plus one-click CSV / PDF reports"
+    ],
+    "tech": ["React", "Firebase", "scikit-learn (Logistic Regression)", "Chart.js"],
+    "status": "Functional",
+    "liveUrl": "https://fajarkhalid60-stack.github.io/retention-radar/",
+    "duration": "11 Jul – 10 Aug 2026",
+    "issued": "10 Aug 2026"
+  },
+  {
+    "serial": "INV-INT-2026-0103",
+    "name": "Sumra Ahsan",
+    "university": "University of Agriculture, Faisalabad",
+    "certTrack": "Full-Stack Web Development",
+    "projectTitle": "StudyFlow AI",
+    "projectCategory": "Education",
+    "summary": "An all-in-one study planner that keeps a student's subjects, assignments, attendance and GPA in one simple dashboard. It needs no login and no internet — everything runs and saves right in the browser.",
+    "features": [
+      "One dashboard for subjects, assignments, attendance and GPA",
+      "Assignments auto-sorted by due date with overdue highlights",
+      "Pomodoro focus timer with a daily goals checklist",
+      "Attendance progress rings and a real GPA calculator",
+      "Dark mode, command palette, and export / import backup"
+    ],
+    "tech": ["React 19", "Vite", "Tailwind CSS", "Chart.js", "Browser localStorage"],
+    "status": "Fully functional",
+    "liveUrl": "https://studyflowai-sa.netlify.app/",
+    "duration": "11 Jul – 10 Aug 2026",
+    "issued": "10 Aug 2026"
+  },
+  {
+    "serial": "INV-INT-2026-0104",
+    "name": "Muhammad Mudassar",
+    "university": "International Islamic University, Islamabad",
+    "certTrack": "Full-Stack AI Development",
+    "projectTitle": "MockMate AI",
+    "projectCategory": "Education",
+    "summary": "An AI mock-interview platform that helps candidates practise technical and HR interviews. It generates questions for different tech roles, lets you answer by voice or text, then scores each answer and shows where to improve on a skills chart.",
+    "features": [
+      "Question sets for 7 tech roles and 3 difficulty levels",
+      "Answer by voice (speech-to-text) or by typing",
+      "AI scores each answer and gives feedback",
+      "5-point skills radar and performance charts",
+      "Upload your resume to tailor the questions"
+    ],
+    "tech": ["Next.js 14", "React 18", "FastAPI", "Gemini AI", "Recharts"],
+    "status": "Functional (local demo)",
+    "liveUrl": "",
+    "duration": "11 Jul – 10 Aug 2026",
+    "issued": "10 Aug 2026"
+  },
+  {
+    "serial": "INV-INT-2026-0105",
+    "name": "Muhammad Hanzala Asif",
+    "university": "Virtual University of Pakistan",
+    "certTrack": "Generative AI & LLM Apps",
+    "projectTitle": "Lyla AI",
+    "projectCategory": "Apps for Everyday Life",
+    "summary": "A friendly AI well-being companion. Lyla offers supportive chat, mood check-ins and simple self-help guidance through an easy, calming interface — a private space to talk when you need one.",
+    "features": [
+      "AI-powered supportive chat",
+      "Mood and self-reflection support",
+      "Everyday self-help and habit guidance",
+      "Personalised AI responses",
+      "Simple, friendly interface"
+    ],
+    "tech": ["React", "TypeScript", "Tailwind CSS", "Supabase", "Gemini API"],
+    "status": "Functional",
+    "liveUrl": "https://lovable.dev/preview/FvgOhljE1IzWVEhJiocDt7PeHsO1sQw9",
+    "duration": "11 Jul – 10 Aug 2026",
+    "issued": "10 Aug 2026"
+  },
+  {
+    "serial": "INV-INT-2026-0106",
+    "name": "Umer Akbar",
+    "university": "SZABIST University, Islamabad",
+    "certTrack": "Agentic AI & Multimodal RAG",
+    "projectTitle": "Multimodal Real-Time Inspector",
+    "projectCategory": "Work and Productivity",
+    "summary": "An AI safety-inspection assistant. You upload a photo of a site or component and pick a rule category; the app checks the image against official regulation documents, flags possible violations, cites the exact rule, and writes a clean report — turning slow manual compliance checks into seconds.",
+    "features": [
+      "Upload a site or asset photo for automatic checking",
+      "Choose the regulation category to inspect against",
+      "Searches the real rulebooks (RAG) to stay accurate",
+      "Flags violations and cites the exact rule broken",
+      "Generates a clear report and keeps an inspection history"
+    ],
+    "tech": ["Python", "Streamlit", "LangChain", "FAISS", "Google Gemini (multimodal)"],
+    "status": "Fully functional",
+    "liveUrl": "https://inventacore-compliance-engine-me5tkenj8we2khq26bo4eq.streamlit.app/",
+    "duration": "11 Jul – 10 Aug 2026",
+    "issued": "10 Aug 2026"
+  },
+  {
+    "serial": "INV-INT-2026-0107",
+    "name": "Manaal Pervaiz",
+    "university": "The University of Lahore",
+    "certTrack": "Generative AI & RAG",
+    "projectTitle": "AI Document Intelligence Assistant",
+    "projectCategory": "Work and Productivity",
+    "summary": "A document assistant that reads your PDFs, Word or text files and lets you ask questions about them in plain language, with answers backed by the exact source. It also writes summaries and pulls out key details like names, dates and action items.",
+    "features": [
+      "Drag-and-drop upload for PDF, Word and text files",
+      "Ask questions and get source-backed answers (RAG)",
+      "Automatic summaries and key-point extraction",
+      "Pulls out names, dates, tasks and deadlines",
+      "Export summaries to PDF or data to JSON"
+    ],
+    "tech": ["React 18", "FastAPI", "LangChain", "ChromaDB", "Groq (Llama 3.1)"],
+    "status": "Functional",
+    "liveUrl": "https://ai-doc-intelligent-assistant-production.up.railway.app",
+    "duration": "11 Jul – 10 Aug 2026",
+    "issued": "10 Aug 2026"
+  },
+  {
+    "serial": "INV-INT-2026-0108",
+    "name": "Kinza Chaudhary",
+    "university": "The Islamia University of Bahawalpur",
+    "certTrack": "Full-Stack Web Development",
+    "projectTitle": "StudySync",
+    "projectCategory": "Education",
+    "summary": "A student dashboard that brings subjects, assignments, deadlines, calendar and progress into one clean place, with smart reminders so nothing gets missed.",
+    "features": [
+      "Dashboard with live stats and smart reminders",
+      "Colour-coded subjects and priority-based assignments",
+      "Calendar view with deadline highlights",
+      "Search and filter assignments",
+      "Progress tracker with completion percentage"
+    ],
+    "tech": ["Python", "Flask", "SQLite", "Bootstrap 5", "Jinja2"],
+    "status": "Fully functional",
+    "liveUrl": "https://kinza123.pythonanywhere.com",
+    "duration": "11 Jul – 10 Aug 2026",
+    "issued": "10 Aug 2026"
+  },
+  {
+    "serial": "INV-INT-2026-0109",
+    "name": "Aiman Zahoor",
+    "university": "Barani Institute of Information Technology",
+    "certTrack": "Full-Stack Web Development",
+    "projectTitle": "Focus Matrix",
+    "projectCategory": "Work and Productivity",
+    "summary": "A task manager that helps you focus on what matters. It organises to-dos across list, priority-matrix, calendar and kanban views, supports recurring tasks, and tracks your streaks and productivity.",
+    "features": [
+      "Task management with List, Matrix, Calendar and Kanban views",
+      "Recurring tasks and bulk actions",
+      "Search, filter and a full activity log",
+      "Streaks and productivity analytics",
+      "Secure login and dark mode"
+    ],
+    "tech": ["React 18", "Vite", "Tailwind CSS", "Supabase", "PostgreSQL"],
+    "status": "Fully functional",
+    "liveUrl": "https://luxury-cactus-fc2c95.netlify.app",
+    "duration": "11 Jul – 10 Aug 2026",
+    "issued": "10 Aug 2026"
+  },
+  {
+    "serial": "INV-INT-2026-0110",
+    "name": "Kashan Haider",
+    "university": "International Islamic University, Islamabad",
+    "certTrack": "Agentic AI Systems",
+    "projectTitle": "Multi-Agent Code Review System",
+    "projectCategory": "Developer Tools",
+    "summary": "An automated code-review system that uses a team of seven AI agents to inspect code for security holes, performance problems and bad practices, then writes tests, fixes the issues, and re-checks until the tests pass.",
+    "features": [
+      "Analyses code structure for security and quality issues",
+      "Seven specialised agents (security, performance, tests and more)",
+      "Runs generated tests in an isolated sandbox",
+      "Automatically patches problems and re-verifies",
+      "Side-by-side before / after code view"
+    ],
+    "tech": ["Next.js", "React 19", "FastAPI", "LangGraph", "Monaco Editor"],
+    "status": "Prototype",
+    "liveUrl": "",
+    "duration": "11 Jul – 10 Aug 2026",
+    "issued": "10 Aug 2026"
+  }
+]

@@ -269,3 +269,109 @@ test('Hero uses neutral language without worldwide or production-ready claims', 
   assert.ok(!fileContent.includes('production-ready'));
   assert.ok(fileContent.includes('for startups and organizations'));
 });
+
+const INTERN_NAMES = [
+  'Musfirah Ather',
+  'Fajar Khalid',
+  'Sumra Ahsan',
+  'Muhammad Mudassar',
+  'Muhammad Hanzala Asif',
+  'Umer Akbar',
+  'Manaal Pervaiz',
+  'Kinza Chaudhary',
+  'Aiman Zahoor',
+  'Kashan Haider',
+];
+
+const REQUIRED_CERT_FIELDS = [
+  'serial',
+  'name',
+  'university',
+  'certTrack',
+  'projectTitle',
+  'projectCategory',
+  'summary',
+  'features',
+  'tech',
+  'status',
+  'duration',
+  'issued',
+];
+
+function readCertificates(): Array<Record<string, unknown>> {
+  return JSON.parse(
+    fs.readFileSync(path.join(rootDir, 'src/content/certificates.json'), 'utf-8')
+  );
+}
+
+test('Certificate data covers all 10 interns with unique serials and required fields', () => {
+  const certs = readCertificates();
+  assert.equal(certs.length, 10);
+
+  const serials = new Set(certs.map(c => String(c.serial)));
+  assert.equal(serials.size, 10, 'serials must be unique');
+
+  const names = certs.map(c => String(c.name));
+  for (const intern of INTERN_NAMES) {
+    assert.ok(names.includes(intern), `missing certificate for ${intern}`);
+  }
+
+  for (const cert of certs) {
+    assert.match(String(cert.serial), /^INV-INT-2026-\d{4}$/);
+    for (const field of REQUIRED_CERT_FIELDS) {
+      const value = cert[field];
+      assert.ok(
+        value !== undefined && value !== null && value !== '',
+        `${String(cert.serial)} is missing "${field}"`
+      );
+    }
+    assert.ok(
+      Array.isArray(cert.features) && (cert.features as unknown[]).length > 0,
+      `${String(cert.serial)} has no features`
+    );
+    assert.ok(
+      Array.isArray(cert.tech) && (cert.tech as unknown[]).length > 0,
+      `${String(cert.serial)} has no tech`
+    );
+  }
+});
+
+test('Each certificate has a downloadable HTML and a QR encoding its verify URL', () => {
+  const certs = readCertificates();
+  for (const cert of certs) {
+    const serial = String(cert.serial);
+    assert.ok(
+      fs.existsSync(path.join(rootDir, `public/certificates/${serial}.html`)),
+      `missing downloadable certificate for ${serial}`
+    );
+    const svgPath = path.join(rootDir, `public/verify/qr/${serial}.svg`);
+    assert.ok(fs.existsSync(svgPath), `missing QR code for ${serial}`);
+    const svg = fs.readFileSync(svgPath, 'utf-8');
+    assert.ok(svg.trimStart().startsWith('<svg'));
+    assert.ok(
+      svg.includes(`/verify/${serial}`),
+      `QR for ${serial} does not encode its verify URL`
+    );
+  }
+});
+
+test('Verification routes are unlisted (robots disallow + sitemap exclude)', () => {
+  const robots = fs.readFileSync(
+    path.join(rootDir, 'src/app/robots.ts'),
+    'utf-8'
+  );
+  assert.ok(robots.includes("'/verify'"));
+  assert.ok(robots.includes("'/certificates/'"));
+
+  const sitemap = fs.readFileSync(
+    path.join(rootDir, 'next-sitemap.config.js'),
+    'utf-8'
+  );
+  assert.ok(sitemap.includes("'/verify'"));
+
+  const verifyPage = fs.readFileSync(
+    path.join(rootDir, 'src/app/verify/[serial]/page.tsx'),
+    'utf-8'
+  );
+  assert.ok(verifyPage.includes('index: false'));
+});
