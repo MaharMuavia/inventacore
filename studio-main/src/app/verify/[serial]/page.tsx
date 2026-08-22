@@ -25,7 +25,11 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { siteConfig } from '@/lib/site';
-import { allSerials, getCertificate } from '@/lib/certificates';
+import {
+  allSerials,
+  getCertificate,
+  type CertificateProject,
+} from '@/lib/certificates';
 
 interface PageProps {
   params: Promise<{ serial: string }>;
@@ -42,7 +46,7 @@ export async function generateMetadata({
   const cert = getCertificate(serial);
 
   const title = cert
-    ? `Verified: ${cert.name} — ${cert.projectTitle} | InventaCore AI`
+    ? `Verified: ${cert.name} | InventaCore AI`
     : `Certificate not found | InventaCore AI`;
 
   return {
@@ -85,6 +89,72 @@ function MetaItem({
   );
 }
 
+function ProjectCard({
+  project,
+  eyebrow,
+}: {
+  project: CertificateProject;
+  eyebrow: string;
+}) {
+  return (
+    <Card className="border-border/70 bg-card/80 shadow-lg">
+      <CardHeader>
+        <span className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+          {eyebrow}
+        </span>
+        <CardTitle className="mt-1 font-headline text-2xl sm:text-3xl">
+          {project.title}
+        </CardTitle>
+        <div className="mt-2 flex flex-wrap gap-2">
+          <Badge variant="secondary">{project.category}</Badge>
+          <Badge variant="outline">{project.status}</Badge>
+        </div>
+        <CardDescription className="mt-4 text-sm leading-7 text-muted-foreground">
+          {project.summary}
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-6">
+        <div>
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            What it does
+          </h3>
+          <ul className="mt-3 space-y-2">
+            {project.features.map(feature => (
+              <li key={feature} className="flex items-start gap-3 text-sm">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
+                <span className="text-foreground/90">{feature}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            <Cpu className="h-3.5 w-3.5" />
+            Built with
+          </h3>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {project.tech.map(tool => (
+              <Badge key={tool} variant="outline" className="font-normal">
+                {tool}
+              </Badge>
+            ))}
+          </div>
+        </div>
+
+        {project.liveUrl && (
+          <Button asChild variant="outline" className="w-full sm:w-auto">
+            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+              View live project
+              <ExternalLink className="ml-2 h-4 w-4" />
+            </a>
+          </Button>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
 export default async function VerifyCertificatePage({ params }: PageProps) {
   const { serial } = await params;
   const cert = getCertificate(serial);
@@ -120,6 +190,7 @@ export default async function VerifyCertificatePage({ params }: PageProps) {
   }
 
   const verifyUrl = `${siteConfig.url}/verify/${cert.serial}`;
+  const multiple = cert.projects.length > 1;
 
   return (
     <>
@@ -156,7 +227,7 @@ export default async function VerifyCertificatePage({ params }: PageProps) {
               <span className="font-semibold text-foreground">
                 {cert.certTrack}
               </span>
-              , building the project below.
+              , building the {multiple ? 'projects' : 'project'} below.
             </p>
             <div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
               <span className="font-mono">{cert.serial}</span>
@@ -173,66 +244,20 @@ export default async function VerifyCertificatePage({ params }: PageProps) {
       <section className="pb-16 md:pb-24">
         <div className="container mx-auto px-4">
           <div className="mx-auto grid max-w-4xl gap-8 lg:grid-cols-[1fr_300px] lg:items-start">
-            {/* Project */}
-            <Card className="border-border/70 bg-card/80 shadow-lg">
-              <CardHeader>
-                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-                  Internship Project
-                </span>
-                <CardTitle className="mt-1 font-headline text-2xl sm:text-3xl">
-                  {cert.projectTitle}
-                </CardTitle>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  <Badge variant="secondary">{cert.projectCategory}</Badge>
-                  <Badge variant="outline">{cert.status}</Badge>
-                </div>
-                <CardDescription className="mt-4 text-sm leading-7 text-muted-foreground">
-                  {cert.summary}
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                <div>
-                  <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    What it does
-                  </h3>
-                  <ul className="mt-3 space-y-2">
-                    {cert.features.map(feature => (
-                      <li key={feature} className="flex items-start gap-3 text-sm">
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
-                        <span className="text-foreground/90">{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div>
-                  <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    <Cpu className="h-3.5 w-3.5" />
-                    Built with
-                  </h3>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {cert.tech.map(tool => (
-                      <Badge key={tool} variant="outline" className="font-normal">
-                        {tool}
-                      </Badge>
-                    ))}
-                  </div>
-                </div>
-
-                {cert.liveUrl && (
-                  <Button asChild variant="outline" className="w-full sm:w-auto">
-                    <a
-                      href={cert.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      View live project
-                      <ExternalLink className="ml-2 h-4 w-4" />
-                    </a>
-                  </Button>
-                )}
-              </CardContent>
-            </Card>
+            {/* Projects */}
+            <div className="space-y-6">
+              {cert.projects.map((project, i) => (
+                <ProjectCard
+                  key={project.title}
+                  project={project}
+                  eyebrow={
+                    multiple
+                      ? `Internship Project ${i + 1} of ${cert.projects.length}`
+                      : 'Internship Project'
+                  }
+                />
+              ))}
+            </div>
 
             {/* Verification details + QR */}
             <div className="space-y-6">

@@ -22,8 +22,13 @@ place to edit.
 
 - The app reads it through [`src/lib/certificates.ts`](../src/lib/certificates.ts)
   (`allCertificates`, `getCertificate(serial)`, `allSerials()`).
-- Content was sourced from the interns' project-submission sheet
-  (name, project, description, features, tech, live link, university).
+- Each certificate has a `projects` array with **one or two** projects
+  (`title`, `category`, `summary`, `features`, `tech`, `status`, `liveUrl`).
+  Content was sourced from the two intern submission sheets (a project build
+  and a business-automation challenge). Nine interns submitted both; one
+  submitted a single project.
+- **Serials are secret**: `INV-INT-2026-XXXX-XXXX` (cryptographically random
+  hex), so certificates cannot be enumerated by guessing sequential numbers.
 
 ## Regenerating certificates + QR codes
 
@@ -56,7 +61,12 @@ Verification pages are reachable by link/QR but are **not** discoverable:
 
 ## Adding or changing an intern
 
-1. Edit `src/content/certificates.json` (keep serials unique,
-   format `INV-INT-2026-XXXX`).
+1. Edit `src/content/certificates.json` (keep serials unique and secret,
+   format `INV-INT-2026-XXXX-XXXX`; generate with
+   `python -c "import secrets;print('INV-INT-2026-%s-%s'%(secrets.token_hex(2).upper(),secrets.token_hex(2).upper()))"`).
 2. Run `python scripts/build_certificates.py`.
 3. `npm test` (validates data + generated assets) and `npm run build`.
+
+> Changing a serial changes that certificate's URL and QR code, so only do it
+> deliberately. Delete the old `public/certificates/<old>.html` and
+> `public/verify/qr/<old>.svg` when a serial changes.

@@ -91,17 +91,30 @@ def qr_svg(url: str, px: int, inline: bool) -> str:
     return body
 
 
+def _join_titles(titles: list[str]) -> str:
+    """'<b>A</b>' | '<b>A</b> and <b>B</b>' | '<b>A</b>, <b>B</b> and <b>C</b>'."""
+    bolded = [f"<b>{t}</b>" for t in titles]
+    if len(bolded) == 1:
+        return bolded[0]
+    return ", ".join(bolded[:-1]) + " and " + bolded[-1]
+
+
 def build_certificate(base_html: str, cert: dict) -> str:
     name = html.escape(cert["name"])
-    title = html.escape(cert["projectTitle"])
     track = html.escape(cert["certTrack"])
     serial = cert["serial"]
+
+    titles = [html.escape(p["title"]) for p in cert["projects"]]
+    projects_str = _join_titles(titles)
+    # Comma before the trailing "and demonstrating..." only when >1 project,
+    # to avoid an awkward double "and".
+    connector = ", and" if len(titles) > 1 else " and"
 
     body_copy = (
         '<div class="body-copy">\n'
         "      has successfully completed the "
         "<b>InventaCore AI Virtual Internship Program</b>, building "
-        f"<b>{title}</b> and demonstrating strong applied skills in "
+        f"{projects_str}{connector} demonstrating strong applied skills in "
         f"<b>{track}</b> — completing all assigned project briefs with "
         "consistency, initiative, and technical rigor over the course of the "
         "program.\n    </div>"
@@ -150,7 +163,8 @@ def main():
         (OUT_QR / f"{serial}.svg").write_text(
             qr_svg(verify_url, px=240, inline=False), encoding="utf-8"
         )
-        print(f"  {serial}  {cert['name']:<24}  {cert['projectTitle']}")
+        titles = " + ".join(p["title"] for p in cert["projects"])
+        print(f"  {serial}  {cert['name']:<24}  {titles}")
 
     print(f"\nGenerated {len(certs)} certificates -> {OUT_CERT}")
     print(f"Generated {len(certs)} QR codes     -> {OUT_QR}")

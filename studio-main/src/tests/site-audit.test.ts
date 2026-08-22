@@ -288,14 +288,18 @@ const REQUIRED_CERT_FIELDS = [
   'name',
   'university',
   'certTrack',
-  'projectTitle',
-  'projectCategory',
+  'duration',
+  'issued',
+  'projects',
+];
+
+const REQUIRED_PROJECT_FIELDS = [
+  'title',
+  'category',
   'summary',
   'features',
   'tech',
   'status',
-  'duration',
-  'issued',
 ];
 
 function readCertificates(): Array<Record<string, unknown>> {
@@ -304,7 +308,7 @@ function readCertificates(): Array<Record<string, unknown>> {
   );
 }
 
-test('Certificate data covers all 10 interns with unique serials and required fields', () => {
+test('Certificate data covers all 10 interns with unique secret serials and required fields', () => {
   const certs = readCertificates();
   assert.equal(certs.length, 10);
 
@@ -317,7 +321,12 @@ test('Certificate data covers all 10 interns with unique serials and required fi
   }
 
   for (const cert of certs) {
-    assert.match(String(cert.serial), /^INV-INT-2026-\d{4}$/);
+    // Secret serial: INV-INT-2026-XXXX-XXXX (random hex), never sequential.
+    assert.match(
+      String(cert.serial),
+      /^INV-INT-2026-[0-9A-F]{4}-[0-9A-F]{4}$/,
+      `${String(cert.serial)} is not a valid secret serial`
+    );
     for (const field of REQUIRED_CERT_FIELDS) {
       const value = cert[field];
       assert.ok(
@@ -325,15 +334,37 @@ test('Certificate data covers all 10 interns with unique serials and required fi
         `${String(cert.serial)} is missing "${field}"`
       );
     }
+
+    const projects = cert.projects as Array<Record<string, unknown>>;
     assert.ok(
-      Array.isArray(cert.features) && (cert.features as unknown[]).length > 0,
-      `${String(cert.serial)} has no features`
+      Array.isArray(projects) && projects.length >= 1 && projects.length <= 2,
+      `${String(cert.serial)} must have 1–2 projects`
     );
-    assert.ok(
-      Array.isArray(cert.tech) && (cert.tech as unknown[]).length > 0,
-      `${String(cert.serial)} has no tech`
-    );
+    for (const project of projects) {
+      for (const field of REQUIRED_PROJECT_FIELDS) {
+        const value = project[field];
+        assert.ok(
+          value !== undefined && value !== null && value !== '',
+          `${String(cert.serial)} project is missing "${field}"`
+        );
+      }
+      assert.ok(
+        Array.isArray(project.features) &&
+          (project.features as unknown[]).length > 0,
+        `${String(cert.serial)} project "${String(project.title)}" has no features`
+      );
+      assert.ok(
+        Array.isArray(project.tech) && (project.tech as unknown[]).length > 0,
+        `${String(cert.serial)} project "${String(project.title)}" has no tech`
+      );
+    }
   }
+
+  // Every intern submitted two projects except Kashan Haider (one).
+  const twoProjectCount = certs.filter(
+    c => (c.projects as unknown[]).length === 2
+  ).length;
+  assert.equal(twoProjectCount, 9, 'nine interns should have two projects');
 });
 
 test('Each certificate has a downloadable HTML and a QR encoding its verify URL', () => {

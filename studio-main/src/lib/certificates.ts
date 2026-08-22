@@ -1,23 +1,12 @@
 import certificatesData from '@/content/certificates.json';
 
 /**
- * A single issued internship certificate.
- *
- * The canonical data lives in `src/content/certificates.json` so that the
- * Next.js app and the static-certificate generator
- * (`scripts/build_certificates.py`) share one source of truth.
+ * A single project an intern built during the program.
  */
-export type Certificate = {
-  /** Unique serial, also used as the verification URL segment. */
-  serial: string;
-  /** Recipient full name. */
-  name: string;
-  university: string;
-  /** Skill/domain track shown on the certificate. */
-  certTrack: string;
-  projectTitle: string;
-  /** Project category from the submission ("Education", "Developer Tools", ...). */
-  projectCategory: string;
+export type CertificateProject = {
+  title: string;
+  /** Project category / track ("Education", "Customer Operations", ...). */
+  category: string;
   /** Plain-English description of what the project does. */
   summary: string;
   /** Key features in simple words. */
@@ -28,15 +17,34 @@ export type Certificate = {
   status: string;
   /** Live project link, or "" when there is none. */
   liveUrl: string;
+};
+
+/**
+ * A single issued internship certificate.
+ *
+ * The canonical data lives in `src/content/certificates.json` so that the
+ * Next.js app and the static-certificate generator
+ * (`scripts/build_certificates.py`) share one source of truth.
+ */
+export type Certificate = {
+  /** Unique, unguessable secret serial; also the verification URL segment. */
+  serial: string;
+  /** Recipient full name. */
+  name: string;
+  university: string;
+  /** Skill/domain track shown on the certificate. */
+  certTrack: string;
   /** Internship duration, e.g. "11 Jul – 10 Aug 2026". */
   duration: string;
   /** Issue date, e.g. "10 Aug 2026". */
   issued: string;
+  /** The project(s) the intern built (one or more). */
+  projects: CertificateProject[];
 };
 
 export const allCertificates: Certificate[] = certificatesData as Certificate[];
 
-/** Normalise a serial for tolerant matching (case / spacing / separators). */
+/** Normalise a serial for tolerant matching (case / spacing). */
 function normalizeSerial(serial: string): string {
   return serial.trim().toUpperCase().replace(/\s+/g, '');
 }
