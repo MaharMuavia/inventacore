@@ -280,7 +280,6 @@ const INTERN_NAMES = [
   'Manaal Pervaiz',
   'Kinza Chaudhary',
   'Aiman Zahoor',
-  'Kashan Haider',
 ];
 
 const REQUIRED_CERT_FIELDS = [
@@ -308,12 +307,12 @@ function readCertificates(): Array<Record<string, unknown>> {
   );
 }
 
-test('Certificate data covers all 10 interns with unique secret serials and required fields', () => {
+test('Certificate data covers all interns with unique secret serials and required fields', () => {
   const certs = readCertificates();
-  assert.equal(certs.length, 10);
+  assert.equal(certs.length, INTERN_NAMES.length);
 
   const serials = new Set(certs.map(c => String(c.serial)));
-  assert.equal(serials.size, 10, 'serials must be unique');
+  assert.equal(serials.size, certs.length, 'serials must be unique');
 
   const names = certs.map(c => String(c.name));
   for (const intern of INTERN_NAMES) {
@@ -360,11 +359,15 @@ test('Certificate data covers all 10 interns with unique secret serials and requ
     }
   }
 
-  // Every intern submitted two projects except Kashan Haider (one).
+  // Every remaining intern submitted two projects.
   const twoProjectCount = certs.filter(
     c => (c.projects as unknown[]).length === 2
   ).length;
-  assert.equal(twoProjectCount, 9, 'nine interns should have two projects');
+  assert.equal(
+    twoProjectCount,
+    certs.length,
+    'every intern should have two projects'
+  );
 });
 
 test('Each certificate has a downloadable HTML and a QR encoding its verify URL', () => {
