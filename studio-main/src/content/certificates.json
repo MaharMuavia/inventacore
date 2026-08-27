@@ -358,5 +358,45 @@
         "liveUrl": "https://zesty-gelato-26f054.netlify.app"
       }
     ]
+  },
+  {
+    "serial": "INV-INT-2026-52C4-BC61",
+    "name": "Kashan Haider",
+    "university": "International Islamic University, Islamabad",
+    "certTrack": "Agentic AI & Automation",
+    "duration": "11 Jul – 10 Aug 2026",
+    "issued": "10 Aug 2026",
+    "projects": [
+      {
+        "title": "Multi-Agent Code Review System",
+        "category": "Developer Tools",
+        "summary": "An automated code-review system that uses a team of seven AI agents to inspect code for security holes, performance problems and bad practices, then writes tests, fixes the issues, and re-checks until the tests pass.",
+        "features": [
+          "Analyses code structure for security and quality issues",
+          "Seven specialised agents (security, performance, tests and more)",
+          "Runs generated tests in an isolated sandbox",
+          "Automatically patches problems and re-verifies",
+          "Side-by-side before / after code view"
+        ],
+        "tech": ["Next.js", "React 19", "FastAPI", "LangGraph", "Monaco Editor"],
+        "status": "Prototype",
+        "liveUrl": ""
+      },
+      {
+        "title": "Agentic CRM Router",
+        "category": "Sales & Business Development",
+        "summary": "An automated lead-qualification pipeline. A web form captures inbound leads, and an n8n + Python engine instantly scores each one and sorts it into Hot, Warm or Cold based on company details and intent keywords, then logs it straight to the CRM — no manual data entry.",
+        "features": [
+          "Modern lead-capture web form",
+          "Instant scoring the moment a lead is submitted",
+          "Validates company email domains and reads intent keywords",
+          "Sorts leads into Hot / Warm / Cold tiers",
+          "Auto-logs enriched leads to the CRM (Google Sheets)"
+        ],
+        "tech": ["Next.js", "React", "FastAPI", "n8n", "Google Sheets"],
+        "status": "Functional",
+        "liveUrl": ""
+      }
+    ]
   }
 ]

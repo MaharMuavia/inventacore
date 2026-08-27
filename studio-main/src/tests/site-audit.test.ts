@@ -280,6 +280,7 @@ const INTERN_NAMES = [
   'Manaal Pervaiz',
   'Kinza Chaudhary',
   'Aiman Zahoor',
+  'Kashan Haider',
 ];
 
 const REQUIRED_CERT_FIELDS = [

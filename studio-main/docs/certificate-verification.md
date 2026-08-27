@@ -25,7 +25,7 @@ place to edit.
 - Each certificate has a `projects` array with **one or two** projects
   (`title`, `category`, `summary`, `features`, `tech`, `status`, `liveUrl`).
   Content was sourced from the two intern submission sheets (a project build
-  and a business-automation challenge); each intern submitted both.
+  and a business-automation challenge). Each certificate lists two projects.
 - **Serials are secret**: `INV-INT-2026-XXXX-XXXX` (cryptographically random
   hex), so certificates cannot be enumerated by guessing sequential numbers.
 
