@@ -2,8 +2,39 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import nextConfig from '../../next.config';
 
 const rootDir = path.resolve(__dirname, '../..');
+
+test('the Academy rewrite forwards only the Academy namespace to its configured origin', async (t) => {
+  const original = process.env.ACADEMY_ORIGIN;
+  t.after(() => {
+    if (original === undefined) delete process.env.ACADEMY_ORIGIN;
+    else process.env.ACADEMY_ORIGIN = original;
+  });
+
+  delete process.env.ACADEMY_ORIGIN;
+  assert.deepEqual(await nextConfig.rewrites?.(), []);
+  for (const origin of ['http://127.0.0.1:9003', 'https://academy-build.example.com']) {
+    process.env.ACADEMY_ORIGIN = ` ${origin}/ `;
+    assert.deepEqual(await nextConfig.rewrites?.(), [
+      { source: '/academy/:path*', destination: `${origin}/academy/:path*` },
+    ]);
+  }
+
+  for (const origin of [
+    'not an origin',
+    'https://inventacore.org',
+    'https://www.inventacore.org',
+    'https://academy-build.example.com/academy',
+    'https://name:password@academy-build.example.com',
+    'https://academy-build.example.com?token=example',
+    'http://academy-build.example.com',
+  ]) {
+    process.env.ACADEMY_ORIGIN = origin;
+    await assert.rejects(async () => nextConfig.rewrites?.(), /ACADEMY_ORIGIN/);
+  }
+});
 
 test('About page contains professional B2B positioning and required sections', () => {
   const fileContent = fs.readFileSync(

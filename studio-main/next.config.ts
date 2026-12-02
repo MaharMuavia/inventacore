@@ -2,10 +2,35 @@ import type { NextConfig } from 'next';
 import path from 'path';
 
 const CANONICAL_DOMAIN = 'https://inventacore.org';
+const ACADEMY_ROUTE = '/academy/:path*';
+
+function academyOrigin(): string | null {
+  const configured = process.env.ACADEMY_ORIGIN?.trim();
+  if (!configured) return null;
+
+  const invalidOrigin = 'ACADEMY_ORIGIN must be a separate HTTPS origin, or an HTTP loopback origin for local development.';
+  let url: URL;
+  try {
+    url = new URL(configured);
+  } catch {
+    throw new Error(invalidOrigin);
+  }
+
+  const localHttp = url.protocol === 'http:' && ['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname);
+  const corporateHost = ['inventacore.org', 'www.inventacore.org'].includes(url.hostname);
+  if ((url.protocol !== 'https:' && !localHttp) || corporateHost || url.href !== `${url.origin}/`) {
+    throw new Error(invalidOrigin);
+  }
+  return url.origin;
+}
 
 const nextConfig: NextConfig = {
   outputFileTracingRoot: path.join(__dirname),
   trailingSlash: false,
+  async rewrites() {
+    const origin = academyOrigin();
+    return origin ? [{ source: ACADEMY_ROUTE, destination: `${origin}${ACADEMY_ROUTE}` }] : [];
+  },
   async redirects() {
     return [
       // Legacy Service Route Redirects
