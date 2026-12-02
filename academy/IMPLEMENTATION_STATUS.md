@@ -1,0 +1,19 @@
+# Academy implementation status
+
+## Phase 0 and Phase 1
+
+| Work | Status | Evidence or dependency |
+| --- | --- | --- |
+| Repository and infrastructure audit | Tested | Corporate lint, type check, 24 audit tests, and production build passed. |
+| Responsive public homepage, planned paths, pricing and Elite curriculum | Tested | Academy lint, type check, production build, six unit tests and seven HTTP smoke tests passed. Chromium checked 1440 px desktop and 390/320 px mobile sizes, navigation, keyboard access, and theme persistence. |
+| Canonicals, social metadata, and crawl endpoints | Tested | Smoke tests verified metadata and default noindex under `/academy`. Unit tests covered all three sitemap URLs with indexing enabled. |
+| WhatsApp course inquiries and Elite consultation | Tested | Chromium verified the course-specific WhatsApp link and the updated footer and Elite email links. Tests cover draft encoding and the configured WhatsApp number. Live delivery remains unverified. |
+| Academy database and server-delivered consultation intake | Not started | An Academy Supabase project is pending. The local Docker engine was unavailable for running a dev database. |
+| Consultation conversion analytics | Not started | Add alongside the approved event and privacy model. |
+| Public content catalog and remaining public routes | Not started | Publish only when content is ready. Account actions require Phase 2. |
+| Hosting and CI | Implemented | Academy build, lint, type checks and test suites passed locally. A hosted GitHub Actions run is unverified. |
+| Academy route | Tested | All seven Academy smoke tests passed through the corporate production build on loopback. Chromium also verified Academy navigation and the corporate homepage and pricing page. |
+| Production deployment | Blocked | `https://inventacore.org/academy` returns HTTP 404. The `inventa-core` Vercel team uses Hobby. Academy needs a hosting plan that permits commercial use and a production `ACADEMY_ORIGIN` before rollout. |
+| Phases 2–12 | Not started | Acceptance gates are in the implementation plan. |
+
+The first Phase 1 checkpoint is the public site. Continue Phase 1 with a dedicated Supabase development environment, an initial migration, and policy tests for the first persisted workflow. The [architecture](ARCHITECTURE.md) and [implementation plan](IMPLEMENTATION_PLAN.md) record the boundaries and subsequent acceptance gates.
