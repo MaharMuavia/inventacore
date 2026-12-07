@@ -95,7 +95,7 @@ export default function PricingTeaser() {
           ))}
         </div>
          <div className="mt-12 text-center">
-          <Button asChild variant="ghost">
+          <Button asChild variant="ghost" className="h-auto min-h-10 max-w-full whitespace-normal text-center">
             <Link href="/pricing">View Detailed Engagement Framework <ChevronRight className="ml-1 h-4 w-4" /></Link>
           </Button>
         </div>

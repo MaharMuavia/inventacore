@@ -27,7 +27,7 @@ export default function ForwardDeployedEngineer() {
           <p className="price-request">{elite.pricing}</p>
           <div className="actions">
             <ConsultationLink />
-            <Link className="button button-elite-outline" href="#curriculum">Explore the Curriculum</Link>
+            <Link className="button button-outline" href="#curriculum">Explore the Curriculum</Link>
           </div>
         </div>
       </section>

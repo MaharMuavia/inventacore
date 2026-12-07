@@ -50,7 +50,7 @@ export default function Hero() {
 
       <div className="container relative z-10 mx-auto px-4 sm:px-6 text-center">
         <div className="mx-auto max-w-4xl">
-          <div className="mb-4 inline-flex items-center rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-xs font-semibold text-primary backdrop-blur-sm">
+          <div className="mb-4 inline-flex items-center rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 font-mono text-xs uppercase tracking-wide text-primary backdrop-blur-sm">
             B2B AI Software &amp; Engineering Firm
           </div>
           <h1 className="font-headline text-balance text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-7xl">
@@ -60,14 +60,14 @@ export default function Hero() {
             {siteConfig.name} designs and builds custom AI agents, LLM applications, machine learning platforms, data systems, and intelligent business automation for startups and organizations.
           </p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-center sm:gap-6">
-            <Button asChild size="lg" className="w-full sm:w-auto">
+            <Button asChild size="lg" className="w-full font-mono uppercase tracking-wide sm:w-auto">
               <Link href="/free-consultation">Book an AI Consultation</Link>
             </Button>
             <Button
               asChild
               variant="outline"
               size="lg"
-              className="w-full sm:w-auto"
+              className="w-full font-mono uppercase tracking-wide sm:w-auto"
             >
               <Link href="/services">
                 Explore Our Services

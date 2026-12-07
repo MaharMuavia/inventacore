@@ -10,9 +10,11 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['var(--font-space-grotesk)', 'ui-sans-serif', 'sans-serif'],
-        headline: ['var(--font-space-grotesk)', 'ui-sans-serif', 'sans-serif'],
-        code: ['monospace'],
+        sans: ['var(--font-mona-sans)', 'ui-sans-serif', 'sans-serif'],
+        body: ['var(--font-mona-sans)', 'ui-sans-serif', 'sans-serif'],
+        headline: ['var(--font-mona-sans)', 'ui-sans-serif', 'sans-serif'],
+        mono: ['var(--font-mona-mono)', 'ui-monospace', 'monospace'],
+        code: ['var(--font-mona-mono)', 'ui-monospace', 'monospace'],
       },
       colors: {
         background: 'hsl(var(--background))',

@@ -14,7 +14,10 @@
 | Hosting and CI | Implemented | Academy build, lint, type checks and test suites passed locally. A hosted GitHub Actions run is unverified. |
 | Academy route | Tested | All seven Academy smoke tests passed through the corporate production build on loopback. Chromium also verified Academy navigation and the corporate homepage and pricing page. |
 | Static hosting export | Published | All seven HTTP smoke tests passed against the public Netlify deployment, including a direct 200 at the slashless `/academy` path. [Academy deployment](https://inventacore-academy.netlify.app/academy) |
-| Existing domain | Pending | `https://inventacore.org/academy` returned HTTP 404 during staging. The corporate Netlify project has its Academy origin configured. Its contact endpoint uses the existing Vercel backend. |
+| Existing domain | Published | Vercel serves the corporate site and forwards `/academy` to the Netlify Academy. All seven production smoke tests passed after the homepage rewrite fix. |
+| Email buttons | Tested locally | The Academy footer and Elite consultation page show Email buttons with the existing recipient. Lint, type checking, the production build, six unit tests, and seven HTTP smoke tests passed. Production deployment is pending. |
+| Typography and motion | Tested locally | Both apps serve Mona Sans and Mona Sans Mono. Chromium verified the fonts, headline animation, reduced-motion behavior, and page widths from 320 to 1440 px. Both production builds passed. The Academy smoke suite includes a check for both font files. Production deployment is pending. |
+| Elite colors | Tested locally | The Elite cards and program banner use the Academy theme colors. Title, description, price, and primary button text each exceed a 4.5:1 contrast ratio in both themes. Production deployment is pending. |
 | Phases 2–12 | Not started | Acceptance gates are in the implementation plan. |
 
 The first Phase 1 checkpoint is the public site. Continue Phase 1 with a dedicated Supabase development environment, an initial migration, and policy tests for the first persisted workflow. The [architecture](ARCHITECTURE.md) and [implementation plan](IMPLEMENTATION_PLAN.md) record the boundaries and subsequent acceptance gates.

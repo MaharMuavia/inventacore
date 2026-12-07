@@ -1,11 +1,25 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import '@fontsource-variable/space-grotesk';
+import localFont from 'next/font/local';
 import './globals.css';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { academy, isIndexingEnabled } from '@/lib/site';
 import brandIcon from './icon.png';
+
+const monaSans = localFont({
+  src: './fonts/mona-sans.woff2',
+  weight: '200 900',
+  variable: '--font-mona-sans',
+  display: 'swap',
+});
+
+const monaMono = localFont({
+  src: './fonts/mona-sans-mono.woff2',
+  weight: '200 900',
+  variable: '--font-mona-mono',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(academy.url),
@@ -19,7 +33,7 @@ const restoreTheme = "try { if (localStorage.getItem('academy-theme') === 'dark'
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${monaSans.variable} ${monaMono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: restoreTheme }} />
       </head>
@@ -47,7 +61,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <p className="muted">{academy.tagline}</p>
             </div>
             <div className="footer-links">
-              <a href={`mailto:${academy.email}`}>{academy.email}</a>
+              <a className="button button-outline" href={`mailto:${academy.email}`}>Email</a>
               <a href={academy.parentUrl}>InventaCore AI (Private) Limited</a>
             </div>
           </div>

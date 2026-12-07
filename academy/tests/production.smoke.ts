@@ -72,7 +72,8 @@ test('the production homepage, pricing page, and Elite page render with their ow
       const image = new URL(href);
       assert.equal(image.origin + image.pathname, `${publicUrl}/opengraph-image`);
     }
-    assert.ok(html.includes('href="mailto:inventacoreai@gmail.com">inventacoreai@gmail.com</a>'), page.path);
+    assert.match(html, /<a[^>]+href="mailto:inventacoreai@gmail\.com"[^>]*>Email<\/a>/, page.path);
+    assert.doesNotMatch(html, />\s*inventacoreai@gmail\.com\s*</, page.path);
   }
 });
 
@@ -110,6 +111,31 @@ test('the learning paths section links to WhatsApp with a course inquiry', async
   assert.match(url.searchParams.get('text') ?? '', /AI courses.*learning paths.*prerequisites.*enroll/);
 });
 
+test('the Academy stylesheet references two served local font files', async () => {
+  const html = await (await open('/')).text();
+  const stylesheets = [...html.matchAll(/href="(\/academy\/_next\/static\/[^"]+\.css)"/g)];
+  assert.ok(stylesheets.length);
+  const fonts = new Set<string>();
+
+  for (const [, stylesheet] of stylesheets) {
+    const css = await open(stylesheet.slice(basePath.length));
+    assert.equal(css.status, 200, stylesheet);
+    for (const [, href] of (await css.text()).matchAll(/url\(["']?([^)"']+\.woff2)["']?\)/g)) {
+      const url = new URL(href, css.url);
+      assert.equal(url.origin, origin);
+      assert.match(url.pathname, /^\/academy\/_next\/static\/media\//);
+      fonts.add(url.pathname);
+    }
+  }
+  assert.equal(fonts.size, 2);
+
+  for (const path of fonts) {
+    const response = await open(path.slice(basePath.length));
+    assert.equal(response.status, 200, path);
+    assert.equal(Buffer.from(await response.arrayBuffer()).toString('ascii', 0, 4), 'wOF2', path);
+  }
+});
+
 test('the pricing page presents all three monthly memberships and a separate Elite price', async () => {
   const html = await (await open('/pricing')).text();
   for (const copy of ['PKR 0', 'PKR 3,500', 'PKR 8,500', 'Price on Request']) {
@@ -128,7 +154,8 @@ test('the Elite page chooses the currently configured consultation channel', asy
   } else {
     assert.ok(html.includes('id="consultation"'));
     const consultation = html.match(/<section[^>]*id="consultation"[^>]*>[\s\S]*?<\/section>/)?.[0];
-    assert.ok(consultation?.includes('href="mailto:inventacoreai@gmail.com"'));
+    assert.ok(consultation);
+    assert.match(consultation, /<a[^>]+href="mailto:inventacoreai@gmail\.com"[^>]*>Email<\/a>/);
     assert.ok(html.includes('Open email draft'));
     assert.ok(!html.includes('href="https://wa.me/'));
   }

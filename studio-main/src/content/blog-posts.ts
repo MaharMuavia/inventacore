@@ -101,7 +101,7 @@ export const blogPosts: BlogPost[] = [
       "Muhammad Muavia - Founder & Lead Data Scientist, InventaCore",
       "Muhammad Muavia is the founder of InventaCore and leads the company's AI and Data Science initiatives. With deep expertise in Machine Learning, Data Analysis, and LLM-based systems, he focuses on building practical, scalable AI solutions for businesses of all sizes.",
       "Share this article:",
-      "inventacore.org/blog | contact@inventacore.org | +923266890766"
+      "inventacore.org/blog | +923266890766"
     ]
   },
   {
@@ -245,7 +245,7 @@ export const blogPosts: BlogPost[] = [
       "About the Author",
       "Muhammad Muavia - Founder & Lead Data Scientist, InventaCore",
       "Muhammad Muavia is the founder of InventaCore and leads the company's AI and Data Science initiatives. He specializes in turning raw business data into actionable intelligence through machine learning, data analysis, and AI-powered tools.",
-      "inventacore.org | contact@inventacore.org | +923266890766"
+      "inventacore.org | +923266890766"
     ]
   },
   {
@@ -373,7 +373,7 @@ export const blogPosts: BlogPost[] = [
       "Recommend the right model type and approach for your specific case",
       "Provide a clear timeline and cost estimate with no obligation",
       "🚀 Book Your Free Consultation Today",
-      "Visit inventacore.org/free-consultation, WhatsApp us at +923266890766, or email contact@inventacore.org. We reply within 24 hours and the consultation is completely free.",
+      "Visit inventacore.org/free-consultation, WhatsApp us at +923266890766, or use the Email button in the site footer. We reply within 24 hours and the consultation is completely free.",
       "Final Thoughts",
       "Machine learning is no longer the exclusive domain of tech giants. It is a practical, accessible tool that businesses of every size can use to predict the future, automate complex decisions, and gain competitive advantages that would be impossible through manual effort alone.",
       "The question is not really whether your business could benefit from a machine learning model - almost every data-generating business can. The question is which problem to solve first, and whether you have the right partner to build it properly.",
@@ -381,7 +381,7 @@ export const blogPosts: BlogPost[] = [
       "About the Author",
       "Muhammad Muavia - Founder & Lead Data Scientist, InventaCore",
       "Muhammad Muavia founded InventaCore to make advanced AI and machine learning accessible to businesses of all sizes. He has built and deployed machine learning models across retail, SaaS, finance, and manufacturing - always focused on practical results over theoretical complexity.",
-      "inventacore.org | contact@inventacore.org | +923266890766"
+      "inventacore.org | +923266890766"
     ]
   },
   {
@@ -533,7 +533,7 @@ export const blogPosts: BlogPost[] = [
       "Full documentation, testing, and deployment support",
       "Ongoing support and updates as your business evolves",
       "📞 Book Your Free Chatbot Consultation",
-      "Visit inventacore.org/free-consultation, WhatsApp us at +923266890766, or email contact@inventacore.org. We will respond within 24 hours with honest advice on whether a chatbot is right for your business - and what it would take to build one.",
+      "Visit inventacore.org/free-consultation, WhatsApp us at +923266890766, or use the Email button in the site footer. We will respond within 24 hours with honest advice on whether a chatbot is right for your business - and what it would take to build one.",
       "Final Thoughts",
       "AI chatbots have crossed from novelty to necessity for businesses that want to stay competitive. The technology has matured dramatically, the cost has come down, and the results - in time saved, leads captured, and customers served - are now well proven across industries.",
       "Whether you want to stop answering the same questions 50 times a day, capture more leads from your website at night, or simply give your customers a faster, better experience - a custom AI chatbot is one of the highest-ROI investments a growing business can make in 2026.",
@@ -541,7 +541,7 @@ export const blogPosts: BlogPost[] = [
       "About the Author",
       "Muhammad Muavia - Founder & Lead Data Scientist, InventaCore",
       "Muhammad Muavia is the founder of InventaCore and leads the company's AI and LLM development initiatives. He has built and deployed custom AI chatbots and intelligent automation systems for businesses across retail, SaaS, and services - always focused on measurable, practical outcomes.",
-      "inventacore.org | contact@inventacore.org | +923266890766"
+      "inventacore.org | +923266890766"
     ]
   },
   {
@@ -690,7 +690,7 @@ export const blogPosts: BlogPost[] = [
       "They have a clear communication structure and response time commitment",
       "Their pricing is transparent with a milestone-based payment structure",
       "📞 Ready to Talk to InventaCore?",
-      "We welcome every question in this checklist. Book a free, no-pressure consultation at inventacore.org/free-consultation, WhatsApp us at +923266890766, or email contact@inventacore.org. We respond within 24 hours and will give you an honest assessment of your project - whether or not you end up working with us.",
+      "We welcome every question in this checklist. Book a free, no-pressure consultation at inventacore.org/free-consultation, WhatsApp us at +923266890766, or use the Email button in the site footer. We respond within 24 hours and will give you an honest assessment of your project - whether or not you end up working with us.",
       "Final Thoughts",
       "Choosing the right AI company is one of the most important decisions you will make for any technology project. The criteria in this guide - portfolio quality, communication style, honest assessment, clear deliverables, ownership terms, technical depth, support structure, and pricing transparency - give you a reliable framework to evaluate any provider.",
       "The best AI partnerships feel less like a vendor relationship and more like a collaboration. The right company will challenge your assumptions, ask better questions than you expected, deliver what they promised, and leave you with a solution you understand and can build on.",
@@ -698,7 +698,7 @@ export const blogPosts: BlogPost[] = [
       "About the Author",
       "Muhammad Muavia - Founder & Lead Data Scientist, InventaCore",
       "Muhammad Muavia founded InventaCore to make serious AI and data science accessible to businesses that cannot afford or do not need an in-house team. He has led AI projects across multiple industries and believes the biggest competitive advantage any AI company can have is simply doing what they say they will do.",
-      "inventacore.org | contact@inventacore.org | +923266890766"
+      "inventacore.org | +923266890766"
     ]
   }
 ];

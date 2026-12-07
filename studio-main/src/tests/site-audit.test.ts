@@ -153,7 +153,8 @@ test('Footer does not contain student or scholarship tracker links', () => {
   assert.ok(!fileContent.includes('/students'));
   assert.ok(!fileContent.includes('/european-scholarships'));
   assert.ok(fileContent.includes('siteConfig.legalName'));
-  assert.ok(fileContent.includes('contact@inventacore.org'));
+  assert.match(fileContent, /<EmailLinkButton\b[^]*?>\s*Email\s*<\/EmailLinkButton>/);
+  assert.doesNotMatch(fileContent, /contact@inventacore\.org/);
 });
 
 test('Redirects in next.config.ts include legacy student routes', () => {

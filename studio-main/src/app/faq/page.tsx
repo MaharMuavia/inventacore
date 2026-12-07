@@ -194,7 +194,7 @@ const faqSections: {
       {
         question: 'How do we begin a discussion?',
         answer:
-          'Book a consultation at /free-consultation, send a project inquiry at /contact, or email us directly at contact@inventacore.org. Our team responds within 24 hours.',
+          'Book a consultation at /free-consultation, send a project inquiry at /contact, or use the Email button. Our team responds within 24 hours.',
       },
     ],
   },
@@ -334,7 +334,7 @@ export default function FAQPage() {
                 size="lg"
                 className="w-full sm:w-auto justify-center"
               >
-                contact@inventacore.org
+                Email
               </EmailLinkButton>
               <Button asChild size="lg" variant="outline" className="w-full sm:w-auto">
                 <Link href="/free-consultation">Book an AI Consultation</Link>

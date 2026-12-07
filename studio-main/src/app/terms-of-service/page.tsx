@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { buildContactMailtoUrl } from '@/lib/contact-link';
+import { EmailLinkButton } from '@/components/shared/email-link';
 import { siteConfig } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -93,14 +93,9 @@ export default function TermsOfServicePage() {
 
           <h2>8. Contact</h2>
           <p>
-            Questions about these terms can be sent to
-            {' '}
-            <a
-              href={buildContactMailtoUrl()}
-            >
-              contact@inventacore.org
-            </a>.
+            Contact us by email with questions about these terms.
           </p>
+          <EmailLinkButton size="sm">Email</EmailLinkButton>
 
           <p className="rounded-md border border-border bg-secondary/40 p-3 text-sm">
             Disclaimer: This content is a general template for operational use

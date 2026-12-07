@@ -146,12 +146,11 @@ export default function Footer() {
               <ul className="mt-4 space-y-2">
                 <li>
                   <EmailLinkButton
-                    variant="link"
+                    variant="outline"
                     size="sm"
-                    className="text-muted-foreground hover:text-foreground p-0"
                     icon={<Mail className="h-4 w-4" />}
                   >
-                    contact@inventacore.org
+                    Email
                   </EmailLinkButton>
                 </li>
                 <li>

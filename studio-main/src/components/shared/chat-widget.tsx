@@ -31,7 +31,7 @@ const FAQ_ITEMS = [
   },
   {
     question: 'What is your business email?',
-    answer: 'You can reach us at contact@inventacore.org.',
+    answer: 'Use the Email button in the site footer to reach our team.',
   },
   {
     question: 'How fast can we start?',
@@ -82,7 +82,7 @@ function getReply(input: string): string {
   }
 
   if (normalized.includes('contact') || normalized.includes('email')) {
-    return 'You can email us at contact@inventacore.org or use the Contact section on this page.';
+    return 'Use the Email button in the site footer or send us a message using the contact form.';
   }
 
   return "I don't have a direct answer for that yet. Please use the contact form and we will follow up with details.";

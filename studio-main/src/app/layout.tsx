@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Space_Grotesk } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import Script from 'next/script';
 import { Toaster } from '@/components/ui/toaster';
@@ -9,10 +9,17 @@ import DeferredClientWidgets from '@/components/shared/deferred-client-widgets';
 import { SchemaMarkup } from '@/components/SchemaMarkup';
 import { siteConfig } from '@/lib/site';
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  variable: '--font-space-grotesk',
+const monaSans = localFont({
+  src: './fonts/mona-sans.woff2',
+  weight: '200 900',
+  variable: '--font-mona-sans',
+  display: 'swap',
+});
+
+const monaMono = localFont({
+  src: './fonts/mona-sans-mono.woff2',
+  weight: '200 900',
+  variable: '--font-mona-mono',
   display: 'swap',
 });
 
@@ -144,7 +151,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${spaceGrotesk.variable}`}
+      className={`dark ${monaSans.variable} ${monaMono.variable}`}
     >
       <head>
         <meta

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { buildContactMailtoUrl } from '@/lib/contact-link';
+import { EmailLinkButton } from '@/components/shared/email-link';
 import { siteConfig } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -96,24 +96,15 @@ export default function PrivacyPolicyPage() {
           <h2>7. Your Rights</h2>
           <p>
             You may request access, correction, or deletion of your personal
-            information by contacting us at{' '}
-            <a
-              href={buildContactMailtoUrl()}
-            >
-              contact@inventacore.org
-            </a>.
+            information by email.
           </p>
+          <EmailLinkButton size="sm">Email</EmailLinkButton>
 
           <h2>8. Contact</h2>
           <p>
-            For privacy questions, contact us at
-            {' '}
-            <a
-              href={buildContactMailtoUrl()}
-            >
-              contact@inventacore.org
-            </a>.
+            Contact us by email for privacy questions.
           </p>
+          <EmailLinkButton size="sm">Email</EmailLinkButton>
 
           <p className="rounded-md border border-border bg-secondary/40 p-3 text-sm">
             Disclaimer: This policy template is provided for transparency and

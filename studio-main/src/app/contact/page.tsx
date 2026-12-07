@@ -120,11 +120,10 @@ export default function ContactPage() {
                   </div>
                   <div className="mt-4">
                     <EmailLinkButton
-                      variant="link"
-                      className="font-semibold text-accent group-hover:underline p-0"
+                      variant="outline"
                       icon={<Mail className="mr-2 h-4 w-4" />}
                     >
-                      contact@inventacore.org
+                      Email
                     </EmailLinkButton>
                   </div>
                 </div>

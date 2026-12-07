@@ -73,7 +73,7 @@ export default function Header({ academyEnabled }: { academyEnabled: boolean }) 
               {siteConfig.name}
             </span>
           </Link>
-          <nav className="flex items-center gap-6 whitespace-nowrap text-sm">
+          <nav className="site-nav flex items-center gap-5 whitespace-nowrap text-xs">
             {navLinks.map(link => (
               <Link
                 key={link.href}
@@ -107,7 +107,7 @@ export default function Header({ academyEnabled }: { academyEnabled: boolean }) 
               <LogoIcon className="mr-2 h-6 w-6" />
               <span className="font-bold">{siteConfig.name}</span>
             </Link>
-            <div className="flex flex-col space-y-3">
+            <div className="site-nav flex flex-col space-y-3 text-sm">
               {navLinks.map(link => (
                 <Link
                   key={link.href}

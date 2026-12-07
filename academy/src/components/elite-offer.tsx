@@ -6,8 +6,8 @@ import { academy } from '@/lib/site';
 export function ConsultationLink() {
   const url = buildWhatsAppUrl(process.env.ACADEMY_WHATSAPP_NUMBER);
   return url
-    ? <a className="button button-gold" href={url}>Discuss on WhatsApp</a>
-    : <Link className="button button-gold" href={`${academy.elitePath}#consultation`}>Request a consultation</Link>;
+    ? <a className="button button-primary" href={url}>Discuss on WhatsApp</a>
+    : <Link className="button button-primary" href={`${academy.elitePath}#consultation`}>Request a consultation</Link>;
 }
 
 export function EliteOffer() {
@@ -21,7 +21,7 @@ export function EliteOffer() {
       <div className="elite-offer-action">
         <p className="price-request">{elite.pricing}</p>
         <div className="actions">
-          <Link className="button button-elite-outline" href={academy.elitePath}>Explore Elite</Link>
+          <Link className="button button-outline" href={academy.elitePath}>Explore Elite</Link>
           <ConsultationLink />
         </div>
       </div>

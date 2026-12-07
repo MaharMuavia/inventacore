@@ -34,7 +34,7 @@ export default function Cta() {
                   variant="outline"
                   icon={<Mail className="mr-2 h-4 w-4" />}
                 >
-                  contact@inventacore.org
+                  Email
                 </EmailLinkButton>
               </div>
 

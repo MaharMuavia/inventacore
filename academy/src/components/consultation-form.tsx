@@ -32,10 +32,8 @@ export function ConsultationForm() {
       <label htmlFor="consultation-question">What would you like to discuss?</label>
       <textarea id="consultation-question" name="question" rows={4} maxLength={consultationLimits.question} required />
       {error && <p className="form-error" role="alert">{error}</p>}
-      <p className="muted">
-        You can also email <a className="text-link" href={`mailto:${academy.email}`}>{academy.email}</a>.
-      </p>
       <button className="button button-primary" aria-describedby="consultation-help" type="submit">Open email draft</button>
+      <a className="button button-outline" href={`mailto:${academy.email}`}>Email</a>
     </form>
   );
 }
