@@ -6,6 +6,11 @@ const nextConfig: NextConfig = {
   basePath: academy.basePath,
   outputFileTracingRoot: __dirname,
   poweredByHeader: false,
+  ...(process.env.ACADEMY_STATIC_EXPORT === 'true' && {
+    output: 'export',
+    distDir: `out${academy.basePath}`,
+    images: { unoptimized: true },
+  }),
 };
 
 export default nextConfig;

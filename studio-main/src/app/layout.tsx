@@ -169,7 +169,7 @@ export default function RootLayout({
         />
       </head>
       <body className="font-body antialiased flex flex-col min-h-screen">
-        <Header />
+        <Header academyEnabled={Boolean(process.env.ACADEMY_ORIGIN?.trim())} />
         <main className="flex-1">{children}</main>
         <Footer />
         <Toaster />

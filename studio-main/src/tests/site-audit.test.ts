@@ -6,6 +6,37 @@ import nextConfig from '../../next.config';
 
 const rootDir = path.resolve(__dirname, '../..');
 
+const corporateTestOrigin = process.env.CORPORATE_TEST_ORIGIN;
+
+test('the corporate header opens the Academy on the same origin', {
+  skip: corporateTestOrigin ? false : 'Set CORPORATE_TEST_ORIGIN to a running corporate site with the Academy mounted.',
+}, async () => {
+  const homepage = await fetch(new URL('/', corporateTestOrigin), { signal: AbortSignal.timeout(10_000) });
+  assert.equal(homepage.status, 200);
+  const header = (await homepage.text()).match(/<header\b[^>]*>([\s\S]*?)<\/header>/)?.[1];
+  assert.ok(header, 'Corporate homepage has a header');
+  const href = header.match(/<a\b[^>]*\bhref="([^"]+)"[^>]*>\s*Academy\s*<\/a>/)?.[1];
+  assert.equal(href, '/academy');
+  const academy = await fetch(new URL(href, homepage.url), { signal: AbortSignal.timeout(10_000) });
+  assert.equal(academy.status, 200);
+  assert.equal(new URL(academy.url).origin, new URL(homepage.url).origin);
+  assert.match(await academy.text(), /rel="canonical" href="https:\/\/inventacore\.org\/academy"/);
+});
+
+test('the corporate contact endpoint rejects an empty submission', {
+  skip: corporateTestOrigin ? false : 'Set CORPORATE_TEST_ORIGIN to a running corporate site.',
+}, async () => {
+  const response = await fetch(new URL('/api/contact', corporateTestOrigin), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: '{}',
+    redirect: 'error',
+    signal: AbortSignal.timeout(10_000),
+  });
+  assert.equal(response.status, 400);
+  assert.deepEqual(await response.json(), { success: false, error: 'Please complete the contact form with valid details.' });
+});
+
 test('the Academy rewrite forwards only the Academy namespace to its configured origin', async (t) => {
   const original = process.env.ACADEMY_ORIGIN;
   t.after(() => {

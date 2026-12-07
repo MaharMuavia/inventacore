@@ -1,6 +1,6 @@
 # Academy deployment
 
-The Academy production address is [inventacore.org/academy](https://inventacore.org/academy). The existing corporate project serves the public hostname and routes the Academy path to its own app deployment.
+The intended production address is [inventacore.org/academy](https://inventacore.org/academy). The corporate app serves this path through its Academy rewrite. The standalone public build is hosted on [Netlify](https://inventacore-academy.netlify.app/academy).
 
 The Vercel CLI confirmed that the `inventa-core` team owns the domain and uses the Hobby plan. Academy is a commercial project, so deployment requires a hosting plan that permits commercial use. [Vercel Terms of Service](https://vercel.com/legal/terms)
 
@@ -12,6 +12,14 @@ The Vercel CLI confirmed that the `inventa-core` team owns the domain and uses t
 4. Verify `/academy`, `/academy/pricing`, and the Elite program under `inventacore.org`. Check the Academy canonical URLs, JavaScript, styles, sitemap, and social share image. Verify the corporate homepage and pricing page on the same host.
 
 For a direct CLI deployment of the local app, run Vercel from the `academy` directory and use a standalone Academy project with that directory as its upload root. The upload rules exclude local environment files, dependencies, and build output. [Vercel CLI deployments](https://vercel.com/docs/cli/deploy)
+
+## Free hosting with Netlify
+
+Run `npm run build:static` from `academy/` and publish the generated `out/` directory to the `inventacore-academy` project. Netlify serves `academy.html` at `/academy`. The other pages and assets live in `out/academy/`. The export includes a root redirect and the social image response header. Search indexing is disabled in this export.
+
+The `inventacore-corporate` Netlify project builds from `studio-main/` with `ACADEMY_ORIGIN=https://inventacore-academy.netlify.app`. Its Netlify configuration proxies `/api/contact` to the existing corporate Vercel endpoint. Supabase configuration stays on Vercel.
+
+Before switching web DNS, run the corporate audit suite with `CORPORATE_TEST_ORIGIN` set to the corporate staging origin and run the Academy HTTP suite with `ACADEMY_SMOKE_ORIGIN` set to that same origin. Verify the custom domain and HTTPS after switching. [Netlify Next.js support](https://docs.netlify.com/build/frameworks/framework-setup-guides/nextjs/overview/) · [Netlify external DNS](https://docs.netlify.com/manage/domains/configure-domains/configure-external-dns/)
 
 ## Environment settings
 

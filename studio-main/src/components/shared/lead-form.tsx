@@ -22,13 +22,9 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Loader2 } from 'lucide-react';
 import { sendMessage } from '@/lib/sendMessage';
-import {
-  subscribeToMessageInserts,
-  unsubscribeFromMessageInserts,
-} from '@/lib/realtimeMessages';
 
 const formSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters.'),
@@ -271,23 +267,6 @@ export function LeadForm({
 }: LeadFormProps) {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
-
-  useEffect(() => {
-    let channel: ReturnType<typeof subscribeToMessageInserts> | null = null;
-    try {
-      channel = subscribeToMessageInserts(message => {
-        console.log('[Supabase Realtime] New message received:', message);
-      });
-    } catch (error) {
-      console.warn('Realtime subscription is disabled:', error);
-    }
-
-    return () => {
-      if (channel) {
-        void unsubscribeFromMessageInserts(channel);
-      }
-    };
-  }, []);
 
   // Dynamically create a schema with only the required fields
   const dynamicSchema = formSchema.pick(

@@ -58,6 +58,7 @@ test('the production homepage, pricing page, and Elite page render with their ow
   for (const page of pages) {
     const response = await open(page.path);
     assert.equal(response.status, 200, page.path);
+    assert.equal(response.redirected, false, `Unexpected redirect from ${page.path} to ${response.url}`);
     const html = await response.text();
     assert.ok(html.includes(`<h1>${page.heading}`), page.path);
     assert.ok(html.includes(page.content), page.path);
@@ -85,7 +86,7 @@ test('Academy navigation and assets resolve under the mounted path', async () =>
     /href="(\/academy\/_next\/static\/[^"]+\.css)"/,
     /src="(\/academy\/_next\/static\/[^"]+\.js)"/,
     /href="(\/academy\/icon\.png[^"]*)"/,
-    /src="(\/academy\/_next\/image\?[^"]+)"/,
+    /src="(\/academy\/_next\/(?:image\?[^"]+|static\/media\/[^"]+\.png))"/,
   ]) {
     const asset = html.match(pattern)?.[1];
     assert.ok(asset, String(pattern));
