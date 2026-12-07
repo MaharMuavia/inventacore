@@ -49,7 +49,8 @@ test('the Academy rewrite forwards only the Academy namespace to its configured 
   for (const origin of ['http://127.0.0.1:9003', 'https://academy-build.example.com']) {
     process.env.ACADEMY_ORIGIN = ` ${origin}/ `;
     assert.deepEqual(await nextConfig.rewrites?.(), [
-      { source: '/academy/:path*', destination: `${origin}/academy/:path*` },
+      { source: '/academy', destination: `${origin}/academy` },
+      { source: '/academy/:path+', destination: `${origin}/academy/:path+` },
     ]);
   }
 

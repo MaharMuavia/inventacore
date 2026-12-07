@@ -2,7 +2,8 @@ import type { NextConfig } from 'next';
 import path from 'path';
 
 const CANONICAL_DOMAIN = 'https://inventacore.org';
-const ACADEMY_ROUTE = '/academy/:path*';
+const ACADEMY_ROOT = '/academy';
+const ACADEMY_NESTED_ROUTE = '/academy/:path+';
 
 function academyOrigin(): string | null {
   const configured = process.env.ACADEMY_ORIGIN?.trim();
@@ -29,7 +30,13 @@ const nextConfig: NextConfig = {
   trailingSlash: false,
   async rewrites() {
     const origin = academyOrigin();
-    return origin ? [{ source: ACADEMY_ROUTE, destination: `${origin}${ACADEMY_ROUTE}` }] : [];
+    if (!origin) return [];
+
+    // The static origin redirects /academy/ to /academy.
+    return [
+      { source: ACADEMY_ROOT, destination: `${origin}${ACADEMY_ROOT}` },
+      { source: ACADEMY_NESTED_ROUTE, destination: `${origin}${ACADEMY_NESTED_ROUTE}` },
+    ];
   },
   async redirects() {
     return [
