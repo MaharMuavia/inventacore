@@ -1,0 +1,10 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+# The existing corporate backend owns contact submissions and its Supabase settings.
+[[redirects]]
+  from = "/api/contact"
+  to = "https://inventacore-smoky.vercel.app/api/contact"
+  status = 200
+  force = true

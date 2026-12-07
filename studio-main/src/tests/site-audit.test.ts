@@ -2,8 +2,70 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import nextConfig from '../../next.config';
 
 const rootDir = path.resolve(__dirname, '../..');
+
+const corporateTestOrigin = process.env.CORPORATE_TEST_ORIGIN;
+
+test('the corporate header opens the Academy on the same origin', {
+  skip: corporateTestOrigin ? false : 'Set CORPORATE_TEST_ORIGIN to a running corporate site with the Academy mounted.',
+}, async () => {
+  const homepage = await fetch(new URL('/', corporateTestOrigin), { signal: AbortSignal.timeout(10_000) });
+  assert.equal(homepage.status, 200);
+  const header = (await homepage.text()).match(/<header\b[^>]*>([\s\S]*?)<\/header>/)?.[1];
+  assert.ok(header, 'Corporate homepage has a header');
+  const href = header.match(/<a\b[^>]*\bhref="([^"]+)"[^>]*>\s*Academy\s*<\/a>/)?.[1];
+  assert.equal(href, '/academy');
+  const academy = await fetch(new URL(href, homepage.url), { signal: AbortSignal.timeout(10_000) });
+  assert.equal(academy.status, 200);
+  assert.equal(new URL(academy.url).origin, new URL(homepage.url).origin);
+  assert.match(await academy.text(), /rel="canonical" href="https:\/\/inventacore\.org\/academy"/);
+});
+
+test('the corporate contact endpoint rejects an empty submission', {
+  skip: corporateTestOrigin ? false : 'Set CORPORATE_TEST_ORIGIN to a running corporate site.',
+}, async () => {
+  const response = await fetch(new URL('/api/contact', corporateTestOrigin), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: '{}',
+    redirect: 'error',
+    signal: AbortSignal.timeout(10_000),
+  });
+  assert.equal(response.status, 400);
+  assert.deepEqual(await response.json(), { success: false, error: 'Please complete the contact form with valid details.' });
+});
+
+test('the Academy rewrite forwards only the Academy namespace to its configured origin', async (t) => {
+  const original = process.env.ACADEMY_ORIGIN;
+  t.after(() => {
+    if (original === undefined) delete process.env.ACADEMY_ORIGIN;
+    else process.env.ACADEMY_ORIGIN = original;
+  });
+
+  delete process.env.ACADEMY_ORIGIN;
+  assert.deepEqual(await nextConfig.rewrites?.(), []);
+  for (const origin of ['http://127.0.0.1:9003', 'https://academy-build.example.com']) {
+    process.env.ACADEMY_ORIGIN = ` ${origin}/ `;
+    assert.deepEqual(await nextConfig.rewrites?.(), [
+      { source: '/academy/:path*', destination: `${origin}/academy/:path*` },
+    ]);
+  }
+
+  for (const origin of [
+    'not an origin',
+    'https://inventacore.org',
+    'https://www.inventacore.org',
+    'https://academy-build.example.com/academy',
+    'https://name:password@academy-build.example.com',
+    'https://academy-build.example.com?token=example',
+    'http://academy-build.example.com',
+  ]) {
+    process.env.ACADEMY_ORIGIN = origin;
+    await assert.rejects(async () => nextConfig.rewrites?.(), /ACADEMY_ORIGIN/);
+  }
+});
 
 test('About page contains professional B2B positioning and required sections', () => {
   const fileContent = fs.readFileSync(

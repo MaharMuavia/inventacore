@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "inventacore-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "studio-main", "run", "dev"],
+      "port": 9002
+    }
+  ]
+}
